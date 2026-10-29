@@ -632,7 +632,7 @@ function MarketCard({ market }: { market: (typeof VERTICALS)[number] }) {
             <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "clamp(20px,2vw,24px)", lineHeight: 1.3, letterSpacing: "-.004em", margin: "0 0 10px" }}>{market.title}</h3>
             <p style={{ fontSize: 14, lineHeight: 1.65, color: "#444444", margin: "0 0 18px" }}>{market.text}</p>
             <button type="button" className="amz-flip-toggle" aria-expanded={flipped} style={{ color: "#1462A7" }}>
-              What we design around {flipIcon}
+              What We Design Around {flipIcon}
             </button>
           </div>
         </article>
@@ -648,7 +648,7 @@ function MarketCard({ market }: { market: (typeof VERTICALS)[number] }) {
             ))}
           </ul>
           <button type="button" className="amz-flip-toggle" aria-expanded={flipped} style={{ color: "#FFFFFF" }}>
-            {flipIcon} Back to overview
+            {flipIcon} Back to Overview
           </button>
         </div>
       </div>
@@ -883,7 +883,7 @@ export default function Home() {
             <div className="amz-head" style={{ maxWidth: 760, margin: "0 auto 56px", textAlign: "center" }}>
               <Eyebrow>How We Work</Eyebrow>
               <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: "0 0 20px" }}>
-                We Solve the Mechanical Problem <span className="amz-accent">With You,</span> Not For You
+                We Solve the Mechanical Problem <span className="amz-accent">With You,</span> Not for You
               </h2>
               <p style={{ fontSize: "clamp(1.0625rem,.98rem + .35vw,1.25rem)", lineHeight: 1.6, color: "#444444", margin: 0 }}>
                 Most mechanical problems arrive already half-diagnosed. The useful work happens in the room where the engineer, the contractor and the owner are all looking at the same numbers, so we start on the drawings, not the catalogue.
@@ -1155,7 +1155,7 @@ export default function Home() {
                   </p>
                   <p style={{ fontSize: 14, lineHeight: 1.65, color: "#444444", margin: "0 0 22px" }}>{p.text}</p>
                   <span className="amz-link-arrow" style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", gap: 8, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14, color: "#1462A7", textDecoration: "none" }}>
-                    Product range
+                    Product Range
                     <span className="amz-arrow-slide"><ArrowIcon /></span>
                   </span>
                 </a>
@@ -1328,7 +1328,7 @@ export default function Home() {
             <div className="amz-head" style={{ maxWidth: 700, margin: "0 auto 56px", textAlign: "center" }}>
               <Eyebrow>Social Impact</Eyebrow>
               <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: "0 0 20px" }}>
-                The Second Half of <span className="amz-accent">&ldquo;Buildings And Communities&rdquo;</span>
+                The Second Half of <span className="amz-accent">&ldquo;Buildings and Communities&rdquo;</span>
               </h2>
               <p style={{ fontSize: "clamp(1.0625rem,.98rem + .35vw,1.25rem)", lineHeight: 1.6, color: "#444444", margin: 0 }}>
                 Crew time, equipment and know-how given to organisations in the counties we work in. Hours and partners are published, not estimated.
@@ -1416,9 +1416,9 @@ export default function Home() {
         >
           {cookie === "notice" && (
             <div style={{ padding: 20 }}>
-              <p style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 16, lineHeight: 1.4, margin: "0 0 8px", color: "#191C1F" }}>Cookies on this site</p>
+              <p style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 16, lineHeight: 1.4, margin: "0 0 8px", color: "#191C1F" }}>Cookies on This Site</p>
               <p style={{ fontSize: 14, lineHeight: 1.6, color: "#444444", margin: "0 0 16px" }}>
-                Essential cookies run the site. Everything else is off until you say otherwise. <a href="#contact">How we handle your details</a>
+                Essential cookies run the site. Everything else is off until you say otherwise. <a href="#contact">How We Handle Your Details</a>
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                 <button
@@ -1427,7 +1427,7 @@ export default function Home() {
                   className="amz-cookie-primary"
                   style={{ flex: "1 1 auto", height: 44, padding: "0 20px", border: 0, borderRadius: 999, background: "#1462A7", color: "#FFFFFF", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15, cursor: "pointer", whiteSpace: "nowrap" }}
                 >
-                  Accept all
+                  Accept All
                 </button>
                 <button
                   type="button"
@@ -1436,7 +1436,7 @@ export default function Home() {
                   className="amz-cookie-outline"
                   style={{ flex: "1 1 auto", height: 44, padding: "0 20px", border: "1.5px solid #9CA2AB", borderRadius: 999, background: "rgba(255,255,255,.46)", color: "#444444", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15, cursor: "pointer", whiteSpace: "nowrap" }}
                 >
-                  Manage cookies
+                  Manage Cookies
                 </button>
               </div>
             </div>
@@ -1456,7 +1456,7 @@ export default function Home() {
                     <path d="M20 12H4M10 6l-6 6 6 6" />
                   </svg>
                 </button>
-                <p style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 16, lineHeight: 1.4, margin: 0, color: "#191C1F" }}>Cookie permissions</p>
+                <p style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 16, lineHeight: 1.4, margin: 0, color: "#191C1F" }}>Cookie Permissions</p>
               </div>
               <ul style={{ listStyle: "none", margin: 0, padding: "6px 20px", flex: "1 1 auto", minHeight: 0, overflowY: "auto", overscrollBehavior: "contain" }}>
                 <li style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "14px 0", borderBottom: "1px solid rgba(25,28,31,.10)" }}>
@@ -1464,7 +1464,7 @@ export default function Home() {
                     Always on
                   </span>
                   <span style={{ minWidth: 0 }}>
-                    <span style={{ display: "block", fontWeight: 600, fontSize: 14, color: "#191C1F", marginBottom: 3 }}>Strictly necessary</span>
+                    <span style={{ display: "block", fontWeight: 600, fontSize: 14, color: "#191C1F", marginBottom: 3 }}>Strictly Necessary</span>
                     <span style={{ display: "block", fontSize: 13, lineHeight: 1.55, color: "#444444" }}>Page delivery, security and your cookie choice. Cannot be switched off.</span>
                   </span>
                 </li>
@@ -1495,7 +1495,7 @@ export default function Home() {
               </ul>
               <div style={{ flex: "none", padding: "16px 20px 20px", borderTop: "1px solid rgba(25,28,31,.10)", display: "flex", flexWrap: "wrap", gap: 10 }}>
                 <button type="button" onClick={() => saveChoice(consent)} className="amz-cookie-primary" style={{ flex: "1 1 auto", height: 44, padding: "0 20px", border: 0, borderRadius: 999, background: "#1462A7", color: "#FFFFFF", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15, cursor: "pointer", whiteSpace: "nowrap" }}>
-                  Save choices
+                  Save Choices
                 </button>
                 <button
                   type="button"
@@ -1503,7 +1503,7 @@ export default function Home() {
                   className="amz-cookie-outline"
                   style={{ flex: "1 1 auto", height: 44, padding: "0 20px", border: "1.5px solid #9CA2AB", borderRadius: 999, background: "rgba(255,255,255,.46)", color: "#444444", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15, cursor: "pointer", whiteSpace: "nowrap" }}
                 >
-                  Reject non-essential
+                  Reject Non-Essential
                 </button>
               </div>
             </>

@@ -47,7 +47,7 @@ export default function LineCardPage() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#191C1F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
               </svg>
-              Download the line card
+              Download the Line Card
             </a>
             <p style={{ marginTop: 20, fontSize: 14, color: "#5A6068" }}>
               Want the manufacturers broken out by product category instead? See{" "}

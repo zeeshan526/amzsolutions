@@ -22,7 +22,7 @@ const PROGRAMS: Program[] = [
     covers: ["Lighting upgrades", "HVAC equipment", "Insulation improvements", "Smart thermostats"],
     process: ["Free energy audit and assessment", "Equipment scope matched to eligible measures", "Application filed alongside the mechanical proposal", "Rebate processed after install and inspection"],
     note: "Covers most of our Eastern Pennsylvania install base.",
-    links: [{ label: "PECO business incentives", href: "https://www.peco.com/business" }],
+    links: [{ label: "PECO Business Incentives", href: "https://www.peco.com/business" }],
   },
   {
     id: "nj-direct-install",
@@ -32,19 +32,19 @@ const PROGRAMS: Program[] = [
     covers: ["Lighting", "HVAC systems", "Refrigeration"],
     process: ["Free energy assessment", "Turnkey scope and pricing at the discounted rate", "Full project management through the utility's contractor network", "Installed and commissioned under the program's requirements"],
     note: "Best fit for South Jersey facilities under the program's size threshold.",
-    links: [{ label: "Atlantic City Electric Direct Install program", href: "https://homeenergysavings.atlanticcityelectric.com/business/direct-install-program" }],
+    links: [{ label: "Atlantic City Electric Direct Install Program", href: "https://homeenergysavings.atlanticcityelectric.com/business/direct-install-program" }],
   },
   {
     id: "de-other",
     state: "Delaware & other territories",
-    name: "Utility, state & federal programs",
+    name: "Utility, State & Federal Programs",
     summary: "Where there isn't a named program like PECO or Direct Install, we still check what's available and manage the filing.",
     covers: ["Utility-specific commercial rebates", "State energy-office programs", "Federal tax incentives where equipment qualifies"],
     process: ["Identify which programs apply to the utility account", "Estimate the incentive value against the proposed scope", "File and track the application to approval", "Hand over the paperwork trail with the closeout package"],
     note: "We tell you up front if nothing applies rather than promising a rebate that isn't there.",
     links: [
       { label: "Delaware Energy Efficiency Investment Fund", href: "https://dnrec.delaware.gov/climate-coastal-energy/energy-office/programs/eeif/" },
-      { label: "Energize Delaware for business", href: "https://energizedelaware.org/business/" },
+      { label: "Energize Delaware for Business", href: "https://energizedelaware.org/business/" },
     ],
   },
 ];
@@ -86,7 +86,7 @@ export default function IncentivePrograms() {
             }}
           >
             <option value="" disabled>
-              Choose a state…
+              Choose a State…
             </option>
             {Object.keys(STATE_TO_PROGRAM).map((s) => (
               <option key={s} value={s}>

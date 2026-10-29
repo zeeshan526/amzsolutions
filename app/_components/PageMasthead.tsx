@@ -56,11 +56,12 @@ export default function PageMasthead({
         <nav aria-label="Breadcrumb" style={{ marginBottom: "clamp(28px,4vw,44px)" }}>
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <li>
-              <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 9, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14.5, color: "rgba(255,255,255,.86)", textDecoration: "none" }}>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M20 12H4M10 6l-6 6 6 6" />
-                </svg>
-                {AMZ_COMPANY}
+              <Link href="/" className="amz-back" aria-label={`Back to ${AMZ_COMPANY} home`} title="Back to Home">
+                <span className="amz-back-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                    <path d="M20 12H4M10 6l-6 6 6 6" />
+                  </svg>
+                </span>
               </Link>
             </li>
             {breadcrumbSection && (

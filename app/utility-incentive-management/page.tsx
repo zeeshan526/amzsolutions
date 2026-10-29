@@ -67,7 +67,7 @@ export default function UtilityIncentiveManagementPage() {
               className="amz-btn-accent"
               style={{ display: "inline-flex", alignItems: "center", gap: 10, height: 56, padding: "0 32px", borderRadius: 999, background: "#F99615", color: "#191C1F", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 16, textDecoration: "none" }}
             >
-              Check your eligibility
+              Check Your Eligibility
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#191C1F" strokeWidth="2.4" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
                 <path d="M4 12h16M14 6l6 6-6 6" />
               </svg>

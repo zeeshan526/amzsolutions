@@ -83,11 +83,12 @@ export default function LegalPage({
           <nav aria-label="Breadcrumb" style={{ marginBottom: "clamp(32px,4.5vw,52px)" }}>
             <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <li>
-                <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 9, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14.5, color: "rgba(255,255,255,.86)", textDecoration: "none" }}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M20 12H4M10 6l-6 6 6 6" />
-                  </svg>
-                  {AMZ_COMPANY}
+                <Link href="/" className="amz-back" aria-label={`Back to ${AMZ_COMPANY} home`} title="Back to Home">
+                  <span className="amz-back-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                      <path d="M20 12H4M10 6l-6 6 6 6" />
+                    </svg>
+                  </span>
                 </Link>
               </li>
               <li aria-hidden style={{ color: "rgba(255,255,255,.34)", fontSize: 14 }}>/</li>

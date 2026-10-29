@@ -54,7 +54,7 @@ export default function SiteHeader() {
           textDecoration: "none",
         }}
       >
-        Skip to main content
+        Skip to Main Content
       </a>
 
       {/* Header */}

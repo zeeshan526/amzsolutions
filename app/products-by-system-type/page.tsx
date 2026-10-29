@@ -96,7 +96,7 @@ export default async function ProductsBySystemTypePage(props: PageProps<"/produc
                     textDecoration: "none",
                   }}
                 >
-                  Talk to an engineer
+                  Talk to an Engineer
                 </Link>
                 <Link
                   href="/installation-services"
@@ -117,7 +117,7 @@ export default async function ProductsBySystemTypePage(props: PageProps<"/produc
                     textDecoration: "none",
                   }}
                 >
-                  See how installation runs
+                  See How Installation Runs
                 </Link>
               </div>
             </div>

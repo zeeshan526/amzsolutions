@@ -15,7 +15,7 @@ export type InsightArticle = {
 export const INSIGHT_ARTICLES: InsightArticle[] = [
   {
     slug: "what-is-decarbonization",
-    resource: { label: "DOE Decarb roadmap", href: "https://www.energy.gov/sites/default/files/2022-09/Industrial%20Decarbonization%20Roadmap.pdf" },
+    resource: { label: "DOE Decarb Roadmap", href: "https://www.energy.gov/sites/default/files/2022-09/Industrial%20Decarbonization%20Roadmap.pdf" },
     category: "Decarbonization",
     image: "/hero/poster-03-chillers.jpg",
     imageAlt: "Commercial chiller equipment serving a building",
@@ -47,7 +47,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
   },
   {
     slug: "philadelphia-carbon-neutral-playbook",
-    resource: { label: "Go to playbook", href: "https://www.phila.gov/media/20210113125627/Philadelphia-Climate-Action-Playbook.pdf" },
+    resource: { label: "Go to Playbook", href: "https://www.phila.gov/media/20210113125627/Philadelphia-Climate-Action-Playbook.pdf" },
     category: "Policy & planning",
     image: "/hero/poster-01-hero.jpg",
     imageAlt: "City skyline and commercial buildings beside a river",
@@ -78,7 +78,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
   },
   {
     slug: "peco-utility-incentives-hvac-upgrades",
-    resource: { label: "See PECO energy incentives", href: "https://pecobizsavings.com/" },
+    resource: { label: "See PECO Energy Incentives", href: "https://pecobizsavings.com/" },
     category: "Utility incentives",
     image: "/images/specifier.webp",
     imageAlt: "Outdoor HVAC units installed alongside a commercial building",

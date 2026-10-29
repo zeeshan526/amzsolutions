@@ -1006,3 +1006,11 @@ select.amz-field {
 .amz-about-collage figure:last-child img { object-position: 50% 65%; }
 .amz-about-collage figcaption { position: absolute; inset: auto 0 0; padding: 36px 16px 16px; background: linear-gradient(transparent,rgba(5,23,40,.86)); color: #FFF; font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 1.4; }
 @media (max-width: 800px) { .amz-about-collage { grid-template-rows: clamp(210px,50vw,340px) clamp(180px,34vw,240px); } }
+
+/* Interior-page back link: an arrow-only outlined rounded square so "go back" reads as a control, not just a crumb. */
+.amz-back { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid rgba(255,255,255,.38); border-radius: 8px; background: rgba(255,255,255,.08); color: #FFFFFF; font-family: var(--font-display); font-weight: 600; font-size: 14.5px; text-decoration: none; transition: background .18s ease, border-color .18s ease; }
+.amz-back-icon { display: inline-grid; place-items: center; transition: transform .18s ease; }
+.amz-back:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.6); }
+.amz-back:hover .amz-back-icon { transform: translateX(-2px); }
+.amz-back:focus-visible { outline: 2px solid #F99615; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .amz-back, .amz-back-icon { transition: none; } .amz-back:hover .amz-back-icon { transform: none; } }

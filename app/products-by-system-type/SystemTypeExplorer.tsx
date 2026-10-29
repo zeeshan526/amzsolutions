@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 
 import ArrowIcon from "../_components/ArrowIcon";
-import { manufacturerWebsite } from "../_lib/manufacturers";
+import { manufacturerLogo, manufacturerWebsite, monogram } from "../_lib/manufacturers";
 import { SYSTEM_CATEGORIES } from "../_lib/systemTypes";
 
 /* Chip rail + detail panel. Picking a category swaps the panel below rather than
@@ -124,8 +124,19 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,260px),1fr))", gap: 14 }}>
             {rows.map((line) => {
               const website = manufacturerWebsite(line.brand);
+              const logo = manufacturerLogo(line.brand);
               const body = (
                 <>
+                  <span style={{ height: 44, display: "flex", alignItems: "center", marginBottom: 14 }}>
+                    {logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={logo} alt="" loading="lazy" style={{ maxHeight: 40, maxWidth: 150, width: "auto", height: "auto" }} />
+                    ) : (
+                      <span aria-hidden style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 10, background: "#EEF5FC", color: "#1462A7", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 15 }}>
+                        {monogram(line.brand)}
+                      </span>
+                    )}
+                  </span>
                   <p style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, letterSpacing: "-.004em", margin: "0 0 6px", color: "#191C1F" }}>
                     {line.brand}
                     {website && (
@@ -156,11 +167,11 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
 
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 20, marginTop: 26, paddingTop: 22, borderTop: "1px solid #E3E5E8" }}>
           <Link href="/contact" className="amz-link-arrow" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14.5, color: "#1462A7", textDecoration: "none" }}>
-            Ask an engineer about {active.short.toLowerCase()}
+            Ask an Engineer About {active.short}
             <ArrowIcon />
           </Link>
           <Link href="/manufacturers" className="amz-link-arrow" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14.5, color: "#1462A7", textDecoration: "none" }}>
-            Browse by manufacturer instead
+            Browse by Manufacturer Instead
             <ArrowIcon />
           </Link>
         </div>

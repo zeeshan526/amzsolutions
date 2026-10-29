@@ -15,7 +15,7 @@ export default function InsightCard({ article, featured = false }: { article: In
         <p className="amz-insight-dek">{article.dek}</p>
         <div className="amz-insight-actions">
           <a href={article.resource.href} target="_blank" rel="noopener noreferrer" className="amz-insight-resource">{article.resource.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
-          <Link href={`/insights/${article.slug}`} className="amz-insight-read">Read article <ArrowIcon /></Link>
+          <Link href={`/insights/${article.slug}`} className="amz-insight-read">Read Article <ArrowIcon /></Link>
         </div>
       </div>
     </article>

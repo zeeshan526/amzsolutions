@@ -85,7 +85,7 @@ export default function ContactForm({ productOptions }: { productOptions?: reado
         </p>
         <p style={{ margin: "24px 0 0" }}>
           <button type="button" onClick={() => setState("idle")} style={{ background: "none", border: 0, padding: 0, color: "#5A6068", fontFamily: "var(--font-body)", fontSize: 15, textDecoration: "none", cursor: "pointer" }}>
-            Send another message
+            Send Another Message
           </button>
         </p>
       </div>
@@ -119,9 +119,9 @@ export default function ContactForm({ productOptions }: { productOptions?: reado
         <div style={{ marginBottom: 18 }}>
           <label htmlFor={`${id}-product`} style={labelStyle}>COSTARS Product of Interest *</label>
           <select id={`${id}-product`} name="costars_product" required defaultValue="" style={fieldStyle}>
-            <option value="" disabled>Select a product or service</option>
+            <option value="" disabled>Select a Product or Service</option>
             {productOptions?.map(option => <option key={option} value={option}>{option}</option>)}
-            <option value="Other / Not sure yet">Other / Not sure yet</option>
+            <option value="Other / Not Sure Yet">Other / Not Sure Yet</option>
           </select>
         </div>
       ) : <div style={{ marginBottom: 18 }}>

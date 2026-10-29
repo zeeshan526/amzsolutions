@@ -3,20 +3,10 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
-import { MANUFACTURER_CATEGORIES, MANUFACTURERS, manufacturerWebsite } from "../_lib/manufacturers";
+import { MANUFACTURER_CATEGORIES, MANUFACTURERS, manufacturerWebsite, monogram } from "../_lib/manufacturers";
 
-const monogram = (name: string) =>
-  name
-    .split(/[\s-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-
-/* Search box + category chips over a card grid. With 36 manufacturers and only eight
-   logo marks on hand, the rest fall back to a monogram badge rather than a broken
-   <img>, same brand-forward layout either way. */
+/* Search box + category chips over a card grid. Manufacturers without a logo file yet
+   fall back to a monogram badge rather than a broken <img>, same layout either way. */
 
 export default function ManufacturerDirectory() {
   const [query, setQuery] = useState("");
@@ -163,7 +153,7 @@ export default function ManufacturerDirectory() {
                   className="amz-link-arrow"
                   style={{ marginTop: "auto", marginBottom: 10, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 13.5, color: "#1462A7", textDecoration: "none" }}
                 >
-                  Visit website ↗<span className="sr-only"> (opens in a new tab)</span>
+                  Visit Website ↗<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               )}
               {m.categorySlug ? (
@@ -172,10 +162,10 @@ export default function ManufacturerDirectory() {
                   className="amz-link-arrow"
                   style={{ marginTop: manufacturerWebsite(m.name) ? 0 : "auto", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 13.5, color: "#1462A7", textDecoration: "none" }}
                 >
-                  View product range →
+                  View Product Range →
                 </Link>
               ) : (
-                <span style={{ marginTop: manufacturerWebsite(m.name) ? 0 : "auto", fontSize: 13.5, color: "#9CA2AB" }}>Ask an engineer for specifics</span>
+                <span style={{ marginTop: manufacturerWebsite(m.name) ? 0 : "auto", fontSize: 13.5, color: "#9CA2AB" }}>Ask an Engineer for Specifics</span>
               )}
             </li>
           ))}

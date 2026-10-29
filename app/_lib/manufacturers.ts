@@ -1,6 +1,7 @@
 /* Every manufacturer AMZ Energy Systems represents, tagged to the system-type category
-   it's most associated with (see systemTypes.ts) so the two pages can cross-link. Eight
-   of these have a logo mark in /public/images/partners; the rest render as a monogram. */
+   it's most associated with (see systemTypes.ts) so the two pages can cross-link. Logo
+   marks live in /public/images/partners (see LOGOS below); any without one render as a
+   monogram. */
 
 export type Manufacturer = {
   name: string;
@@ -52,9 +53,9 @@ MANUFACTURERS.sort((a, b) => a.name.localeCompare(b.name));
 
 export const MANUFACTURER_CATEGORIES = Array.from(new Set(MANUFACTURERS.map((m) => m.category))).sort();
 
-/* Official sites, checked October 2026. General Water Systems and Rosemex are left out
-   until a working URL is confirmed, so their cards stay unlinked rather than pointing at
-   a guess. */
+/* Official sites, checked October 2026. General Water Systems is left out until a working
+   URL is confirmed, so its card stays unlinked rather than pointing at a guess. Rosemex's
+   is the domain of its own sales address (sales@rosemex.com). */
 const WEBSITES: Record<string, string> = {
   "ACE Heaters": "https://aceheaters.com/",
   Aermec: "https://aermec-na.com/",
@@ -77,6 +78,7 @@ const WEBSITES: Record<string, string> = {
   Multiaqua: "https://multiaqua.com/",
   "NEXGEN DOAS": "https://www.nexgendoas.com/",
   "Nu-Air": "https://nu-airventilation.com/",
+  Rosemex: "https://www.rosemex.com/",
   "S&P Fans": "https://www.solerpalau-usa.com/",
   Schwank: "https://www.schwankgroup.com/",
   Steamovap: "https://steamovap.com/",
@@ -92,6 +94,43 @@ const WEBSITES: Record<string, string> = {
   "ZAMBA HVAC": "https://www.zambahvac.com/",
 };
 
+/* Logo files taken from each manufacturer's own website, October 2026, except Blue Frontier,
+   General Water Systems, Innovative Air and Thermoplus, which are cropped from AMZ's own
+   line card (public/amz-line-card.pdf). Wilo's is its white header mark tinted to the
+   brand green, and steamOvap's white lettering is set in grey, so both read on a white
+   card; NEXGEN's light header mark has its grey lettering darkened the same way. Rosemex's is
+   cropped from AMZ's previous website (its own site could not be reached). */
+const LOGOS: Record<string, string> = {
+  "ACE Heaters": "/images/partners/ace-heaters.png",
+  "Blue Frontier": "/images/partners/blue-frontier.png",
+  "Compu-Aire": "/images/partners/compu-aire.png",
+  "Direct Coil": "/images/partners/direct-coil.png",
+  "EB Air Control": "/images/partners/eb-air-control.png",
+  Enertech: "/images/partners/enertech.png",
+  "Engineered Air": "/images/partners/engineered-air.png",
+  Floaire: "/images/partners/floaire.png",
+  "General Water Systems": "/images/partners/general-water-systems.png",
+  "Go Fog": "/images/partners/go-fog.png",
+  "Innovative Air": "/images/partners/innovative-air.png",
+  Kelvion: "/images/partners/kelvion.svg",
+  "King Electric": "/images/partners/king-electric.png",
+  "Mainstream Fans": "/images/partners/mainstream.svg",
+  Multiaqua: "/images/partners/multiaqua.png",
+  "NEXGEN DOAS": "/images/partners/nexgen-doas.png",
+  "Nu-Air": "/images/partners/nu-air.svg",
+  Rosemex: "/images/partners/rosemex.png",
+  "S&P Fans": "/images/partners/sp-fans.svg",
+  Schwank: "/images/partners/schwank.svg",
+  Steamovap: "/images/partners/steamovap.svg",
+  "Sterling HVAC": "/images/partners/sterling.svg",
+  Thermo2000: "/images/partners/thermo2000.png",
+  Thermoplus: "/images/partners/thermoplus.png",
+  "Vents-US": "/images/partners/vents-us.svg",
+  "Warren HVAC": "/images/partners/warren.png",
+  "Wilo Pumps": "/images/partners/wilo.png",
+  "ZAMBA HVAC": "/images/partners/zamba.svg",
+};
+
 /* systemTypes.ts uses shorter brand names in places; map them onto the names above. */
 const ALIASES: Record<string, string> = {
   AERMEC: "Aermec",
@@ -105,3 +144,20 @@ const ALIASES: Record<string, string> = {
 export function manufacturerWebsite(name: string): string | undefined {
   return WEBSITES[ALIASES[name] ?? name];
 }
+
+export function manufacturerLogo(name: string): string | undefined {
+  const canonical = ALIASES[name] ?? name;
+  return LOGOS[canonical] ?? MANUFACTURERS.find((m) => m.name === canonical)?.logo;
+}
+
+for (const m of MANUFACTURERS) m.logo ??= LOGOS[m.name];
+
+/** Two-letter badge shown in place of a logo we don't have yet. */
+export const monogram = (name: string) =>
+  name
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();

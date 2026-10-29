@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 
 import { submitToWeb3Forms } from "../_lib/web3forms";
 
-const BUILDING_TYPES = ["High-rise office", "Hospital / healthcare", "Data center", "School / campus", "Multifamily", "Industrial", "Other"];
+const BUILDING_TYPES = ["High-Rise Office", "Hospital / Healthcare", "Data Center", "School / Campus", "Multifamily", "Industrial", "Other"];
 
 const labelStyle: React.CSSProperties = {
   display: "block",
@@ -93,7 +93,7 @@ export default function QuoteForm() {
             onClick={() => setState("idle")}
             style={{ background: "none", border: 0, padding: 0, color: "rgba(255,255,255,.72)", fontFamily: "var(--font-body)", fontSize: 15, textDecoration: "none", cursor: "pointer" }}
           >
-            Send another message
+            Send Another Message
           </button>
         </p>
       </div>
@@ -138,7 +138,7 @@ export default function QuoteForm() {
         </label>
         <select id={`${id}-building`} name="building_type" defaultValue="" className="amz-field" style={{ ...fieldStyle, appearance: "none" }}>
           <option value="" style={{ color: "#191C1F" }}>
-            Select a building type
+            Select a Building Type
           </option>
           {BUILDING_TYPES.map((type) => (
             <option key={type} value={type} style={{ color: "#191C1F" }}>

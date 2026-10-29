@@ -58,14 +58,14 @@ export default async function InsightArticlePage(props: PageProps<"/insights/[sl
                     {section.body.map((para, j) => <p key={j}>{para}</p>)}
                   </section>
                 ))}
-                <div className="amz-article-contact"><p className="amz-insight-eyebrow">Put ideas into practice</p><h2>What Does This Mean for Your Building?</h2><p>Talk with our team about equipment, project planning and the next step for your facility.</p><Link href="/contact" className="amz-insight-read">Discuss your project →</Link></div>
+                <div className="amz-article-contact"><p className="amz-insight-eyebrow">Put ideas into practice</p><h2>What Does This Mean for Your Building?</h2><p>Talk with our team about equipment, project planning and the next step for your facility.</p><Link href="/contact" className="amz-insight-read">Discuss Your Project →</Link></div>
               </div>
             </div>
           </div>
         </article>
         <section className="amz-insights-section amz-insights-related" aria-labelledby="related-heading">
           <div className="amz-insights-container">
-            <div className="amz-insights-heading"><h2 id="related-heading">Keep Reading</h2><Link href="/insights">All insights →</Link></div>
+            <div className="amz-insights-heading"><h2 id="related-heading">Keep Reading</h2><Link href="/insights">All Insights →</Link></div>
             <div className="amz-insights-grid">{others.map(a => <InsightCard key={a.slug} article={a} />)}</div>
           </div>
         </section>

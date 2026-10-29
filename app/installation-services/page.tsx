@@ -18,19 +18,19 @@ const PILLARS = [
     title: "Design-Build Construction",
     text: "One contract, one team accountable for the drawings and the install, coordinated so a change on paper doesn't become a surprise on site.",
     href: "/products-by-system-type",
-    linkLabel: "See the equipment we specify",
+    linkLabel: "See the Equipment We Specify",
   },
   {
     title: "Utility & Incentive Management",
     text: "We identify, estimate and secure the utility and federal incentives a project qualifies for, and file the paperwork so the rebate actually lands.",
     href: "/utility-incentive-management",
-    linkLabel: "See the incentive programs",
+    linkLabel: "See the Incentive Programs",
   },
   {
     title: "Integrated Financing Solutions",
     text: "Where the upfront cost is the obstacle, our funding-partner network gets project financing in front of you alongside the mechanical proposal, not after it.",
     href: "/contact",
-    linkLabel: "Ask about financing",
+    linkLabel: "Ask About Financing",
   },
 ] as const;
 

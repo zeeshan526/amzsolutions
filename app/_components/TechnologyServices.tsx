@@ -4,10 +4,10 @@ import ArrowIcon from "./ArrowIcon";
 import { AMZ_TECH_MENU } from "../_lib/nav";
 
 const DETAILS = [
-  { image: "/images/services/systems.jpg", text: "Find efficient heating, cooling, ventilation and heat recovery equipment for your building’s system requirements.", action: "Explore system types" },
-  { image: "/images/services/manufacturers.jpg", text: "Explore our manufacturer partners and the HVAC technologies they bring to commercial and industrial projects.", action: "Meet our manufacturers" },
-  { image: "/images/services/installation.jpg", text: "Bring your project from specification to operation with coordinated installation, clear communication and start-up support.", action: "Explore installation services" },
-  { image: "/images/services/incentives.jpg", text: "Identify eligible utility incentives and coordinate assessments, applications and documentation alongside your equipment upgrade.", action: "Explore utility incentives" },
+  { image: "/images/services/systems.jpg", text: "Find efficient heating, cooling, ventilation and heat recovery equipment for your building’s system requirements.", action: "Explore System Types" },
+  { image: "/images/services/manufacturers.jpg", text: "Explore our manufacturer partners and the HVAC technologies they bring to commercial and industrial projects.", action: "Meet Our Manufacturers" },
+  { image: "/images/services/installation.jpg", text: "Bring your project from specification to operation with coordinated installation, clear communication and start-up support.", action: "Explore Installation Services" },
+  { image: "/images/services/incentives.jpg", text: "Identify eligible utility incentives and coordinate assessments, applications and documentation alongside your equipment upgrade.", action: "Explore Utility Incentives" },
 ];
 
 export default function TechnologyServices({ overview = false }: { overview?: boolean }) {

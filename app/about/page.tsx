@@ -143,7 +143,7 @@ export default function AboutPage() {
               ))}
             </ul>
             <Link href="/impact" className="amz-link-arrow" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15, color: "#1462A7", textDecoration: "none" }}>
-              See our Social Impact
+              See Our Social Impact
               <ArrowIcon />
             </Link>
           </div>
@@ -163,7 +163,7 @@ export default function AboutPage() {
               className="amz-btn-accent"
               style={{ display: "inline-flex", alignItems: "center", gap: 10, height: 56, padding: "0 32px", borderRadius: 999, background: "#F99615", color: "#191C1F", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 16, textDecoration: "none" }}
             >
-              How we work
+              How We Work
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#191C1F" strokeWidth="2.4" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
                 <path d="M4 12h16M14 6l6 6-6 6" />
               </svg>
