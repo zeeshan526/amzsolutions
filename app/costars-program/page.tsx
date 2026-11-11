@@ -4,12 +4,14 @@ import ContactForm from "../contact/ContactForm";
 import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "COSTARS Program | AMZ Energy Systems",
   description:
-    "AMZ Energy Systems is a COSTARS member, letting Pennsylvania schools, municipalities and state-affiliated entities purchase HVAC equipment and installation services through the Commonwealth's cooperative purchasing program.",
-};
+    "AMZ Energy Systems is a COSTARS member, so Pennsylvania schools and municipalities can buy HVAC equipment and installation through cooperative purchasing.",
+  path: "/costars-program",
+});
 
 const COVERED = [
   "Unit ventilators and dedicated outside air systems",

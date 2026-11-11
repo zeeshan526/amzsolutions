@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import ArrowIcon from "./_components/ArrowIcon";
@@ -459,10 +460,12 @@ function HeroScrollStage() {
   return (
     <section data-screen-label="Hero" ref={trackRef} style={{ position: "relative", background: "#0F4E85", height: HERO_HEIGHT }}>
       <div ref={stageRef} className="amz-hero-stage">
-        {HERO_OVERLAYS.map((block, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={block.poster} ref={el => { posterRefs.current[i] = el; }} src={block.poster} alt="" aria-hidden="true" className="amz-hero-media amz-hero-poster" style={{ opacity: i === 0 ? 1 : 0 }} />
-        ))}
+        {/* next/image "fill" needs a positioned parent other than the sticky stage. */}
+        <div aria-hidden="true" className="amz-hero-media">
+          {HERO_OVERLAYS.map((block, i) => (
+            <Image key={block.poster} ref={el => { posterRefs.current[i] = el; }} src={block.poster} alt="" fill sizes="100vw" preload={i === 0} className="amz-hero-media amz-hero-poster" style={{ opacity: i === 0 ? 1 : 0 }} />
+          ))}
+        </div>
         <video ref={videoRef} poster={HERO_OVERLAYS[0].poster} muted playsInline preload="auto" disablePictureInPicture aria-hidden="true" tabIndex={-1} className="amz-hero-media" style={{ opacity: 0 }} />
         <div aria-hidden="true" className="amz-hero-media amz-hero-shade" />
         <span ref={loadingRef} className="amz-hero-loading" role="status">Preparing your view…</span>
@@ -613,8 +616,7 @@ function MarketCard({ market }: { market: (typeof VERTICALS)[number] }) {
         <article className="amz-flip-face amz-flip-front" inert={flipped} aria-hidden={flipped}>
           <div style={{ position: "relative", aspectRatio: "4 / 3", background: "#E3E5E8", flex: "none" }}>
             {market.img ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={market.img} alt={market.alt} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+              <Image src={market.img} alt={market.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 420px" style={{ objectFit: "cover" }} />
             ) : (
               <span aria-hidden style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "radial-gradient(circle at 30% 20%,#1B77C6 0%,#0F4E85 55%,#08304F 100%)", color: "#AFD3F3" }}>
                 <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="butt" strokeLinejoin="miter">
@@ -790,9 +792,9 @@ export default function Home() {
             <path className="amz-swoosh" pathLength={1} d="M-160,760 A2400,2400 0 0 1 1760,300" fill="none" stroke="rgba(125,185,237,.22)" strokeWidth="22" />
           </svg>
           <div className="amz-load-mark" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/images/logo/amz-logo-white.png"
+              loading="eager"
               alt="AMZ Energy Systems"
               width={471}
               height={574}
@@ -859,8 +861,7 @@ export default function Home() {
             <div className="amz-marquee" style={{ display: "flex", width: "max-content", alignItems: "center", gap: "clamp(48px,6vw,88px)", padding: "0 clamp(24px,3vw,44px)" }}>
               {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((p, i) => (
                 <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" className="amz-partner-logo" aria-label={`${p.alt} (opens in a new tab)`} aria-hidden={i >= PARTNER_LOGOS.length} tabIndex={i >= PARTNER_LOGOS.length ? -1 : undefined}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.src} alt={p.alt} style={{ display: "block", height: "clamp(30px,3.6vw,44px)", width: "auto" }} />
+                  <Image src={p.src} alt={p.alt} width={440} height={88} style={{ display: "block", height: "clamp(30px,3.6vw,44px)", width: "auto" }} />
                 </a>
               ))}
             </div>
@@ -1145,8 +1146,7 @@ export default function Home() {
               {PARTNER_CARDS.map((p, i) => (
                 <a key={p.alt} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} product range (opens in a new tab)`} className="amz-partner-card amz-quick amz-leaf" style={{ display: "flex", flexDirection: "column", background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 16, padding: 26, color: "inherit", textDecoration: "none" }}>
                   <div className="amz-pcard-logo" style={{ position: "relative" }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.logo} alt={p.alt} style={{ maxHeight: 40, maxWidth: 170, width: "auto", height: "auto" }} />
+                    <Image src={p.logo} alt={p.alt} width={340} height={80} style={{ maxHeight: 40, maxWidth: 170, width: "auto", height: "auto" }} />
                     <span aria-hidden className="amz-pcard-num" style={{ position: "absolute", top: 12, left: 14 }}>{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <p style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "#5A6068", margin: "0 0 12px" }}>
@@ -1230,8 +1230,7 @@ export default function Home() {
                         }}
                       >
                         {t.avatar ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={t.avatar} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                          <Image src={t.avatar} alt="" fill sizes="96px" style={{ objectFit: "cover" }} />
                         ) : (
                           <PlaceholderAvatar />
                         )}
@@ -1337,8 +1336,7 @@ export default function Home() {
             <div className="amz-mosaic" style={{ display: "grid", gap: "clamp(10px,1.2vw,16px)", gridAutoFlow: "dense", marginBottom: "clamp(36px,5vw,56px)" }}>
               {MOSAIC.map((m, i) => (
                 <figure key={m.alt} className={`amz-tile amz-wipe${i % 2 === 0 ? " amz-leaf" : ""}`} style={{ ["--i" as string]: i, gridColumn: m.span.split(" / ")[0], gridRow: m.span.split(" / ")[1], margin: 0, position: "relative", borderRadius: 16, overflow: "hidden", background: "#E3E5E8" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.img} alt={m.alt} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: m.pos }} />
+                  <Image src={m.img} alt={m.alt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: m.pos }} />
                   <figcaption aria-hidden="true" className="amz-tile-cap">{m.alt}</figcaption>
                 </figure>
               ))}
@@ -1377,8 +1375,7 @@ export default function Home() {
               >
                 <div className="amz-marquee" style={{ display: "flex", width: "max-content", alignItems: "center", gap: "clamp(48px,6vw,88px)", padding: "0 clamp(24px,3vw,44px)" }}>
                   {[...VOLUNTEER_LOGOS, ...VOLUNTEER_LOGOS].map((v, i) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={i} src={v.src} alt={i < VOLUNTEER_LOGOS.length ? v.alt : ""} aria-hidden={i >= VOLUNTEER_LOGOS.length} loading="lazy" style={{ height: "clamp(30px,3.6vw,44px)", width: "auto", flex: "none" }} />
+                    <Image key={i} src={v.src} alt={i < VOLUNTEER_LOGOS.length ? v.alt : ""} aria-hidden={i >= VOLUNTEER_LOGOS.length} width={440} height={88} style={{ height: "clamp(30px,3.6vw,44px)", width: "auto", flex: "none" }} />
                   ))}
                 </div>
               </div>

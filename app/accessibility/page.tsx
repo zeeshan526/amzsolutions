@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "../_components/LegalPage";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Accessibility Statement | AMZ Energy Systems",
   description:
     "How AMZ Energy Systems works to keep this website usable for everyone, what we have built in, where we know we fall short, and how to tell us about a barrier.",
-};
+  path: "/accessibility",
+});
 
 const UPDATED = "20 September 2026";
 

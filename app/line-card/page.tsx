@@ -4,12 +4,14 @@ import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { LINE_CARD_HREF } from "../_lib/lineCard";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Line Card | AMZ Energy Systems",
   description:
     "Download the current AMZ Energy Systems product line card, every manufacturer we represent, organised by category.",
-};
+  path: "/line-card",
+});
 
 export default function LineCardPage() {
   return (

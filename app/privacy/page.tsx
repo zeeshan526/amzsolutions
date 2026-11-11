@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "../_components/LegalPage";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | AMZ Energy Systems",
   description:
     "How AMZ Energy Systems collects, uses and protects the information you share with us when you request a quote, contact our engineers or use this website.",
-};
+  path: "/privacy",
+});
 
 const UPDATED = "20 September 2026";
 

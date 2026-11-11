@@ -6,12 +6,14 @@ import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { SYSTEM_CATEGORIES } from "../_lib/systemTypes";
 import SystemTypeExplorer from "./SystemTypeExplorer";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Products by System Type | AMZ Energy Systems",
   description:
-    "Air handlers, chillers, heat pumps, DX and heat recovery, humidity control and more, the equipment AMZ Energy Systems specifies and installs, organised by system type.",
-};
+    "Air handlers, chillers, heat pumps, heat recovery, humidity control and more: the commercial HVAC equipment AMZ Energy Systems supplies, by system type.",
+  path: "/products-by-system-type",
+});
 
 const MANUFACTURER_COUNT = new Set(SYSTEM_CATEGORIES.flatMap((c) => c.lines.map((l) => l.brand))).size;
 const LINE_COUNT = SYSTEM_CATEGORIES.reduce((sum, c) => sum + c.lines.length, 0);

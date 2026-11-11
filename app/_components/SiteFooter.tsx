@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { AMZ_FOOTER_COLUMNS } from "../_lib/nav";
@@ -11,8 +12,7 @@ export default function SiteFooter() {
       <div className="amz-reveal" style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(56px,8vw,88px) clamp(20px,4vw,40px) 0" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: "clamp(32px,4vw,56px)", paddingBottom: "clamp(40px,5vw,56px)", borderBottom: "1px solid rgba(255,255,255,.14)" }}>
           <div style={{ minWidth: 0 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/logo/amz-logo-white.png" alt="AMZ Energy Systems" width={471} height={574} style={{ display: "block", height: 76, width: "auto", marginBottom: 24 }} />
+            <Image src="/images/logo/amz-logo-white.png" alt="AMZ Energy Systems" width={471} height={574} style={{ display: "block", height: 76, width: "auto", marginBottom: 24 }} />
             <p style={{ fontSize: "clamp(1.0625rem,.98rem + .35vw,1.25rem)", lineHeight: 1.6, color: "#FFFFFF", margin: 0, maxWidth: "36ch" }}>
               We engineer, install and maintain the mechanical systems that decide whether a building performs, and hand over the numbers that prove it.
             </p>

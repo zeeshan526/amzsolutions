@@ -5,12 +5,14 @@ import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import IncentivePrograms from "./IncentivePrograms";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Utility Incentive Management | AMZ Energy Systems",
   description:
-    "PECO rebates, the New Jersey Direct Install Program and other utility, state and federal incentives, identified, estimated and filed as part of your mechanical project.",
-};
+    "PECO rebates, the NJ Direct Install Program and other utility, state and federal incentives, identified, estimated and filed for your HVAC project.",
+  path: "/utility-incentive-management",
+});
 
 export default function UtilityIncentiveManagementPage() {
   return (

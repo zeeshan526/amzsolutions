@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -82,10 +83,8 @@ export default function SiteHeader() {
               beside it, "AMZ" stacked over "Energy Systems". */}
           <Link href="/" aria-label="AMZ Energy Systems | home" style={{ flex: "none", display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <span className="amz-logo-slot">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="amz-logo-hero" src="/images/logo/amz-logo-white.png" alt="" width={471} height={574} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="amz-logo-stuck" src="/images/logo/amz-logo.png" alt="" width={471} height={574} />
+              <Image className="amz-logo-hero" src="/images/logo/amz-logo-white.png" alt="" width={471} height={574} loading="eager" />
+              <Image className="amz-logo-stuck" src="/images/logo/amz-logo.png" alt="" width={471} height={574} loading="eager" />
             </span>
             <span className="amz-logo-t amz-logo-words" style={{ flexDirection: "column", justifyContent: "center", gap: 2, color: "#FFFFFF" }}>
               <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 19, lineHeight: 1, letterSpacing: "-.01em" }}>AMZ</span>
@@ -204,8 +203,7 @@ export default function SiteHeader() {
           >
             <div style={{ flex: "none", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 24px", borderBottom: "1px solid rgba(255,255,255,.12)" }}>
               <span style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/logo/amz-mark-small.png" alt="" width={298} height={278} style={{ display: "block", height: 30, width: "auto" }} />
+                <Image src="/images/logo/amz-mark-small.png" alt="" width={298} height={278} style={{ display: "block", height: 30, width: "auto" }} />
                 <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 21, letterSpacing: "-.01em", color: "#FFFFFF" }}>AMZ</span>
               </span>
               <button

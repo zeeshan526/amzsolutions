@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Social Impact | AMZ Energy Systems",
   description:
-    "Crew time, equipment and know-how given to organisations across the Philadelphia area, Stop Soldiers Suicide, My Philly Parks, ACCT Philly, Caring for Friends and Habitat Philadelphia.",
-};
+    "Crew time, equipment and know-how AMZ Energy Systems gives to Philadelphia organizations, including Habitat Philadelphia and My Philly Parks.",
+  path: "/impact",
+});
 
 const MOSAIC = [
   { span: "span 4 / span 2", img: "/images/impact/tree-planting.jpg", alt: "Three AMZ staff beside a newly planted sapling on a restored creek bank", pos: "center 42%" },
@@ -44,8 +47,7 @@ export default function ImpactPage() {
             <div className="amz-mosaic" style={{ display: "grid", gap: "clamp(10px,1.2vw,16px)", gridAutoFlow: "dense" }}>
               {MOSAIC.map((m) => (
                 <figure key={m.alt} className="amz-tile" style={{ gridColumn: m.span.split(" / ")[0], gridRow: m.span.split(" / ")[1], margin: 0, position: "relative", borderRadius: 16, overflow: "hidden", background: "#E3E5E8" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.img} alt={m.alt} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: m.pos }} />
+                  <Image src={m.img} alt={m.alt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: m.pos }} />
                 </figure>
               ))}
             </div>

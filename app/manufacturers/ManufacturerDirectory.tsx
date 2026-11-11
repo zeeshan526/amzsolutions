@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
@@ -105,8 +106,7 @@ export default function ManufacturerDirectory() {
             <li key={m.name} className="amz-partner-card" style={{ display: "flex", flexDirection: "column", background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 16, padding: 22 }}>
               <div style={{ height: 44, display: "flex", alignItems: "center", marginBottom: 16 }}>
                 {m.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={m.logo} alt={m.name} style={{ maxHeight: 34, maxWidth: 150, width: "auto", height: "auto" }} />
+                  <Image src={m.logo} alt={m.name} width={300} height={68} style={{ maxHeight: 34, maxWidth: 150, width: "auto", height: "auto" }} />
                 ) : (
                   <span
                     aria-hidden

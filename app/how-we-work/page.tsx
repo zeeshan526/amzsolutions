@@ -4,12 +4,14 @@ import Link from "next/link";
 import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How We Work | AMZ Energy Systems",
   description:
-    "From walking the building to handing over the commissioning readings, the four-step process AMZ Energy Systems runs on every mechanical project, and what it gives the specifying engineer to check.",
-};
+    "The four-step process AMZ Energy Systems runs on every mechanical project, from walking the building to handing over the commissioning readings.",
+  path: "/how-we-work",
+});
 
 const STEPS = [
   { n: "01", title: "Walk the Building", text: "Plant room, risers, the zones that complain. Before any selection is made, we look at what's actually there, not what the as-builts say should be there." },

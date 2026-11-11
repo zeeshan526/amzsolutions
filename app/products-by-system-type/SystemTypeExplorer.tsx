@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 
@@ -129,8 +130,7 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
                 <>
                   <span style={{ height: 44, display: "flex", alignItems: "center", marginBottom: 14 }}>
                     {logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={logo} alt="" loading="lazy" style={{ maxHeight: 40, maxWidth: 150, width: "auto", height: "auto" }} />
+                      <Image src={logo} alt="" width={300} height={80} style={{ maxHeight: 40, maxWidth: 150, width: "auto", height: "auto" }} />
                     ) : (
                       <span aria-hidden style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 10, background: "#EEF5FC", color: "#1462A7", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 15 }}>
                         {monogram(line.brand)}

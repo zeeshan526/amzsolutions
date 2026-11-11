@@ -4,11 +4,14 @@ import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { INSIGHT_ARTICLES } from "../_lib/insights";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Insights | AMZ Energy Systems",
-  description: "Articles on building decarbonization, energy policy, utility incentives and practical HVAC strategy for building owners and engineers.",
-};
+  description:
+    "Articles on building decarbonization, energy policy, utility incentives and practical HVAC strategy for building owners and engineers.",
+  path: "/insights",
+});
 
 export default function InsightsPage() {
   const [featured, ...articles] = INSIGHT_ARTICLES;

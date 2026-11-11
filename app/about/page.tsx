@@ -5,12 +5,14 @@ import ArrowIcon from "../_components/ArrowIcon";
 import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us | AMZ Energy Systems",
   description:
-    "A locally-owned Philadelphia-area HVAC solutions provider bringing decades of HVAC expertise to high-efficiency systems, low-carbon heating and healthy buildings across Eastern Pennsylvania, South Jersey and Delaware.",
-};
+    "A locally owned Philadelphia HVAC provider: high-efficiency systems, low-carbon heating and healthy buildings in Eastern PA, South Jersey and Delaware.",
+  path: "/about",
+});
 
 const PILLARS = [
   {

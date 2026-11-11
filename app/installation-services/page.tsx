@@ -6,12 +6,14 @@ import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import InstallationProcessStepper from "./InstallationProcessStepper";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Installation Services | AMZ Energy Systems",
   description:
-    "Design-build construction, utility incentive management and integrated financing, how AMZ Energy Systems plans and runs a mechanical installation from plant room to rooftop.",
-};
+    "Design-build construction, utility incentive management and integrated financing for commercial HVAC installations, from plant room to rooftop.",
+  path: "/installation-services",
+});
 
 const PILLARS = [
   {

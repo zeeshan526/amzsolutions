@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "../_components/LegalPage";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use | AMZ Energy Systems",
   description:
-    "The terms that apply when you use the AMZ Energy Systems website, including how to treat the technical guidance, selection tools and product information published here.",
-};
+    "The terms that apply when you use the AMZ Energy Systems website, including how to treat the technical guidance and product information published here.",
+  path: "/terms",
+});
 
 const UPDATED = "20 September 2026";
 

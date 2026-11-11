@@ -5,12 +5,14 @@ import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { MANUFACTURER_CATEGORIES, MANUFACTURERS } from "../_lib/manufacturers";
 import ManufacturerDirectory from "./ManufacturerDirectory";
+import { pageMetadata } from "../_lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Products by Manufacturer | AMZ Energy Systems",
   description:
     "The manufacturer partners AMZ Energy Systems represents across chillers, air handling, VRF, terminal units, water treatment and more.",
-};
+  path: "/manufacturers",
+});
 
 export default function ManufacturersPage() {
   return (
