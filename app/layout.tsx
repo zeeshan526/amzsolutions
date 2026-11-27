@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
-import { Archivo, Overpass } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { jsonLdHtml, OG_IMAGE, ORGANIZATION_JSON_LD, SITE_URL } from "./_lib/seo";
 
-// Site typography: Overpass for headings and titles, Archivo for everything else.
-const archivo = Archivo({
+/* Site typography: Overpass for headings and titles, Archivo for everything else. Both are
+   self-hosted variable fonts (latin, weights 100-900, from Fontsource, OFL-1.1) so builds
+   never depend on fetching from Google Fonts, which broke the Vercel build. */
+const archivo = localFont({
+  src: "./fonts/archivo-latin-wght.woff2",
   variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const overpass = Overpass({
+const overpass = localFont({
+  src: "./fonts/overpass-latin-wght.woff2",
   variable: "--font-overpass",
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: "100 900",
+  display: "swap",
 });
 
 const HOME_TITLE = "AMZ Energy Systems | Building Performance";
