@@ -4,10 +4,10 @@ import ArrowIcon from "./ArrowIcon";
 import { AMZ_TECH_MENU } from "../_lib/nav";
 
 const DETAILS = [
-  { image: "/images/services/systems.jpg", text: "Find efficient heating, cooling, ventilation and heat recovery equipment for your building’s system requirements.", action: "Explore System Types" },
-  { image: "/images/services/manufacturers.jpg", text: "Explore our manufacturer partners and the HVAC technologies they bring to commercial and industrial projects.", action: "Meet Our Manufacturers" },
-  { image: "/images/services/installation.jpg", text: "Bring your project from specification to operation with coordinated installation, clear communication and start-up support.", action: "Explore Installation Services" },
-  { image: "/images/services/incentives.jpg", text: "Identify eligible utility incentives and coordinate assessments, applications and documentation alongside your equipment upgrade.", action: "Explore Utility Incentives" },
+  { image: "/images/services/v2-system-types.webp", text: "Find efficient heating, cooling, ventilation and heat recovery equipment for your building’s system requirements.", action: "Explore System Types" },
+  { image: "/images/services/v2-manufacturers.webp", text: "Explore our manufacturer partners and the HVAC technologies they bring to commercial and industrial projects.", action: "Meet Our Manufacturers" },
+  { image: "/images/services/v2-installation.webp", text: "Bring your project from specification to operation with coordinated installation, clear communication and start-up support.", action: "Explore Installation Services" },
+  { image: "/images/services/v2-incentives.webp", text: "Identify eligible utility incentives and coordinate assessments, applications and documentation alongside your equipment upgrade.", action: "Explore Utility Incentives" },
 ];
 
 export default function TechnologyServices({ overview = false }: { overview?: boolean }) {
@@ -16,7 +16,7 @@ export default function TechnologyServices({ overview = false }: { overview?: bo
       <div className="amz-services-container">
         <div className="amz-services-heading">
           <div><p className="amz-insight-eyebrow">Technologies &amp; Services</p><h2 id="services-heading">{overview ? "Find the Right Support for Your Project." : "Better Systems. Support at Every Step."}</h2></div>
-          {overview ? <p>Explore our equipment, manufacturer partners and services to plan your next building upgrade.</p> : <Link href="/technologies-services">Explore All Technologies &amp; Services <ArrowIcon /></Link>}
+          {overview && <p>Explore our equipment, manufacturer partners and services to plan your next building upgrade.</p>}
         </div>
         <div className="amz-services-grid">
           {AMZ_TECH_MENU.map((item, i) => (

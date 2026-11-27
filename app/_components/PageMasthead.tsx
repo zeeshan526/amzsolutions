@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { AMZ_COMPANY } from "../_lib/contact";
+import BlueprintBackdrop from "./BlueprintBackdrop";
 
 /* Shared masthead for interior (non-homepage) pages, a dark, breadcrumbed hero that
    sits under the fixed SiteHeader. Modelled on LegalPage's masthead, but generic enough
@@ -32,18 +33,7 @@ export default function PageMasthead({
 }) {
   return (
     <section style={{ background: "#0F4E85", position: "relative", overflow: "hidden" }}>
-      <svg viewBox="0 0 1600 460" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "130%", height: "100%", opacity: 0.13 }}>
-        <path className="amz-swoosh" pathLength={1} d="M-160,400 A1900,1900 0 0 1 1740,150" fill="none" stroke="#FFFFFF" strokeWidth="30" />
-        <path className="amz-swoosh amz-swoosh-2" pathLength={1} d="M820,250 A1900,1900 0 0 1 1700,150" fill="none" stroke="#FFFFFF" strokeWidth="16" />
-      </svg>
-      {/* Glint sweep, in its own un-dimmed svg: the ambient line above lives inside a
-          13%-opacity group, which would cap the shine to the same faintness if it were
-          in there too. This one sits at full opacity so the sweep actually reads as
-          bright against the dark masthead. */}
-      <svg viewBox="0 0 1600 460" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "130%", height: "100%" }}>
-        <path className="amz-swoosh-glint" pathLength={1} d="M-160,400 A1900,1900 0 0 1 1740,150" fill="none" strokeWidth="4" />
-        <path className="amz-swoosh-glint amz-swoosh-glint-2" pathLength={1} d="M820,250 A1900,1900 0 0 1 1700,150" fill="none" strokeWidth="3" />
-      </svg>
+      <BlueprintBackdrop />
       <div
         style={{
           position: "relative",

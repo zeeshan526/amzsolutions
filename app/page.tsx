@@ -8,6 +8,7 @@ import ContactSection from "./_components/ContactSection";
 import SiteFooter from "./_components/SiteFooter";
 import SiteHeader from "./_components/SiteHeader";
 import TechnologyServices from "./_components/TechnologyServices";
+import WhyEngineers from "./_components/WhyEngineers";
 import { LINE_CARD_HREF } from "./_lib/lineCard";
 import { MARKET_SEGMENTS } from "./_lib/markets";
 import { TIMELINE, HERO_OVERLAYS, HERO_VIDEO, HERO_HEIGHT, HERO_FADE, progressToTime, type HeroOverlay } from "./_lib/hero";
@@ -44,8 +45,8 @@ const VERTICALS = [
     tag: "Commercial",
     title: "High-Rise Office & Residential",
     text: "Central chiller plant, tenant churn, and no tolerance for downtime on occupied floors. Staged replacement without emptying the building.",
-    img: "/images/verticals/office.webp",
-    alt: "High-rise office chiller plant",
+    img: "/images/verticals/office-skyline.webp",
+    alt: "Philadelphia high-rise skyline with rooftop air handling equipment at dusk",
   },
   {
     n: "02",
@@ -458,7 +459,7 @@ function HeroScrollStage() {
   }, []);
 
   return (
-    <section data-screen-label="Hero" ref={trackRef} style={{ position: "relative", background: "#0F4E85", height: HERO_HEIGHT }}>
+    <section data-screen-label="Hero" data-header-tone="media" ref={trackRef} style={{ position: "relative", background: "#0F4E85", height: HERO_HEIGHT }}>
       <div ref={stageRef} className="amz-hero-stage">
         {/* next/image "fill" needs a positioned parent other than the sticky stage. */}
         <div aria-hidden="true" className="amz-hero-media">
@@ -514,13 +515,13 @@ function HeroOverlayCopy({
       )}
       <Heading
         style={{
-          fontFamily: "var(--font-display)",
+          fontFamily: "var(--font-overpass)",
+          fontStyle: "normal",
           fontWeight: 700,
-          fontSize: "clamp(2.25rem,1.05rem + 5.2vw,4.5rem)",
-          lineHeight: 1.03,
-          letterSpacing: "-.022em",
+          fontSize: "clamp(2.25rem,1.05rem + 5.2vw,78px)",
+          lineHeight: 1.1,
           color: "#FFFFFF",
-          margin: "0 0 20px",
+          margin: "0 0 16px",
           // Off-centre blocks let the heading run the full column width so its edge lines
           // up with the body's, that shared edge is what reads as the alignment.
           maxWidth: block.align === "center" ? "20ch" : undefined,
@@ -531,11 +532,15 @@ function HeroOverlayCopy({
       </Heading>
       <p
         style={{
-          fontSize: "clamp(1rem,.95rem + .32vw,1.1875rem)",
-          lineHeight: 1.6,
-          color: "rgba(255,255,255,.9)",
+          fontFamily: "var(--font-archivo)",
+          fontStyle: "normal",
+          fontSize: 16,
+          lineHeight: 1.2,
+          color: "#FFFFFF",
           margin: 0,
-          maxWidth: block.align === "center" ? "62ch" : undefined,
+          // Wide enough that each hero description sits on two balanced lines.
+          maxWidth: block.align === "center" ? 600 : 700,
+          textWrap: "balance",
           marginInline: block.align === "center" ? "auto" : undefined,
         }}
       >
@@ -547,7 +552,7 @@ function HeroOverlayCopy({
             display: "flex",
             flexWrap: "wrap",
             gap: 14,
-            marginTop: 32,
+            marginTop: 20,
             justifyContent: block.align === "center" ? "center" : "flex-start",
           }}
         >
@@ -557,25 +562,25 @@ function HeroOverlayCopy({
                 key={cta.label}
                 href={cta.href}
                 tabIndex={tabbable ? 0 : -1}
-                className="amz-btn-accent"
+                className="amz-btn-accent amz-btn-blue"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 10,
-                  height: 58,
-                  padding: "0 34px",
+                  height: 52,
+                  padding: "0 28px",
                   borderRadius: 999,
-                  background: "#F99615",
-                  color: "#191C1F",
+                  background: "#0F77B7",
+                  color: "#FFFFFF",
                   fontFamily: "var(--font-display)",
-                  fontWeight: 600,
+                  fontWeight: 500,
                   fontSize: 16,
                   letterSpacing: ".01em",
                   textDecoration: "none",
                 }}
               >
                 {cta.label}
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#191C1F" strokeWidth="2" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
                   <path d="M4 12h16M14 6l6 6-6 6" />
                 </svg>
               </a>
@@ -614,26 +619,26 @@ function MarketCard({ market }: { market: (typeof VERTICALS)[number] }) {
     <div className={`amz-flip${flipped ? " is-flipped" : ""}`} onClick={() => setFlipped((f) => !f)}>
       <div className="amz-flip-inner">
         <article className="amz-flip-face amz-flip-front" inert={flipped} aria-hidden={flipped}>
-          <div style={{ position: "relative", aspectRatio: "4 / 3", background: "#E3E5E8", flex: "none" }}>
+          <div className="amz-mkt-media">
             {market.img ? (
-              <Image src={market.img} alt={market.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 420px" style={{ objectFit: "cover" }} />
+              <Image src={market.img} alt={market.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 640px" style={{ objectFit: "cover" }} />
             ) : (
-              <span aria-hidden style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "radial-gradient(circle at 30% 20%,#1B77C6 0%,#0F4E85 55%,#08304F 100%)", color: "#AFD3F3" }}>
-                <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="butt" strokeLinejoin="miter">
+              <span aria-hidden style={{ position: "absolute", inset: 0, display: "flex", alignItems: "flex-start", justifyContent: "flex-end", padding: 28, background: "radial-gradient(circle at 30% 20%,#1B77C6 0%,#0F4E85 55%,#08304F 100%)", color: "#AFD3F3" }}>
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="butt" strokeLinejoin="miter">
                   <path d="M2 21h20M3 21V11l5 3V11l5 3V11l5 3V5h3v16" />
                   <path d="M7 18h2M12 18h2M17 18h2" />
                 </svg>
               </span>
             )}
           </div>
-          <div style={{ display: "flex", flexDirection: "column", flex: "1 1 auto", padding: "22px 24px 18px" }}>
-            <p style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "#5A6068", margin: "0 0 10px" }}>
-              <span aria-hidden style={{ width: 18, height: 1, background: "#1462A7", flex: "none" }} />
+          <div className="amz-mkt-body">
+            <p className="amz-mkt-tag">
+              <span aria-hidden style={{ width: 18, height: 1, background: "#7DB9ED", flex: "none" }} />
               {market.tag}
             </p>
-            <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "clamp(20px,2vw,24px)", lineHeight: 1.3, letterSpacing: "-.004em", margin: "0 0 10px" }}>{market.title}</h3>
-            <p style={{ fontSize: 14, lineHeight: 1.65, color: "#444444", margin: "0 0 18px" }}>{market.text}</p>
-            <button type="button" className="amz-flip-toggle" aria-expanded={flipped} style={{ color: "#1462A7" }}>
+            <h3 className="amz-mkt-title">{market.title}</h3>
+            <p className="amz-mkt-text">{market.text}</p>
+            <button type="button" className="amz-flip-toggle" aria-expanded={flipped} style={{ color: "#FFFFFF" }}>
               What We Design Around {flipIcon}
             </button>
           </div>
@@ -871,7 +876,7 @@ export default function Home() {
         <TechnologyServices />
 
         {/* Positioning / How we work */}
-        <section className="amz-clip-x" id="positioning" data-screen-label="Positioning" style={{ padding: "clamp(64px,9vw,96px) 0", borderBottom: "1px solid #E3E5E8" }}>
+        <section className="amz-clip-x" id="positioning" data-screen-label="Positioning" style={{ padding: "clamp(64px,9vw,96px) 0", background: "#FFFFFF", borderBottom: "1px solid #E3E5E8" }}>
           <svg className="amz-deco amz-drift-l" aria-hidden="true" viewBox="0 0 400 400" style={{ top: "6%", left: -140, width: 380, height: 380, opacity: 0.5 }}>
             <circle cx="200" cy="200" r="150" fill="none" stroke="#AFD3F3" strokeWidth="2" strokeDasharray="4 10" />
             <circle cx="200" cy="200" r="96" fill="none" stroke="#D6E8F8" strokeWidth="18" />
@@ -880,25 +885,24 @@ export default function Home() {
             <circle cx="200" cy="200" r="160" fill="none" stroke="#D6E8F8" strokeWidth="22" />
             <circle cx="200" cy="200" r="104" fill="none" stroke="#AFD3F3" strokeWidth="2" strokeDasharray="4 10" />
           </svg>
-          <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <div className="amz-head" style={{ maxWidth: 760, margin: "0 auto 56px", textAlign: "center" }}>
+          <div style={{ maxWidth: 1550, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
+            <div className="amz-head" style={{ maxWidth: 760, margin: "0 auto clamp(24px,2.6vw,32px)", textAlign: "center" }}>
               <Eyebrow>How We Work</Eyebrow>
-              <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: "0 0 20px" }}>
-                We Solve the Mechanical Problem <span className="amz-accent">With You,</span> Not for You
+              <h2 style={{ fontWeight: 600, fontSize: "clamp(28px,2.6vw,36px)", lineHeight: 1.2, letterSpacing: "-.01em", color: "#1C1E21", margin: 0 }}>
+                We Solve the Mechanical Problem
+                <br />
+                With You, Not for You
               </h2>
-              <p style={{ fontSize: "clamp(1.0625rem,.98rem + .35vw,1.25rem)", lineHeight: 1.6, color: "#444444", margin: 0 }}>
-                Most mechanical problems arrive already half-diagnosed. The useful work happens in the room where the engineer, the contractor and the owner are all looking at the same numbers, so we start on the drawings, not the catalogue.
-              </p>
             </div>
             <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,232px),1fr))", gap: 20 }}>
               {STEPS.map((s, i) => (
-                <li key={s.n} className={`amz-step-card amz-reveal amz-leaf ${["amz-tint-1", "", "amz-tint-3", "amz-tint-2"][i % 4]}`} style={{ background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 16, padding: "30px 26px 26px", position: "relative", overflow: "hidden" }}>
-                  <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, width: 130, height: 60, opacity: 0.16 }}>
-                    <path d="M-10,52 A240,240 0 0 1 210,16" fill="none" stroke="#1462A7" strokeWidth="8" />
+                <li key={s.n} className="amz-step-card amz-reveal amz-leaf" style={{ background: i % 2 === 0 ? "#F3F0EB" : "#FFFFFF", border: "1px solid #E6E3DE", borderRadius: 14, padding: "28px 24px 30px", minHeight: 260, position: "relative", overflow: "hidden" }}>
+                  <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, width: 130, height: 50, opacity: 0.2 }}>
+                    <path d="M-10,52 A240,240 0 0 1 210,16" fill="none" stroke="#5B8DB8" strokeWidth="7" />
                   </svg>
-                  <p style={{ position: "relative", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 34, lineHeight: 1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums", color: "#AFD3F3", margin: "0 0 22px" }}>{s.n}</p>
-                  <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 20, lineHeight: 1.35, margin: "0 0 10px" }}>{s.title}</h3>
-                  <p style={{ fontSize: 14, lineHeight: 1.6, color: "#444444", margin: 0 }}>{s.text}</p>
+                  <p style={{ position: "relative", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 30, lineHeight: 1, fontVariantNumeric: "tabular-nums", color: "#AFD3F3", margin: "0 0 30px" }}>{s.n}</p>
+                  <h3 style={{ fontWeight: 500, fontSize: "clamp(19px,1.4vw,24px)", lineHeight: 1.3, color: "#1C1E21", margin: "0 0 18px" }}>{s.title}</h3>
+                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: "#5A6068", maxWidth: "78%", margin: 0 }}>{s.text}</p>
                 </li>
               ))}
             </ol>
@@ -906,16 +910,16 @@ export default function Home() {
         </section>
 
         {/* Verticals / markets */}
-        <section className="amz-clip-x" id="verticals" data-screen-label="Verticals" style={{ padding: "clamp(64px,9vw,96px) 0", background: "#F9FAFB", borderBottom: "1px solid #E3E5E8" }}>
-          <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <div className="amz-head" style={{ maxWidth: 680, margin: "0 auto 56px", textAlign: "center" }}>
+        <section className="amz-clip-x amz-mkt-section" id="verticals" data-screen-label="Verticals" style={{ background: "#F9FAFB", borderBottom: "1px solid #E3E5E8" }}>
+          <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
+            <div className="amz-head" style={{ maxWidth: 680, margin: "0 auto clamp(24px,3vh,36px)", textAlign: "center" }}>
               <Eyebrow>Markets We Serve</Eyebrow>
               <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: "0 0 20px" }}>
                 Many Industries, <span className="amz-accent">Many Solutions</span>
               </h2>
               <p style={{ fontSize: "clamp(1.0625rem,.98rem + .35vw,1.25rem)", lineHeight: 1.6, color: "#444444", margin: 0 }}>The equipment overlaps. The constraints do not, and the constraint is what decides the selection.</p>
             </div>
-            <ul className="amz-mkt amz-row" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "clamp(20px,2.4vw,32px)" }}>
+            <ul className="amz-mkt amz-row" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 20 }}>
               {VERTICALS.map((v, vi) => (
                 <li key={v.n} className={vi % 2 === 0 ? "amz-slide-l" : "amz-slide-r"}>
                   <MarketCard market={v} />
@@ -925,198 +929,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Engineers bento */}
-        <section id="engineers" data-screen-label="Why engineers choose AMZ" style={{ padding: "clamp(64px,9vw,104px) 0", background: "#191C1F", color: "#FFFFFF", position: "relative", overflow: "hidden" }}>
-          <div
-            aria-hidden
-            style={{
-              position: "absolute",
-              inset: 0,
-              opacity: 0.05,
-              backgroundImage: "linear-gradient(to right,#FFFFFF 1px,transparent 1px),linear-gradient(to bottom,#FFFFFF 1px,transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
-          />
-          <div style={{ position: "relative", maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <div style={{ maxWidth: 660, margin: "0 auto clamp(40px,5vw,60px)", textAlign: "center" }}>
-              <Eyebrow dark>For the Design Community</Eyebrow>
-              <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.75rem,1.2rem + 2.2vw,2.75rem)", lineHeight: 1.1, letterSpacing: "-.016em", margin: "0 0 18px", color: "#FFFFFF" }}>
-                Why Mechanical Engineers Choose AMZ
-              </h2>
-              <p style={{ fontSize: "clamp(1.0625rem,.98rem + .35vw,1.25rem)", lineHeight: 1.6, color: "rgba(255,255,255,.78)", margin: 0 }}>Four things a specifier can check. Each one is something you receive, not something we claim.</p>
-            </div>
-
-            <div className="amz-bento" style={{ display: "grid", gap: "clamp(16px,1.8vw,24px)" }}>
-              {/* Card 1, assumptions attached */}
-              <article className="amz-bcard" style={{ background: "#0F1418", border: "1px solid rgba(255,255,255,.10)", borderRadius: 20, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                <div style={{ padding: "clamp(24px,2.6vw,32px) clamp(24px,2.6vw,32px) 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "clamp(19px,2vw,23px)", lineHeight: 1.3, letterSpacing: "-.006em", margin: "0 0 10px", color: "#FFFFFF" }}>Assumptions Attached</h3>
-                  <p style={{ fontSize: 14, lineHeight: 1.65, color: "rgba(255,255,255,.72)", margin: 0, maxWidth: "42ch" }}>
-                    Every selection arrives with its load basis, part-load curve and sound data. Where we modelled instead of measured, the copy says so.
-                  </p>
-                </div>
-                <div aria-hidden style={{ position: "relative", flex: "1 1 auto", minHeight: 228, overflow: "hidden" }}>
-                  <svg viewBox="0 0 400 200" preserveAspectRatio="none" style={{ position: "absolute", left: 0, right: 0, bottom: 0, width: "100%", height: "52%" }}>
-                    <path d="M16,182 H384" stroke="rgba(255,255,255,.18)" strokeWidth="1" fill="none" />
-                    <path d="M16,182 V26" stroke="rgba(255,255,255,.18)" strokeWidth="1" fill="none" />
-                    <path d="M16,148 H384 M16,114 H384 M16,80 H384" stroke="rgba(255,255,255,.07)" strokeWidth="1" fill="none" />
-                    <path d="M100,182 V26 M196,182 V26 M292,182 V26" stroke="rgba(255,255,255,.05)" strokeWidth="1" fill="none" />
-                    <path className="amz-draw" d="M16,178 C96,172 132,146 196,128 C258,110 312,94 384,74" stroke="#7DB9ED" strokeWidth="2.5" fill="none" strokeLinecap="butt" />
-                    <path className="amz-draw amz-draw-2" d="M16,186 C104,183 148,170 210,158 C270,146 320,136 384,124" stroke="rgba(255,255,255,.34)" strokeWidth="2" strokeDasharray="7 5" fill="none" />
-                  </svg>
-                  <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "52%" }}>
-                    <span className="amz-cursor" style={{ position: "absolute", left: "4%", top: 0, bottom: 0, width: 1, background: "linear-gradient(to bottom,rgba(125,185,237,0),rgba(125,185,237,.62))" }} />
-                  </span>
-                  <div style={{ position: "absolute", top: "clamp(14px,2vw,22px)", left: "clamp(24px,2.6vw,32px)", right: "clamp(24px,2.6vw,32px)", display: "flex", flexDirection: "column", gap: 7 }}>
-                    <span className="amz-rise" style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "9px 13px", borderRadius: 9, background: "#151B21", border: "1px solid rgba(255,255,255,.12)", fontFamily: "var(--font-mono)", fontSize: 12, color: "rgba(255,255,255,.62)" }}>
-                      Load basis<span style={{ color: "#FFFFFF" }}>metered</span>
-                    </span>
-                    <span className="amz-rise amz-rise-2" style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "9px 13px", borderRadius: 9, background: "#151B21", border: "1px solid rgba(255,255,255,.12)", fontFamily: "var(--font-mono)", fontSize: 12, color: "rgba(255,255,255,.62)" }}>
-                      Part load 50%<span style={{ color: "#FFFFFF" }}>IPLV 0.42</span>
-                    </span>
-                    <span className="amz-rise amz-rise-3" style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "9px 13px", borderRadius: 9, background: "#10283C", border: "1px solid rgba(125,185,237,.40)", fontFamily: "var(--font-mono)", fontSize: 12, color: "#AFD3F3" }}>
-                      Sound at line<span style={{ color: "#FFFFFF" }}>62 dBA</span>
-                    </span>
-                  </div>
-                </div>
-              </article>
-
-              {/* Card 2, in the design meeting */}
-              <article className="amz-bcard" style={{ background: "#0F1418", border: "1px solid rgba(255,255,255,.10)", borderRadius: 20, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                <div style={{ padding: "clamp(24px,2.6vw,32px) clamp(24px,2.6vw,32px) 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "clamp(19px,2vw,23px)", lineHeight: 1.3, letterSpacing: "-.006em", margin: "0 0 10px", color: "#FFFFFF" }}>In the Design Meeting, Not Just the Bid</h3>
-                  <p style={{ fontSize: 14, lineHeight: 1.65, color: "rgba(255,255,255,.72)", margin: 0, maxWidth: "42ch" }}>
-                    We sit in the review while the scheme is still moving. If a cheaper line meets your spec you hear it before submittals, not after.
-                  </p>
-                </div>
-                <div aria-hidden style={{ position: "relative", flex: "1 1 auto", minHeight: 228, overflow: "hidden" }}>
-                  <div style={{ position: "absolute", inset: "clamp(14px,2vw,20px) clamp(24px,2.6vw,32px) 0", borderRadius: "10px 10px 0 0", background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.10)", borderBottom: 0, overflow: "hidden" }}>
-                    <div style={{ position: "absolute", inset: 0, padding: "16px 18px", display: "flex", flexDirection: "column", gap: 9 }}>
-                      <span style={{ display: "block", height: 7, width: "56%", borderRadius: 2, background: "rgba(255,255,255,.26)" }} />
-                      <span style={{ display: "block", height: 5, width: "88%", borderRadius: 2, background: "rgba(255,255,255,.12)" }} />
-                      <span style={{ display: "block", height: 5, width: "74%", borderRadius: 2, background: "rgba(255,255,255,.12)" }} />
-                      <span style={{ display: "block", height: 5, width: "82%", borderRadius: 2, background: "rgba(255,255,255,.12)" }} />
-                      <span className="amz-mark" style={{ display: "block", height: 5, width: "46%", borderRadius: 2, background: "#7DB9ED" }} />
-                      <span style={{ display: "block", height: 5, width: "78%", borderRadius: 2, background: "rgba(255,255,255,.12)" }} />
-                      <span style={{ display: "block", height: 5, width: "62%", borderRadius: 2, background: "rgba(255,255,255,.12)" }} />
-                      <span className="amz-mark amz-mark-2" style={{ display: "block", height: 5, width: "38%", borderRadius: 2, background: "#F99615" }} />
-                      <span style={{ display: "block", height: 5, width: "70%", borderRadius: 2, background: "rgba(255,255,255,.12)" }} />
-                    </div>
-                    <div className="amz-scan" style={{ position: "absolute", left: 0, right: 0, height: 64, background: "linear-gradient(to bottom,rgba(125,185,237,0),rgba(125,185,237,.16),rgba(125,185,237,0))" }} />
-                  </div>
-                  <span className="amz-pop" style={{ position: "absolute", right: "clamp(16px,2vw,26px)", top: "34%", display: "inline-flex", alignItems: "center", gap: 7, padding: "7px 11px", borderRadius: 999, background: "#0A1017", border: "1px solid rgba(125,185,237,.42)", fontFamily: "var(--font-mono)", fontSize: 11, color: "#AFD3F3", whiteSpace: "nowrap" }}>
-                    Pump head &minus;12 ft
-                  </span>
-                  <span className="amz-stamp" style={{ position: "absolute", right: "clamp(16px,2vw,26px)", bottom: "12%", display: "inline-flex", alignItems: "center", gap: 7, padding: "7px 12px", borderRadius: 999, background: "#0A1017", border: "1px solid rgba(255,255,255,.22)", fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 10, letterSpacing: ".14em", textTransform: "uppercase", color: "#FFFFFF", whiteSpace: "nowrap" }}>
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#7DB9ED" strokeWidth="3.2" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
-                      <path d="M4 12l5 5L20 6" />
-                    </svg>
-                    Reviewed pre-issue
-                  </span>
-                  <span className="amz-pop amz-pop-2" style={{ position: "absolute", left: "clamp(16px,2vw,26px)", bottom: "30%", display: "inline-flex", alignItems: "center", gap: 7, padding: "7px 11px", borderRadius: 999, background: "#0A1017", border: "1px solid rgba(249,150,21,.42)", fontFamily: "var(--font-mono)", fontSize: 11, color: "#FBB356", whiteSpace: "nowrap" }}>
-                    Alt line meets spec
-                  </span>
-                </div>
-              </article>
-
-              {/* Card 3, schedules that stay current */}
-              <article className="amz-bcard" style={{ background: "#0F1418", border: "1px solid rgba(255,255,255,.10)", borderRadius: 20, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                <div style={{ padding: "clamp(24px,2.6vw,32px) clamp(24px,2.6vw,32px) 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "clamp(19px,2vw,23px)", lineHeight: 1.3, letterSpacing: "-.006em", margin: "0 0 10px", color: "#FFFFFF" }}>Schedules That Stay Current</h3>
-                  <p style={{ fontSize: 14, lineHeight: 1.65, color: "rgba(255,255,255,.72)", margin: 0, maxWidth: "42ch" }}>
-                    Equipment moves, spec sections don&rsquo;t. We keep the schedule and the blocks current, so today&rsquo;s spec still matches what lands on site.
-                  </p>
-                </div>
-                <div aria-hidden style={{ position: "relative", flex: "1 1 auto", minHeight: 228, overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <span className="amz-glow" style={{ position: "absolute", left: "50%", top: "50%", width: "min(300px,86%)", aspectRatio: "1 / 1", marginLeft: "min(-150px,-43%)", transform: "translateY(-50%)", borderRadius: 999, background: "radial-gradient(circle,rgba(24,121,205,.42) 0%,rgba(20,98,167,.18) 42%,rgba(20,98,167,0) 72%)" }} />
-                  <span className="amz-wave" style={{ position: "absolute", left: "50%", top: "50%", width: "min(268px,78%)", aspectRatio: "1 / 1", margin: "min(-134px,-39%) 0 0 min(-134px,-39%)", borderRadius: 999, border: "1px solid rgba(125,185,237,.50)" }} />
-                  <span className="amz-wave amz-wave-2" style={{ position: "absolute", left: "50%", top: "50%", width: "min(268px,78%)", aspectRatio: "1 / 1", margin: "min(-134px,-39%) 0 0 min(-134px,-39%)", borderRadius: 999, border: "1px solid rgba(125,185,237,.34)" }} />
-                  <span className="amz-wave amz-wave-3" style={{ position: "absolute", left: "50%", top: "50%", width: "min(268px,78%)", aspectRatio: "1 / 1", margin: "min(-134px,-39%) 0 0 min(-134px,-39%)", borderRadius: 999, border: "1px solid rgba(249,150,21,.30)" }} />
-                  <div style={{ position: "relative", zIndex: 2, width: "min(146px,44%)", aspectRatio: "1 / 1" }}>
-                    <span className="amz-orbit" style={{ position: "absolute", inset: "-14%", borderRadius: 999, border: "1px solid rgba(255,255,255,.10)", borderTopColor: "#7DB9ED", borderRightColor: "rgba(125,185,237,.48)" }} />
-                    <span className="amz-orbit amz-orbit-rev" style={{ position: "absolute", inset: "-26%", borderRadius: 999, border: "1px dashed rgba(255,255,255,.12)", borderBottomColor: "rgba(249,150,21,.60)" }} />
-                    <span style={{ position: "absolute", inset: 0, borderRadius: 999, background: "radial-gradient(circle at 50% 34%,#1B77C6 0%,#0F4E85 52%,#08304F 100%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(125,185,237,.34),0 10px 34px rgba(20,98,167,.46)" }} />
-                    <span style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
-                      <span style={{ position: "relative", display: "inline-flex", fontFamily: "var(--font-mono)", fontSize: "clamp(19px,2.2vw,25px)", color: "#FFFFFF", letterSpacing: ".02em" }}>
-                        <span className="amz-rev-a">REV 03</span>
-                        <span className="amz-rev-b" style={{ position: "absolute", left: 0, top: 0, whiteSpace: "nowrap" }}>REV 04</span>
-                      </span>
-                      <span style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 10, letterSpacing: ".14em", textTransform: "uppercase", color: "#AFD3F3" }}>Schedule synced</span>
-                    </span>
-                  </div>
-                  <span className="amz-sheet" style={{ position: "absolute", left: "clamp(16px,2vw,24px)", top: "14%", display: "flex", flexDirection: "column", gap: 5, padding: "9px 12px", borderRadius: 10, background: "#141A21", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 8px 20px rgba(0,0,0,.36)" }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "rgba(255,255,255,.52)", letterSpacing: ".06em" }}>AHU-2 &middot; supersedes</span>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "rgba(255,255,255,.44)", textDecoration: "line-through" }}>1,200 CFM</span>
-                  </span>
-                  <span className="amz-sheet amz-sheet-2" style={{ position: "absolute", right: "clamp(16px,2vw,24px)", bottom: "22%", display: "flex", flexDirection: "column", gap: 5, padding: "9px 12px", borderRadius: 10, background: "#0E2B45", border: "1px solid rgba(125,185,237,.42)", boxShadow: "0 8px 20px rgba(0,0,0,.36)" }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "#AFD3F3", letterSpacing: ".06em" }}>AHU-2 &middot; current</span>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#FFFFFF" }}>1,450 CFM</span>
-                  </span>
-                  <div style={{ position: "absolute", left: "clamp(24px,2.6vw,32px)", right: "clamp(24px,2.6vw,32px)", bottom: "clamp(16px,2vw,22px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
-                    <span style={{ display: "flex", gap: 6, flex: "none" }}>
-                      <span className="amz-tick" style={{ display: "block", width: 22, height: 3, borderRadius: 2, background: "#7DB9ED" }} />
-                      <span className="amz-tick amz-tick-2" style={{ display: "block", width: 22, height: 3, borderRadius: 2, background: "#7DB9ED" }} />
-                      <span className="amz-tick amz-tick-3" style={{ display: "block", width: 22, height: 3, borderRadius: 2, background: "#7DB9ED" }} />
-                      <span className="amz-tick amz-tick-4" style={{ display: "block", width: 22, height: 3, borderRadius: 2, background: "#7DB9ED" }} />
-                    </span>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "rgba(255,255,255,.46)", whiteSpace: "nowrap" }}>Revit &middot; CAD &middot; 3-part</span>
-                  </div>
-                </div>
-              </article>
-
-              {/* Card 4, one engineer */}
-              <article className="amz-bcard" style={{ background: "#0F1418", border: "1px solid rgba(255,255,255,.10)", borderRadius: 20, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                <div style={{ padding: "clamp(24px,2.6vw,32px) clamp(24px,2.6vw,32px) 0" }}>
-                  <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "clamp(19px,2vw,23px)", lineHeight: 1.3, letterSpacing: "-.006em", margin: "0 0 10px", color: "#FFFFFF" }}>One Engineer, Start to Finish</h3>
-                  <p style={{ fontSize: 14, lineHeight: 1.65, color: "rgba(255,255,255,.72)", margin: 0, maxWidth: "42ch" }}>
-                    The person who sized it attends start-up and signs the readings, one named contact, no handover to a service desk halfway through the job.
-                  </p>
-                </div>
-                <div aria-hidden style={{ position: "relative", flex: "1 1 auto", minHeight: 228, overflow: "hidden", display: "flex", alignItems: "center" }}>
-                  <div style={{ position: "relative", width: "100%", padding: "0 clamp(24px,2.6vw,32px)" }}>
-                    <span style={{ position: "absolute", left: "clamp(24px,2.6vw,32px)", right: "clamp(24px,2.6vw,32px)", top: 23, height: 2, background: "rgba(255,255,255,.12)" }} />
-                    <span className="amz-fill" style={{ position: "absolute", left: "clamp(24px,2.6vw,32px)", right: "clamp(24px,2.6vw,32px)", top: 23, height: 2, background: "linear-gradient(90deg,#0F4E85,#7DB9ED 62%,#F99615)" }} />
-                    <div style={{ position: "relative", display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
-                      {[
-                        { label: "Survey", cls: "", path: "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z M9.6 10h4.8M12 7.6v4.8" },
-                        { label: "Select", cls: "-2", path: "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h6M9 16h4" },
-                        { label: "Start-up", cls: "-3", path: "M3 20V10l5-3v13 M8 20V6l7 3v11h6 M18 14h1M18 17h1" },
-                        { label: "Sign-off", cls: "-4", path: "M4 12l5 5L20 6 M4 20h16" },
-                      ].map((n, idx) => (
-                        <span key={n.label} className={`amz-node${n.cls}`} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 11 }}>
-                          <span
-                            style={{
-                              position: "relative",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              width: 46,
-                              height: 46,
-                              borderRadius: 999,
-                              background: "#0F1418",
-                              border: `1px solid ${idx === 3 ? "rgba(249,150,21,.44)" : "rgba(125,185,237,.40)"}`,
-                              boxShadow: "0 0 0 5px #0F1418",
-                            }}
-                          >
-                            <span style={{ position: "absolute", inset: 4, borderRadius: 999, background: idx === 3 ? "rgba(249,150,21,.13)" : "rgba(125,185,237,.12)" }} />
-                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true" style={{ position: "relative", color: idx === 3 ? "#F99615" : "#7DB9ED" }}>
-                              <path d={n.path} />
-                            </svg>
-                            <span className={`amz-ping${n.cls}`} style={{ position: "absolute", left: "50%", top: "50%", width: 64, height: 64, margin: "-32px 0 0 -32px", border: `1px solid ${idx === 3 ? "#F99615" : "#7DB9ED"}`, borderRadius: 999 }} />
-                          </span>
-                          <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "rgba(255,255,255,.72)", whiteSpace: "nowrap" }}>{n.label}</span>
-                        </span>
-                      ))}
-                    </div>
-                    <span aria-hidden style={{ position: "absolute", left: "clamp(24px,2.6vw,32px)", right: "clamp(24px,2.6vw,32px)", top: 23, height: 0 }}>
-                      <span className="amz-carrier" style={{ position: "absolute", left: 0, top: 0, width: 34, height: 34, margin: "-17px 0 0 -17px", borderRadius: 999, background: "radial-gradient(circle,rgba(125,185,237,.50),rgba(125,185,237,0) 70%)" }} />
-                    </span>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
+        {/* Why mechanical engineers choose AMZ */}
+        <WhyEngineers />
 
         {/* Premier partners */}
         <section id="partners" data-screen-label="Premier partners" style={{ padding: "clamp(64px,9vw,96px) 0", borderBottom: "1px solid #E3E5E8" }}>

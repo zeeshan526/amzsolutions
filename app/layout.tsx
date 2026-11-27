@@ -1,31 +1,19 @@
 import type { Metadata } from "next";
-import { Archivo, Source_Sans_3, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo, Overpass } from "next/font/google";
 import "./globals.css";
 import { jsonLdHtml, OG_IMAGE, ORGANIZATION_JSON_LD, SITE_URL } from "./_lib/seo";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
+// Site typography: Overpass for headings and titles, Archivo for everything else.
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const sourceSans = Source_Sans_3({
-  variable: "--font-source-sans",
+const overpass = Overpass({
+  variable: "--font-overpass",
   subsets: ["latin"],
-  weight: ["400", "600"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "600", "700", "800"],
 });
 
 const HOME_TITLE = "AMZ Energy Systems | Building Performance";
@@ -45,16 +33,23 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
+/* Some antivirus browser extensions stamp bis_skin_checked="1" on every <div> before React
+   hydrates, which React reports as a hydration mismatch (including on Next's own hidden
+   metadata <div>, where suppressHydrationWarning can't be set). Strip that one attribute
+   until the page has loaded; it has no meaning to the site. */
+const STRIP_EXTENSION_ATTRS = `(function(){var a="bis_skin_checked",d=document;function s(n){n.removeAttribute&&n.removeAttribute(a)}function all(){d.querySelectorAll("["+a+"]").forEach(s)}var o=new MutationObserver(function(m){m.forEach(function(r){if(r.type==="attributes")s(r.target);else r.addedNodes.forEach(function(n){if(n.nodeType===1){s(n);n.querySelectorAll&&n.querySelectorAll("["+a+"]").forEach(s)}})})});o.observe(d.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:[a]});d.addEventListener("DOMContentLoaded",all);addEventListener("load",function(){all();setTimeout(function(){o.disconnect()},3000)})})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${sourceSans.variable} ${plexMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${archivo.variable} ${overpass.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       {/* suppressHydrationWarning applies one level deep only, so <body> needs its own:
           extensions (Grammarly, ColorZilla) stamp attributes on it before React hydrates. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: STRIP_EXTENSION_ATTRS }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(ORGANIZATION_JSON_LD)} />
         {children}
       </body>

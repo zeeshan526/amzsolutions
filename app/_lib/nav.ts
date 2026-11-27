@@ -21,7 +21,6 @@ export const AMZ_FOOTER_COLUMNS = [
   {
     heading: "Technologies & Services",
     links: [
-      { label: "Overview", href: "/technologies-services" },
       { label: "Products by System Type", href: "/products-by-system-type" },
       { label: "Products by Manufacturer", href: "/manufacturers" },
       { label: "Installation Services", href: "/installation-services" },
@@ -29,7 +28,7 @@ export const AMZ_FOOTER_COLUMNS = [
     ],
   },
   {
-    heading: "Markets Served",
+    heading: "Industries",
     links: [
       { label: "Data Centers", href: "/#verticals" },
       { label: "Healthcare", href: "/#verticals" },
@@ -50,9 +49,9 @@ export const AMZ_FOOTER_COLUMNS = [
   {
     heading: "Resources",
     links: [
-      { label: "Insights", href: "/insights" },
       { label: "Line Card", href: "/line-card" },
       { label: "COSTARS Program", href: "/costars-program" },
+      { label: "Insights", href: "/insights" },
     ],
   },
 ] as const;

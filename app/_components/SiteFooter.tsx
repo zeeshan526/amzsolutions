@@ -1,78 +1,93 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { AMZ_FOOTER_COLUMNS } from "../_lib/nav";
+import { AMZ_CONTACT_HREF, AMZ_FOOTER_COLUMNS } from "../_lib/nav";
+import BackToTop from "./BackToTop";
 import NewsletterForm from "./NewsletterForm";
 
-/* Shared footer for every page, static markup, so this stays a server component. */
+/* Shared footer for every page: logo, mission and "Send a Message" call-out, the link
+   columns with the newsletter sign-up, then copyright, legal links and back-to-top, over
+   an animated blueprint/airflow backdrop. Styles live under .amz-ft in globals.css. */
+
+const FLOW_PATHS = [
+  { d: "M-20 140 C 300 90, 640 200, 980 130 S 1380 110, 1460 160", delay: "0s", warm: false },
+  { d: "M-20 470 C 280 520, 620 420, 960 480 S 1360 520, 1460 450", delay: "-6s", warm: true },
+  { d: "M-20 700 C 340 660, 700 750, 1060 690 S 1400 670, 1460 720", delay: "-11s", warm: false },
+];
 
 export default function SiteFooter() {
   return (
-    <footer style={{ background: "#0A1017", color: "#FFFFFF" }}>
-      <div className="amz-reveal" style={{ maxWidth: 1280, margin: "0 auto", padding: "clamp(56px,8vw,88px) clamp(20px,4vw,40px) 0" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: "clamp(32px,4vw,56px)", paddingBottom: "clamp(40px,5vw,56px)", borderBottom: "1px solid rgba(255,255,255,.14)" }}>
-          <div style={{ minWidth: 0 }}>
-            <Image src="/images/logo/amz-logo-white.png" alt="AMZ Energy Systems" width={471} height={574} style={{ display: "block", height: 76, width: "auto", marginBottom: 24 }} />
-            <p style={{ fontSize: "clamp(1.0625rem,.98rem + .35vw,1.25rem)", lineHeight: 1.6, color: "#FFFFFF", margin: 0, maxWidth: "36ch" }}>
+    <footer className="amz-ft">
+      <div className="amz-ft__bg" aria-hidden="true">
+        <div className="amz-ft__grid" />
+        <svg className="amz-ft__flow" viewBox="0 0 1440 800" preserveAspectRatio="none">
+          {FLOW_PATHS.map((p) => <path key={`b${p.d}`} className="base" d={p.d} />)}
+          {FLOW_PATHS.map((p) => <path key={`s${p.d}`} className={`streak${p.warm ? " warm" : ""}`} d={p.d} style={{ animationDelay: p.delay }} />)}
+        </svg>
+      </div>
+
+      <div className="amz-ft__inner">
+        <div className="amz-ft__top">
+          <div>
+            <Image className="amz-ft__logo" src="/images/logo/amz-logo-white.png" alt="AMZ Energy Systems" width={471} height={574} />
+            <p className="amz-ft__mission">
               We engineer, install and maintain the mechanical systems that decide whether a building performs, and hand over the numbers that prove it.
             </p>
           </div>
-          <div style={{ minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
-            <Link href="/contact" className="amz-footer-tel" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, padding: "18px 0", borderBottom: "1px solid rgba(255,255,255,.12)", textDecoration: "none" }}>
-              <span style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.56)" }}>Get in touch</span>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(18px,2vw,22px)", color: "#FFFFFF" }}>Send a Message &rarr;</span>
+          <div className="amz-ft__cta">
+            <Link className="amz-ft__send" href={AMZ_CONTACT_HREF}>
+              <span className="amz-ft__kicker">Get in Touch</span>
+              <span className="amz-ft__sendrow">
+                <span className="amz-ft__sendtext">Send a Message</span>
+                <span className="amz-ft__sendcircle" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </span>
+              </span>
             </Link>
-            <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 20, padding: "18px 0" }}>
-              <span style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.56)", paddingTop: 3 }}>Office</span>
-              <address style={{ fontStyle: "normal", textAlign: "right", fontSize: 15, lineHeight: 1.6, color: "#FFFFFF", margin: 0 }}>
+            <address className="amz-ft__office">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" />
+                <circle cx="12" cy="9" r="2.5" />
+              </svg>
+              <a href="https://maps.google.com/?q=100+W+Oxford+Street+Suite+W1200+Philadelphia+PA+19122" target="_blank" rel="noopener noreferrer">
                 100 W Oxford Street, Suite W1200
                 <br />
                 Philadelphia, PA 19122
-              </address>
-            </div>
+              </a>
+            </address>
           </div>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,180px),1fr))", gap: "clamp(28px,3vw,44px)", padding: "clamp(40px,5vw,56px) 0" }}>
+        <nav className="amz-ft__cols" aria-label="Footer">
           {AMZ_FOOTER_COLUMNS.map((col) => (
             <div key={col.heading}>
-              <p style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.56)", margin: "0 0 20px" }}>
-                <span aria-hidden style={{ width: 18, height: 1, background: "#7DB9ED", flex: "none" }} />
-                {col.heading}
-              </p>
-              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+              <h3 className="amz-ft__h">{col.heading}</h3>
+              <ul className="amz-ft__list">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    {l.href.startsWith("/#") ? (
-                      <a href={l.href} className="amz-footer-link" style={{ fontSize: 15, color: "rgba(255,255,255,.80)", textDecoration: "none" }}>
-                        {l.label}
-                      </a>
-                    ) : (
-                      <Link href={l.href} className="amz-footer-link" style={{ fontSize: 15, color: "rgba(255,255,255,.80)", textDecoration: "none" }}>
-                        {l.label}
-                      </Link>
-                    )}
+                    {/* Hash links back to the homepage need a full navigation to land on the anchor. */}
+                    {l.href.startsWith("/#") ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-          <div style={{ minWidth: 0 }}>
-            <p style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.56)", margin: "0 0 20px" }}>
-              <span aria-hidden style={{ width: 18, height: 1, background: "#7DB9ED", flex: "none" }} />
-              Newsletter
-            </p>
-            <p style={{ fontSize: 14, lineHeight: 1.6, color: "rgba(255,255,255,.72)", margin: "0 0 16px", maxWidth: "32ch" }}>Selection notes and spec changes, a few times a year. No sales mail.</p>
+          <div className="amz-ft__news">
+            <h3 className="amz-ft__h">Newsletter</h3>
+            <p>Selection notes and spec changes, a few times a year. No sales mail.</p>
             <NewsletterForm />
           </div>
-        </div>
+        </nav>
 
-        <div style={{ borderTop: "1px solid rgba(255,255,255,.14)", padding: "24px 0 32px", display: "flex", flexWrap: "wrap", gap: 20, justifyContent: "space-between", alignItems: "center" }}>
-          <p style={{ fontSize: 13, lineHeight: 1.5, color: "rgba(255,255,255,.56)", margin: 0 }}>&copy; 2026 AMZ Energy Systems &middot; Licence no. pending client fact</p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
-            <Link href="/privacy" style={{ fontSize: 13, color: "rgba(255,255,255,.56)" }}>Privacy</Link>
-            <Link href="/terms" style={{ fontSize: 13, color: "rgba(255,255,255,.56)" }}>Terms</Link>
-            <Link href="/accessibility" style={{ fontSize: 13, color: "rgba(255,255,255,.56)" }}>Accessibility</Link>
+        <div className="amz-ft__bottom">
+          <span>&copy; 2026 AMZ Energy Systems</span>
+          <div className="amz-ft__legal">
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/accessibility">Accessibility</Link>
+            <BackToTop />
           </div>
         </div>
       </div>
