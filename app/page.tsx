@@ -881,7 +881,7 @@ export default function Home() {
             </div>
             <ul className="amz-mkt amz-row" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 20 }}>
               {VERTICALS.map((v, vi) => (
-                <li key={v.n} className={vi % 2 === 0 ? "amz-slide-l" : "amz-slide-r"}>
+                <li key={v.n} className="amz-mkt-in" style={{ ["--i" as string]: vi }}>
                   <MarketCard market={v} />
                 </li>
               ))}

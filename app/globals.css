@@ -1315,7 +1315,7 @@ position:relative;overflow:hidden;isolation:isolate;background:var(--bg);color:v
 padding:clamp(56px,7vw,96px) clamp(20px,4vw,40px) 28px;font-family:var(--font-body)}
 .amz-ft *{box-sizing:border-box}
 .amz-ft a{color:inherit;text-decoration:none}
-.amz-ft a:focus-visible,.amz-ft button:focus-visible,.amz-ft input:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.amz-ft a:focus-visible,.amz-ft button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
 .amz-ft__bg{position:absolute;inset:0;z-index:0;pointer-events:none}
 .amz-ft__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(125,180,230,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,180,230,.05) 1px,transparent 1px);
 background-size:96px 96px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 15% 20%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 15% 20%,#000 10%,transparent 70%)}
@@ -1355,6 +1355,8 @@ display:grid;place-items:center;color:#fff;transition:background .3s,border-colo
 .amz-ft__news p{margin:0 0 18px;color:var(--muted);font-size:17px;line-height:1.5}
 .amz-ft__form{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 24px;min-height:66px;border:1px solid rgba(255,255,255,.22);border-radius:999px;transition:border-color .2s}
 .amz-ft__form:focus-within{border-color:#fff}
+/* The pill's white border is the focus indicator, so the field itself gets no outline. */
+.amz-ft__form input:focus,.amz-ft__form input:focus-visible{outline:none;box-shadow:none}
 .amz-ft__form input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:400 18px/1.4 var(--font-body);padding:12px 0;outline:none}
 .amz-ft__form input::placeholder{color:var(--faint)}
 .amz-ft__form button{flex:none;border:0;cursor:pointer;background:#fff;color:#0B1118;font:600 17px/1 var(--font-display);padding:16px 28px;border-radius:999px;transition:background .2s}
@@ -1458,3 +1460,30 @@ background:linear-gradient(to top,rgba(11,17,24,.9) 0,rgba(11,17,24,.55) 45%,rgb
 }
 @media (prefers-reduced-motion:reduce){.amz-si *{transition:none!important;animation:none!important}}
 .amz-si__tile figcaption{z-index:1}
+
+/* Industries bento motion.
+   Scroll in: each tile unveils bottom-up (clip-path), staggered by --i, while its photo
+   settles from a slow zoom and the label/title rise in after it.
+   Hover (mouse): the tile lifts with a soft shadow, the photo pushes in, the label's lead
+   line stretches and a diagonal light sheen sweeps across. */
+.amz-mkt .amz-flip-front::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.16) 45%, rgba(255,255,255,.04) 55%, transparent 70%); transform: translateX(-120%); }
+.amz-mkt-tag > span { transition: width .45s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) and (pointer: fine) {
+  .amz-mkt .amz-flip { transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .45s ease; }
+  .amz-mkt .amz-flip:not(.is-flipped):hover { transform: translateY(-6px); filter: drop-shadow(0 18px 28px rgba(10,30,50,.28)); }
+  .amz-mkt .amz-flip:hover .amz-mkt-media img { transform: scale(1.08) !important; }
+  .amz-mkt .amz-mkt-media img { transition: transform .9s cubic-bezier(.2,.7,.2,1) !important; }
+  .amz-mkt .amz-flip:hover .amz-flip-front::after { transform: translateX(120%); transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .amz-mkt .amz-flip:hover .amz-mkt-tag > span { width: 34px !important; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes amz-mkt-unveil { from { clip-path: inset(100% 0 0 0 round 18px); transform: translateY(48px); } to { clip-path: inset(0 0 0 0 round 18px); transform: none; } }
+    @keyframes amz-mkt-settle { from { transform: scale(1.3); } to { transform: scale(1); } }
+    @keyframes amz-mkt-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    .amz-mkt-in { animation: amz-mkt-unveil linear backwards; animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 6%) entry calc(60% + var(--i, 0) * 6%); }
+    .amz-mkt-in .amz-mkt-media img { animation: amz-mkt-settle linear backwards; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .amz-mkt-in .amz-mkt-body { animation: amz-mkt-rise linear backwards; animation-timeline: view(); animation-range: entry calc(30% + var(--i, 0) * 6%) entry calc(85% + var(--i, 0) * 6%); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .amz-mkt .amz-flip, .amz-mkt .amz-flip-front::after { transition: none !important; } .amz-mkt .amz-flip:hover { transform: none !important; } }
