@@ -382,6 +382,8 @@ a {
 .amz-mkt .amz-flip-back ul { gap: 8px !important; }
 .amz-mkt .amz-flip-back li { font-size: 13.5px !important; }
 @media (max-width: 600px) { .amz-mkt { grid-template-columns: minmax(0, 1fr); } }
+/* Phones and tablets: tiles are at least 360px tall but grow to fit the flip side's list. */
+@media (max-width: 1000px) { .amz-mkt { grid-auto-rows: auto; } .amz-mkt .amz-flip-inner { min-height: 360px; } }
 .amz-mkt-section { padding: clamp(64px,9vw,96px) 0; }
 @media (min-width: 1001px) {
   /* Top padding clears the fixed header so heading + grid fill exactly one screen. */
@@ -926,6 +928,8 @@ select.amz-field {
   .amz-hero-overlay { max-width: 100% !important; }
   .amz-hero-overlay h1, .amz-hero-overlay h2 { font-size: clamp(36px,9vw,40px) !important; }
   .amz-hero-overlay > p:not(:first-child) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  /* The desktop width caps scale with the viewport; on phones the copy uses the full column. */
+  .amz-hero-overlay > p:not(:first-child) { max-width: 100% !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .amz-hero-overlay { will-change: auto; }
@@ -1360,6 +1364,7 @@ display:grid;place-items:center;color:#fff;transition:background .3s,border-colo
 .amz-ft__bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:14px}
 .amz-ft__legal{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 .amz-ft__legal a:hover{color:#fff}
+.amz-ft__legal a{display:inline-flex;align-items:center;min-height:44px}
 .amz-ft__totop{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;cursor:pointer;display:inline-grid;place-items:center;transition:background .2s,border-color .2s,color .2s,transform .2s}
 .amz-ft__totop:hover{background:var(--amber);border-color:var(--amber);color:#14212E;transform:translateY(-2px)}
 @media (max-width:980px){
