@@ -144,11 +144,8 @@ a {
 }
 .amz-hdr.amz-stuck .amz-nav-a { color: #191C1F !important; font-size: 14.5px !important; }
 .amz-hdr.amz-stuck .amz-burger { background: #191C1F !important; }
-/* Over a dark section the condensed bar flips to white links and the white logo. */
-.amz-hdr.amz-stuck.amz-on-dark .amz-nav-a,
-.amz-hdr.amz-stuck.amz-on-dark .amz-logo-t { color: #FFFFFF !important; }
-.amz-hdr.amz-stuck.amz-on-dark .amz-logo-hero { opacity: 1; }
-.amz-hdr.amz-stuck.amz-on-dark .amz-logo-stuck { opacity: 0; }
+/* Over a dark section only the nav links flip to white; the logo stays the colour version. */
+.amz-hdr.amz-stuck.amz-on-dark .amz-nav-a { color: #FFFFFF !important; }
 .amz-hdr.amz-stuck.amz-on-dark .amz-burger { background: rgba(255, 255, 255, .16) !important; }
 @media (hover: hover) and (pointer: fine) {
   .amz-nav-a:hover { opacity: .72; }
