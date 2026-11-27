@@ -543,7 +543,7 @@ function HeroOverlayCopy({
             display: "flex",
             flexWrap: "wrap",
             gap: 14,
-            marginTop: 20,
+            marginTop: 16,
             justifyContent: block.align === "center" ? "center" : "flex-start",
           }}
         >

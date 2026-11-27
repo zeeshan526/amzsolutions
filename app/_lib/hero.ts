@@ -30,7 +30,7 @@ export function progressToTime(progress: number) {
 export const HERO_OVERLAYS: HeroOverlay[] = [
   {
     start: 0, end: 0.05, align: "center", poster: "/hero/v2-poster-01-skyline.jpg",
-    eyebrow: "COMMERCIAL MECHANICAL SYSTEMS", heading: "Making Buildings and Communities Better",
+    eyebrow: "", heading: "Making Buildings and Communities Better",
     body: "High-efficiency HVAC solutions that reduce the carbon footprint of the built environment across Eastern Pennsylvania, South Jersey, and Delaware.",
     ctas: [{ label: "Explore Our Solutions", href: "/technologies-services", variant: "primary" }],
   },

@@ -119,8 +119,9 @@ a {
   border-radius: 44px !important;
   border: 1px solid rgba(255, 255, 255, .21) !important;
   background: rgba(255, 255, 255, .29) !important;
+  /* Standard property only: the production CSS minifier adds the -webkit- prefix itself,
+     and listing both made it drop the standard one (no blur in Chrome on Vercel). */
   backdrop-filter: blur(18.05px);
-  -webkit-backdrop-filter: blur(18.05px);
   box-shadow: none !important;
 }
 /* The mark is dark navy artwork: white it out over the blue bar, and let it return to
@@ -914,7 +915,7 @@ select.amz-field {
 .amz-hero-shade {
   background: linear-gradient(180deg, rgba(0,0,0,.18) 0%, transparent 30%, rgba(0,0,0,.16) 50%, rgba(0,0,0,.55) 72%, rgba(0,0,0,.85) 90%, #000 100%);
 }
-.amz-hero-copy { position: relative; width: 100%; min-width: 0; margin: 0 auto; padding: 0 clamp(20px,3.65vw,70px) clamp(40px,5vh,48px); display: grid; }
+.amz-hero-copy { position: relative; width: 100%; min-width: 0; margin: 0 auto; padding: 0 clamp(20px,3.65vw,70px) clamp(32px,4vh,40px); display: grid; }
 /* Brand-blue variant (hero CTAs and the header Contact Us) of the orange accent button. */
 .amz-btn-accent.amz-btn-blue:hover { background: #0C6299 !important; }
 .amz-hero-overlay { will-change: opacity, transform; transition: opacity 400ms ease, transform 400ms ease; }
