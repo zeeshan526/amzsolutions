@@ -254,8 +254,7 @@ export default function SiteHeader() {
 /* Whether the page behind the condensed bar is dark, so its links and logo can switch to
    white. Reads the first element under the bar's centre (ignoring the header itself) and
    walks up to the nearest opaque background. A section can override the guess with
-   data-header-tone="light" or "dark"; "media" (the video hero) samples the brightness of
-   the frame actually showing behind the bar instead. */
+   data-header-tone="light" or "dark" (the video hero is "light", so its links stay dark). */
 function isDarkBehind(header: HTMLElement | null) {
   const bar = header?.querySelector<HTMLElement>(".amz-bar");
   if (!header || !bar) return false;
@@ -263,7 +262,6 @@ function isDarkBehind(header: HTMLElement | null) {
   const under = document.elementsFromPoint(window.innerWidth / 2, r.top + r.height / 2).find((el) => !header.contains(el));
   for (let node: Element | null = under ?? null; node; node = node.parentElement) {
     const tone = node.getAttribute("data-header-tone");
-    if (tone === "media") return mediaIsDark(node, r);
     if (tone) return tone === "dark";
     const m = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
     if (!m) continue;
@@ -275,38 +273,3 @@ function isDarkBehind(header: HTMLElement | null) {
 }
 
 const luminance = (r: number, g: number, b: number) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-let sampler: CanvasRenderingContext2D | null = null;
-
-/* Average brightness of the hero video (or the poster still showing before it loads) in
-   the strip behind the bar. The media is drawn onto a tiny canvas with the same
-   object-fit: cover crop it has on screen. Overcast and dusk skies count as dark (0.75)
-   so white links are the default and dark ones only return over genuinely bright sky. */
-function mediaIsDark(section: Element, bar: DOMRect) {
-  const video = section.querySelector("video");
-  const poster = Array.from(section.querySelectorAll<HTMLImageElement>("img.amz-hero-poster")).find((img) => Number(getComputedStyle(img).opacity) > 0.5);
-  const media: HTMLVideoElement | HTMLImageElement | undefined =
-    video && video.readyState >= 2 && Number(getComputedStyle(video).opacity) > 0.5 ? video : poster;
-  if (!media) return true;
-  const box = media.getBoundingClientRect();
-  const mw = media instanceof HTMLVideoElement ? media.videoWidth : media.naturalWidth;
-  const mh = media instanceof HTMLVideoElement ? media.videoHeight : media.naturalHeight;
-  if (!mw || !mh || !box.width || !box.height) return true;
-  const scale = Math.max(box.width / mw, box.height / mh);
-  const ox = (box.width - mw * scale) / 2;
-  const oy = (box.height - mh * scale) / 2;
-  const sx = (bar.left - box.left - ox) / scale;
-  const sy = (bar.top - box.top - oy) / scale;
-  try {
-    sampler ??= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-    if (!sampler) return true;
-    sampler.canvas.width = 24;
-    sampler.canvas.height = 4;
-    sampler.drawImage(media, sx, sy, bar.width / scale, bar.height / scale, 0, 0, 24, 4);
-    const px = sampler.getImageData(0, 0, 24, 4).data;
-    let sum = 0;
-    for (let i = 0; i < px.length; i += 4) sum += luminance(px[i], px[i + 1], px[i + 2]);
-    return sum / (px.length / 4) < 0.75;
-  } catch {
-    return true;
-  }
-}

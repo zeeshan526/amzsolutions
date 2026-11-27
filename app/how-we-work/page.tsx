@@ -54,8 +54,9 @@ export default function HowWeWorkPage() {
           ]}
         />
 
-        <section style={{ padding: "clamp(56px,8vw,88px) 0" }}>
+        <section style={{ padding: "clamp(56px,8vw,88px) 0" }} aria-labelledby="hww-steps">
           <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
+            <h2 id="hww-steps" className="sr-only">Our Four-Step Process</h2>
             <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,232px),1fr))", gap: 20 }}>
               {STEPS.map((s) => (
                 <li key={s.n} className="amz-step-card" style={{ background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 16, padding: "30px 26px 26px" }}>

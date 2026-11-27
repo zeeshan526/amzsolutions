@@ -63,7 +63,7 @@ export default function SiteFooter() {
         <nav className="amz-ft__cols" aria-label="Footer">
           {AMZ_FOOTER_COLUMNS.map((col) => (
             <div key={col.heading}>
-              <h3 className="amz-ft__h">{col.heading}</h3>
+              <h2 className="amz-ft__h">{col.heading}</h2>
               <ul className="amz-ft__list">
                 {col.links.map((l) => (
                   <li key={l.label}>
@@ -75,7 +75,7 @@ export default function SiteFooter() {
             </div>
           ))}
           <div className="amz-ft__news">
-            <h3 className="amz-ft__h">Newsletter</h3>
+            <h2 className="amz-ft__h">Newsletter</h2>
             <p>Selection notes and spec changes, a few times a year. No sales mail.</p>
             <NewsletterForm />
           </div>

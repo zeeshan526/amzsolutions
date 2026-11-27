@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import ArrowIcon from "./_components/ArrowIcon";
 import ContactSection from "./_components/ContactSection";
+import ImpactMosaic from "./_components/ImpactMosaic";
 import SiteFooter from "./_components/SiteFooter";
 import SiteHeader from "./_components/SiteHeader";
 import TechnologyServices from "./_components/TechnologyServices";
@@ -54,8 +55,8 @@ const VERTICALS = [
     tag: "Healthcare",
     title: "Hospitals",
     text: "Pressure relationships, air-change rates and filtration that must hold continuously and be provable on inspection.",
-    img: "/images/verticals/hospital.webp",
-    alt: "Hospital air handling room",
+    img: "/images/verticals/hospital-v2.webp",
+    alt: "Hospital exterior, a rooftop air handler being craned into place and a nurses' station corridor",
   },
   {
     n: "03",
@@ -63,8 +64,8 @@ const VERTICALS = [
     tag: "Mission Critical",
     title: "Data Centers",
     text: "Rising rack density, redundancy that must be real rather than nominal, and a cooling plant judged on its worst hour.",
-    img: "/images/verticals/datacenter.webp",
-    alt: "Data center CRAH row",
+    img: "/images/verticals/datacenter-v2.webp",
+    alt: "Data center building, rooftop chillers, a fan wall and a server hall",
   },
   {
     n: "04",
@@ -72,8 +73,8 @@ const VERTICALS = [
     tag: "Education",
     title: "Schools",
     text: "A summer-shutdown window, a public budget cycle, and classrooms where noise and fresh air matter as much as capacity.",
-    img: "/images/verticals/schools.webp",
-    alt: "School rooftop units",
+    img: "/images/verticals/schools-v2.webp",
+    alt: "School campus with athletic field, a rooftop cooling tower, a pipe room and a classroom",
   },
   {
     n: "05",
@@ -81,8 +82,8 @@ const VERTICALS = [
     tag: "Industrial",
     title: "Industrial & Manufacturing",
     text: "Process load, not comfort load, drives the design, so carbon reduction has to come from real efficiency gains and heat recovery.",
-    img: undefined,
-    alt: "",
+    img: "/images/verticals/industrial-v2.webp",
+    alt: "Industrial plant exterior, rooftop ductwork, a chiller plant and a manufacturing floor",
   },
 ].map((v) => ({ ...v, considerations: MARKET_SEGMENTS.find((m) => m.slug === v.slug)?.considerations ?? [] }));
 
@@ -91,42 +92,42 @@ const PARTNER_CARDS = [
     logo: "/images/partners/aermec.png",
     alt: "Aermec",
     href: "https://aermec-na.com/",
-    category: "Chillers · heat pumps",
+    categories: ["Chillers", "Heat Pumps"],
     text: "Air- and water-cooled chillers, reversible heat pumps, fan coils. Our default for mid-size plant rooms with tight acoustic limits.",
   },
   {
     logo: "/images/partners/dunham-bush.png",
     alt: "Dunham-Bush",
     href: "https://dbamericas.com/",
-    category: "Chillers · air handling",
+    categories: ["Chillers", "Air Handling"],
     text: "Screw and centrifugal chillers, custom air handling. Where a long service life and rebuildable plant matter more than first cost.",
   },
   {
     logo: "/images/partners/american-cooling-tower.png",
     alt: "American Cooling Tower",
     href: "https://www.americancoolingtower.com/",
-    category: "Heat rejection",
+    categories: ["Heat Rejection"],
     text: "Field-erected and factory cooling towers, basin and fill rebuilds. Retrofits into existing structures where the footprint cannot change.",
   },
   {
     logo: "/images/partners/galletti.png",
     alt: "Galletti",
     href: "https://www.galletti-na.com/",
-    category: "Terminal units",
+    categories: ["Terminal Units"],
     text: "Fan coils, unit ventilators and terminal heat pumps. Classroom and guest-room applications where sound power drives the selection.",
   },
   {
     logo: "/images/partners/hisense.png",
     alt: "Hisense",
     href: "https://hisensecomfort.com/",
-    category: "VRF · light commercial",
+    categories: ["VRF", "Light Commercial"],
     text: "VRF, mini-splits and light commercial packaged equipment. Tenant fit-outs and additions with no room for central plant.",
   },
   {
     logo: "/images/partners/superior-rex.png",
     alt: "Superior Rex",
     href: "https://www.superiorrex.com/",
-    category: "Coils · heat transfer",
+    categories: ["Coils", "Heat Transfer"],
     text: "Replacement and custom coils, condensers and heat-transfer products. Same-geometry replacements for plant that is otherwise sound.",
   },
 ];
@@ -184,19 +185,9 @@ const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-const MOSAIC = [
-  { span: "span 4 / span 2", img: "/images/impact/tree-planting.jpg", alt: "Three AMZ staff beside a newly planted sapling on a restored creek bank", pos: "center 42%" },
-  { span: "span 2 / span 3", img: "/images/impact/meal-prep.jpg", alt: "Volunteers assembling sandwich trays on a commercial kitchen line", pos: "center 46%" },
-  { span: "span 2 / span 2", img: "/images/impact/every-home.jpg", alt: "Two crew members in safety glasses on a neighbourhood housing build", pos: "center 34%" },
-  { span: "span 2 / span 2", img: "/images/impact/shelter-visit-pair.jpg", alt: "Two staff with a shelter dog beside donated supplies", pos: "center 40%" },
-  { span: "span 2 / span 1", img: "/images/impact/shelter-visit-team.jpg", alt: "Four staff delivering supplies at an animal shelter", pos: "center 44%" },
-];
-
 /* Organisations the crew gives time to, shown as a ribbon under the Social impact mosaic.
    Same shape as PARTNER_LOGOS. Left empty the ribbon does not render at all, so this can be
    filled in as names and marks are confirmed without touching the section markup. */
-const VOLUNTEER_LOGOS: { src: string; alt: string }[] = [];
-
 /* ---------------------------------------------------------------------- */
 /*  Small shared bits                                                     */
 /* ---------------------------------------------------------------------- */
@@ -459,7 +450,7 @@ function HeroScrollStage() {
   }, []);
 
   return (
-    <section data-screen-label="Hero" data-header-tone="media" ref={trackRef} style={{ position: "relative", background: "#0F4E85", height: HERO_HEIGHT }}>
+    <section data-screen-label="Hero" data-header-tone="light" ref={trackRef} style={{ position: "relative", background: "#0F4E85", height: HERO_HEIGHT }}>
       <div ref={stageRef} className="amz-hero-stage">
         {/* next/image "fill" needs a positioned parent other than the sticky stage. */}
         <div aria-hidden="true" className="amz-hero-media">
@@ -518,7 +509,7 @@ function HeroOverlayCopy({
           fontFamily: "var(--font-overpass)",
           fontStyle: "normal",
           fontWeight: 700,
-          fontSize: "clamp(2.25rem,1.05rem + 5.2vw,78px)",
+          fontSize: "clamp(2.25rem,4.06vw,78px)",
           lineHeight: 1.1,
           color: "#FFFFFF",
           margin: "0 0 16px",
@@ -534,12 +525,12 @@ function HeroOverlayCopy({
         style={{
           fontFamily: "var(--font-archivo)",
           fontStyle: "normal",
-          fontSize: 16,
+          fontSize: "clamp(14px,.833vw,16px)",
           lineHeight: 1.2,
           color: "#FFFFFF",
           margin: 0,
           // Wide enough that each hero description sits on two balanced lines.
-          maxWidth: block.align === "center" ? 600 : 700,
+          maxWidth: block.align === "center" ? "min(600px,34vw)" : "min(700px,40vw)",
           textWrap: "balance",
           marginInline: block.align === "center" ? "auto" : undefined,
         }}
@@ -567,14 +558,14 @@ function HeroOverlayCopy({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 10,
-                  height: 52,
-                  padding: "0 28px",
+                  height: "clamp(44px,2.71vw,52px)",
+                  padding: "0 clamp(20px,1.46vw,28px)",
                   borderRadius: 999,
                   background: "#0F77B7",
                   color: "#FFFFFF",
                   fontFamily: "var(--font-display)",
                   fontWeight: 500,
-                  fontSize: 16,
+                  fontSize: "clamp(14px,.833vw,16px)",
                   letterSpacing: ".01em",
                   textDecoration: "none",
                 }}
@@ -772,57 +763,26 @@ export default function Home() {
     <div style={{ fontFamily: "var(--font-body)", color: "#191C1F", background: "#FFFFFF", position: "relative" }}>
       <SiteHeader />
 
-      {/* Loading overlay */}
+      {/* Loading overlay: the AMZ mark fills from the bottom up with progress inside an
+          orbiting ring, over a blueprint grid; the curtain slides up when done. */}
       {loading && (
-        <div
-          role="status"
-          aria-label="Loading"
-          aria-live="polite"
-          className={leaving ? "amz-load-out" : undefined}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 900,
-            overflow: "hidden",
-            background: "radial-gradient(ellipse 70% 55% at 50% 46%, #11324F 0%, #0A1017 70%)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "40px 24px",
-          }}
-        >
-          <div aria-hidden="true" className="amz-load-grid" />
-          <svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.5 }}>
-            <path className="amz-swoosh" pathLength={1} d="M-160,760 A2400,2400 0 0 1 1760,300" fill="none" stroke="rgba(125,185,237,.22)" strokeWidth="22" />
-          </svg>
-          <div className="amz-load-mark" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <Image
-              src="/images/logo/amz-logo-white.png"
-              loading="eager"
-              alt="AMZ Energy Systems"
-              width={471}
-              height={574}
-              className="amz-load-logo"
-              style={{ display: "block", height: "clamp(120px,20vw,188px)", width: "auto" }}
-            />
-          </div>
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: "clamp(48px,10vh,104px)", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
-            <p
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 700,
-                fontSize: "clamp(28px,4vw,44px)",
-                lineHeight: 1,
-                fontVariantNumeric: "tabular-nums",
-                color: "#FFFFFF",
-                margin: 0,
-              }}
-            >
-              {pct}%
-            </p>
-            <div style={{ width: "min(340px,60vw)", height: 3, borderRadius: 3, background: "rgba(255,255,255,.18)", position: "relative", overflow: "hidden" }}>
-              <div style={{ position: "absolute", inset: 0, borderRadius: 3, background: "linear-gradient(90deg,#7DB9ED 0%,#FFFFFF 100%)", transformOrigin: "left center", transition: "transform 320ms cubic-bezier(0.22,0.8,0.3,1)", transform: `scaleX(${pct / 100})` }} />
+        <div role="status" aria-label="Loading" aria-live="polite" aria-busy={!leaving} className={`amz-ld${leaving ? " is-done" : ""}`} style={{ ["--p" as string]: `${pct}%` }}>
+          <div className="amz-ld__grid" aria-hidden="true" />
+          <div className="amz-ld__center">
+            <div className="amz-ld__mark" aria-hidden="true">
+              <span className="amz-ld__ring" />
+              <span className="amz-ld__orbit" />
+              <div className="amz-ld__logo">
+                <Image className="amz-ld__ghost" src="/images/logo/amz-logo-white-trim.png" alt="" width={343} height={502} loading="eager" />
+                <Image className="amz-ld__fill" src="/images/logo/amz-logo-white-trim.png" alt="" width={343} height={502} loading="eager" />
+              </div>
+            </div>
+            <div className="amz-ld__meta">
+              <div className="amz-ld__bar"><span /></div>
+              <div className="amz-ld__row">
+                <span>AMZ Energy Systems</span>
+                <span className="amz-ld__pct">{pct}%</span>
+              </div>
             </div>
           </div>
         </div>
@@ -956,23 +916,31 @@ export default function Home() {
                 The manufacturers we represent most often, and what we specify them for. Every line links straight to the product pages and selection data.
               </p>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,290px),1fr))", gap: "clamp(16px,1.8vw,24px)" }}>
-              {PARTNER_CARDS.map((p, i) => (
-                <a key={p.alt} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} product range (opens in a new tab)`} className="amz-partner-card amz-quick amz-leaf" style={{ display: "flex", flexDirection: "column", background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 16, padding: 26, color: "inherit", textDecoration: "none" }}>
-                  <div className="amz-pcard-logo" style={{ position: "relative" }}>
-                    <Image src={p.logo} alt={p.alt} width={340} height={80} style={{ maxHeight: 40, maxWidth: 170, width: "auto", height: "auto" }} />
-                    <span aria-hidden className="amz-pcard-num" style={{ position: "absolute", top: 12, left: 14 }}>{String(i + 1).padStart(2, "0")}</span>
+            <div className="amz-lc__grid">
+              {PARTNER_CARDS.map((p) => (
+                <article key={p.alt} className="amz-lc__card amz-quick">
+                  <div className="amz-lc__top">
+                    <a className="amz-lc__logo" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} website (opens in a new tab)`}>
+                      <Image src={p.logo} alt={`${p.alt} logo`} width={400} height={120} />
+                    </a>
+                    <a className="amz-lc__site" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} website (opens in a new tab)`} title="Website">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8" />
+                      </svg>
+                    </a>
                   </div>
-                  <p style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "#5A6068", margin: "0 0 12px" }}>
-                    <span aria-hidden style={{ width: 18, height: 1, background: "#1462A7", flex: "none" }} />
-                    {p.category}
-                  </p>
-                  <p style={{ fontSize: 14, lineHeight: 1.65, color: "#444444", margin: "0 0 22px" }}>{p.text}</p>
-                  <span className="amz-link-arrow" style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", gap: 8, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14, color: "#1462A7", textDecoration: "none" }}>
-                    Product Range
-                    <span className="amz-arrow-slide"><ArrowIcon /></span>
-                  </span>
-                </a>
+                  <h3 className="amz-lc__name">{p.alt}</h3>
+                  <ul className="amz-lc__cats" aria-label="Equipment types">
+                    {p.categories.map((c) => <li key={c}>{c}</li>)}
+                  </ul>
+                  <p className="amz-lc__desc">{p.text}</p>
+                  <a className="amz-lc__range" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} product range (opens in a new tab)`}>
+                    <span>Product Range</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                </article>
               ))}
             </div>
           </div>
@@ -1136,66 +1104,7 @@ export default function Home() {
         </section>
 
         {/* Social impact mosaic */}
-        <section id="impact" data-screen-label="Social impact" style={{ padding: "clamp(64px,9vw,96px) 0", borderBottom: "1px solid #E3E5E8" }}>
-          <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <div className="amz-head" style={{ maxWidth: 700, margin: "0 auto 56px", textAlign: "center" }}>
-              <Eyebrow>Social Impact</Eyebrow>
-              <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: "0 0 20px" }}>
-                The Second Half of <span className="amz-accent">&ldquo;Buildings and Communities&rdquo;</span>
-              </h2>
-              <p style={{ fontSize: "clamp(1.0625rem,.98rem + .35vw,1.25rem)", lineHeight: 1.6, color: "#444444", margin: 0 }}>
-                Crew time, equipment and know-how given to organisations in the counties we work in. Hours and partners are published, not estimated.
-              </p>
-            </div>
-            <div className="amz-mosaic" style={{ display: "grid", gap: "clamp(10px,1.2vw,16px)", gridAutoFlow: "dense", marginBottom: "clamp(36px,5vw,56px)" }}>
-              {MOSAIC.map((m, i) => (
-                <figure key={m.alt} className={`amz-tile amz-wipe${i % 2 === 0 ? " amz-leaf" : ""}`} style={{ ["--i" as string]: i, gridColumn: m.span.split(" / ")[0], gridRow: m.span.split(" / ")[1], margin: 0, position: "relative", borderRadius: 16, overflow: "hidden", background: "#E3E5E8" }}>
-                  <Image src={m.img} alt={m.alt} fill sizes="(max-width: 700px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: m.pos }} />
-                  <figcaption aria-hidden="true" className="amz-tile-cap">{m.alt}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-          {VOLUNTEER_LOGOS.length > 0 && (
-            <>
-              <p
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 12,
-                  fontFamily: "var(--font-display)",
-                  fontStretch: "75%",
-                  fontWeight: 700,
-                  fontSize: 12,
-                  letterSpacing: ".14em",
-                  textTransform: "uppercase",
-                  color: "#5A6068",
-                  margin: "0 0 32px",
-                }}
-              >
-                <span aria-hidden style={{ width: 28, height: 1, background: "currentColor", opacity: 0.42, flex: "none" }} />
-                Organisations we volunteer with
-                <span aria-hidden style={{ width: 28, height: 1, background: "currentColor", opacity: 0.42, flex: "none" }} />
-              </p>
-              <div
-                className="amz-marquee-wrap"
-                style={{
-                  position: "relative",
-                  overflow: "hidden",
-                  maskImage: "linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%)",
-                  WebkitMaskImage: "linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%)",
-                }}
-              >
-                <div className="amz-marquee" style={{ display: "flex", width: "max-content", alignItems: "center", gap: "clamp(48px,6vw,88px)", padding: "0 clamp(24px,3vw,44px)" }}>
-                  {[...VOLUNTEER_LOGOS, ...VOLUNTEER_LOGOS].map((v, i) => (
-                    <Image key={i} src={v.src} alt={i < VOLUNTEER_LOGOS.length ? v.alt : ""} aria-hidden={i >= VOLUNTEER_LOGOS.length} width={440} height={88} style={{ height: "clamp(30px,3.6vw,44px)", width: "auto", flex: "none" }} />
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
-        </section>
+        <ImpactMosaic />
 
         <ContactSection />
       </main>
