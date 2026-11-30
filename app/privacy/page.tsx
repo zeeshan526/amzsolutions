@@ -15,7 +15,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Who We Are",
     body: [
-      "AMZ Energy Systems supplies, installs and services commercial HVAC and mechanical systems for buildings across Eastern Pennsylvania, South Jersey and Delaware. This policy explains what we do with personal information when you use this website or get in touch with us about a project.",
+      "AMZ Energy Systems supplies, installs and services commercial HVAC and mechanical systems for buildings across Eastern Pennsylvania, South Jersey, and Delaware. This policy explains what we do with personal information when you use this website or get in touch with us about a project.",
       "In this policy, \"we\", \"us\" and \"our\" mean AMZ Energy Systems. \"You\" means anyone using this website or contacting us, building owners, facility teams, specifying engineers, contractors and anyone enquiring about our work.",
     ],
   },

@@ -30,11 +30,11 @@ export const AMZ_FOOTER_COLUMNS = [
   {
     heading: "Industries",
     links: [
-      { label: "Data Centers", href: "/#verticals" },
-      { label: "Healthcare", href: "/#verticals" },
-      { label: "High-Rise Residential", href: "/#verticals" },
-      { label: "Education", href: "/#verticals" },
-      { label: "Industrial & Manufacturing", href: "/#verticals" },
+      { label: "Data Centers", href: "/industries/data-centers" },
+      { label: "Healthcare", href: "/industries/healthcare" },
+      { label: "High-Rise Residential", href: "/industries/high-rise-residential" },
+      { label: "Education", href: "/industries/education" },
+      { label: "Industrial & Manufacturing", href: "/industries/industrial-manufacturing" },
     ],
   },
   {

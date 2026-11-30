@@ -7,12 +7,13 @@ import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
 import { LINE_CARD_HREF } from "../_lib/lineCard";
+import { ORGANIZATIONS } from "../_lib/organizations";
 import { pageMetadata } from "../_lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us | AMZ Energy Systems",
   description:
-    "A locally owned Philadelphia HVAC provider: high-efficiency systems, low-carbon heating and healthy buildings in Eastern PA, South Jersey and Delaware.",
+    "A locally owned Philadelphia HVAC provider: high-efficiency systems, low-carbon heating and healthy buildings in Eastern PA, South Jersey, and Delaware.",
   path: "/about",
 });
 
@@ -128,17 +129,6 @@ const CTA_FLOWS = [
   { d: "M-20 430 C 300 390, 640 480, 980 420 S 1380 400, 1460 450", delay: "-10s", warm: false },
 ];
 
-/* Charities AMZ supports. Organisations without a logo file
-   show their initials instead. */
-const COMMUNITY_ORGS = [
-  { name: "Stop Soldiers Suicide", cause: "Veteran Suicide Prevention", href: "https://stopsoldiersuicide.org/", initials: "SSS" },
-  { name: "My Philly Parks", cause: "Parks and Green Space", href: "https://myphillypark.org/", logo: "/images/organizations/my-philly-parks.png", w: 140 },
-  { name: "ACCT Philly", cause: "Animal Welfare", href: "https://acctphilly.org/", logo: "/images/organizations/acct-philly.png", w: 294 },
-  { name: "Caring for Friends", cause: "Food Security", href: "https://caringforfriends.org/", logo: "/images/organizations/caring-for-friends.png", w: 140 },
-  { name: "Habitat Philadelphia", cause: "Affordable Housing", href: "https://www.habitatphiladelphia.org/", initials: "HP" },
-  { name: "Chester Eastside", cause: "Education and Opportunity", href: "https://chestereastside.org/", logo: "/images/organizations/chester-eastside.png", w: 140 },
-];
-
 export default function AboutPage() {
   return (
     <div style={{ fontFamily: "var(--font-body)", color: "#191C1F", background: "#FFFFFF" }}>
@@ -150,10 +140,10 @@ export default function AboutPage() {
             { src: "community-slides", alt: "", caption: "Community Involvement", slides: VOLUNTEER_SLIDES },
           ]}
           title="A Philadelphia-Area HVAC Solutions Provider, Built for the Long Service Life"
-          intro="Decades of HVAC expertise brought to bear on high-efficiency mechanical systems, low-carbon heating and healthy buildings, for the engineers, owners and contractors across Eastern Pennsylvania, South Jersey and Delaware who have to live with the selection long after we leave site."
+          intro="Decades of HVAC expertise brought to bear on high-efficiency mechanical systems, low-carbon heating and healthy buildings, for the engineers, owners and contractors across Eastern Pennsylvania, South Jersey, and Delaware who have to live with the selection long after we leave site."
           stats={[
             { label: "Headquarters", value: "Philadelphia, PA" },
-            { label: "Service area", value: "Eastern PA · S. NJ · DE" },
+            { label: "Service Area", value: "Eastern PA · S. NJ · DE" },
             { label: "Ownership", value: "Locally owned" },
           ]}
         />
@@ -203,7 +193,7 @@ export default function AboutPage() {
           <div style={{ position: "relative", zIndex: 1, maxWidth: 1180, margin: "0 auto" }}>
             <div style={{ maxWidth: 660, margin: "0 auto clamp(36px,5vw,56px)", textAlign: "center" }}>
               <p style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: "#7DB9ED", margin: "0 0 16px" }}>
-                What we operate on
+                What We Operate On
               </p>
               <h2 id="amz-vl-title" style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: 0, color: "#FFFFFF" }}>
                 Three Values, Not a Slogan Wall
@@ -234,11 +224,11 @@ export default function AboutPage() {
               <p className="amz-og__lede">Local and national charities that share our mission to make buildings and our community better.</p>
             </div>
             <ul className="amz-og__grid">
-              {COMMUNITY_ORGS.map((o) => (
+              {ORGANIZATIONS.map((o) => (
                 <li key={o.name} className="amz-og__card">
                   <div className="amz-og__logo">
                     {o.logo ? (
-                      <Image src={o.logo} alt={`${o.name} logo`} width={o.w} height={140} />
+                      <Image src={o.logo} alt={`${o.name} logo`} width={o.logoWidth ?? 140} height={140} />
                     ) : (
                       <span className="amz-og__mono" aria-hidden="true">{o.initials}</span>
                     )}

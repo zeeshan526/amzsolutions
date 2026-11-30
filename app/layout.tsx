@@ -22,7 +22,7 @@ const overpass = localFont({
 
 const HOME_TITLE = "AMZ Energy Systems | Building Performance";
 const HOME_DESCRIPTION =
-  "Commercial HVAC equipment, installation and utility incentives for engineers, owners and contractors in Eastern PA, South Jersey and Delaware.";
+  "Commercial HVAC equipment, installation and utility incentives for engineers, owners and contractors in Eastern PA, South Jersey, and Delaware.";
 
 /* Site-wide defaults. The homepage is a client component and can't export metadata, so
    these values double as its title, description and canonical; every other page sets its

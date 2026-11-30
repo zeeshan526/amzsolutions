@@ -97,7 +97,7 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
             <p style={{ fontSize: 15.5, lineHeight: 1.65, color: "#444444", margin: 0 }}>{active.blurb}</p>
           </div>
           <label style={{ position: "relative", flex: "none", width: "min(100%,260px)" }}>
-            <span className="sr-only">Filter manufacturers in {active.title}</span>
+            <span className="sr-only">Filter Manufacturers in {active.title}</span>
             <input
               type="search"
               value={query}

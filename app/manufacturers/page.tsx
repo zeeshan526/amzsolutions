@@ -25,9 +25,9 @@ export default function ManufacturersPage() {
           title="Products by Manufacturer"
           intro="We represent manufacturers we'd put our own name behind, decades of field history, parts availability, and a rep we can get on the phone when a job needs it. Search or filter to find who covers what."
           stats={[
-            { label: "Manufacturer partners", value: String(MANUFACTURERS.length) },
-            { label: "Categories represented", value: String(MANUFACTURER_CATEGORIES.length) },
-            { label: "Service area", value: "Eastern PA · S. NJ · DE" },
+            { label: "Manufacturer Partners", value: String(MANUFACTURERS.length) },
+            { label: "Categories Represented", value: String(MANUFACTURER_CATEGORIES.length) },
+            { label: "Service Area", value: "Eastern PA · S. NJ · DE" },
           ]}
         />
 

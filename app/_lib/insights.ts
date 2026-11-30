@@ -8,6 +8,8 @@ export type InsightArticle = {
   category: string;
   image: string;
   imageAlt: string;
+  /** "contain" for graphics (charts, timelines) that must not be cropped. */
+  imageFit?: "contain";
   resource: { label: string; href: string };
   sections: InsightSection[];
 };
@@ -17,8 +19,8 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     slug: "what-is-decarbonization",
     resource: { label: "DOE Decarb Roadmap", href: "https://www.energy.gov/sites/default/files/2022-09/Industrial%20Decarbonization%20Roadmap.pdf" },
     category: "Decarbonization",
-    image: "/hero/poster-03-chillers.jpg",
-    imageAlt: "Commercial chiller equipment serving a building",
+    image: "/images/insights/decarbonization-smokestacks.jpg",
+    imageAlt: "Two industrial smokestacks releasing white plumes against a blue sky",
     title: "What Is Decarbonization?",
     dek: "The term shows up in every ESG report and utility rebate form now. Here's what it actually means for a mechanical system.",
     readTime: "4 min read",
@@ -48,9 +50,10 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
   {
     slug: "philadelphia-carbon-neutral-playbook",
     resource: { label: "Go to Playbook", href: "https://www.phila.gov/media/20210113125627/Philadelphia-Climate-Action-Playbook.pdf" },
-    category: "Policy & planning",
-    image: "/hero/poster-01-hero.jpg",
-    imageAlt: "City skyline and commercial buildings beside a river",
+    category: "Policy & Planning",
+    image: "/images/insights/philadelphia-ghg-timeline.jpg",
+    imageAlt: "Timeline of Philadelphia greenhouse gas reduction goals from 2006 to carbon neutrality in 2050",
+    imageFit: "contain",
     title: "The Philadelphia Carbon Neutral Playbook, and What It Means for Building Owners",
     dek: "The city set a 2050 target under Mayor Jim Kenney. Buildings are the largest single piece of that target, which makes this a mechanical-systems story, not just a policy one.",
     readTime: "5 min read",
@@ -79,9 +82,9 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
   {
     slug: "peco-utility-incentives-hvac-upgrades",
     resource: { label: "See PECO Energy Incentives", href: "https://pecobizsavings.com/" },
-    category: "Utility incentives",
-    image: "/images/specifier.webp",
-    imageAlt: "Outdoor HVAC units installed alongside a commercial building",
+    category: "Utility Incentives",
+    image: "/images/insights/peco-incentives-savings.jpg",
+    imageAlt: "A hand dropping a coin into a blue piggy bank",
     title: "PECO Utility Incentives Available for HVAC Upgrades",
     dek: "Rebates exist for lighting, HVAC, insulation and smart thermostats, and stacking measures earns a meaningful bonus on top. Here's how the stacking actually works.",
     readTime: "4 min read",
@@ -110,9 +113,9 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
   {
     slug: "decarbonization-in-multifamily-buildings",
     resource: { label: "Roadmap to Decarb in Multifamily", href: "https://be-exchange.org/report/hpd-ll97-decarbonization-roadmap/" },
-    category: "Building strategy",
-    image: "/images/verticals/office.webp",
-    imageAlt: "Exterior of a large building",
+    category: "Building Strategy",
+    image: "/images/insights/multifamily-buildings.jpg",
+    imageAlt: "Facade of a large multifamily apartment building with rows of balconies",
     title: "Decarbonization in Multifamily Buildings",
     dek: "Roughly 30% of Philadelphia's greenhouse gas emissions come from multifamily buildings, a sector with its own specific retrofit constraints that a single-family playbook doesn't solve.",
     readTime: "5 min read",

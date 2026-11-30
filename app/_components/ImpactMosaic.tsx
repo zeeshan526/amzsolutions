@@ -32,7 +32,10 @@ const FLOW_PATHS = [
   { d: "M-20 980 C 280 1020, 620 940, 960 990 S 1360 1030, 1460 970", delay: "-12s", warm: true },
 ];
 
-export default function ImpactMosaic() {
+export default function ImpactMosaic({
+  eyebrow = "Social Impact",
+  title = "The Second Half of \u201cBuildings and Communities\u201d",
+}: { eyebrow?: string; title?: string } = {}) {
   const [open, setOpen] = useState<string | null>(null);
 
   // Touch screens have no hover: tap a photo to show its details, tap again to hide.
@@ -53,8 +56,8 @@ export default function ImpactMosaic() {
       </div>
 
       <div className="amz-si__head amz-head">
-        <p className="amz-si__eyebrow">Social Impact</p>
-        <h2 className="amz-si__title" id="amz-si-title">The Second Half of &ldquo;Buildings and Communities&rdquo;</h2>
+        <p className="amz-si__eyebrow">{eyebrow}</p>
+        <h2 className="amz-si__title" id="amz-si-title">{title}</h2>
       </div>
 
       <div className="amz-si__grid">

@@ -811,7 +811,7 @@ export default function Home() {
             }}
           >
             <span aria-hidden style={{ width: 28, height: 1, background: "currentColor", opacity: 0.42, flex: "none" }} />
-            Trusted manufacturer partners
+            Trusted Manufacturer Partners
             <span aria-hidden style={{ width: 28, height: 1, background: "currentColor", opacity: 0.42, flex: "none" }} />
           </p>
           <div
@@ -1058,7 +1058,7 @@ export default function Home() {
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="#1462A7" aria-hidden="true">
                           <path d="M8 5l11 7-11 7z" />
                         </svg>
-                        Video review
+                        Video Review
                       </p>
                     ) : (
                       <p className="amz-quote-mark" aria-hidden="true">&ldquo;</p>
@@ -1072,7 +1072,7 @@ export default function Home() {
                     </figcaption>
                     {t.video && (
                       <a href="#testimonials" className="amz-link-arrow" style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 18, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14, color: "#1462A7", textDecoration: "none" }}>
-                        Watch the full review
+                        Watch the Full Review
                         <ArrowIcon />
                       </a>
                     )}

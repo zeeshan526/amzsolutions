@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import BlueprintBackdrop from "../_components/BlueprintBackdrop";
 import PageMasthead from "../_components/PageMasthead";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
@@ -32,9 +33,9 @@ export default async function ProductsBySystemTypePage(props: PageProps<"/produc
           title="Products by System Type"
           intro="Every job starts with the problem, not the equipment, but once the selection is made, this is where it comes from. Ten system types, the manufacturer lines we carry in each, and what they're actually good for."
           stats={[
-            { label: "System types", value: String(SYSTEM_CATEGORIES.length) },
-            { label: "Manufacturer lines", value: String(LINE_COUNT) },
-            { label: "Manufacturers represented", value: String(MANUFACTURER_COUNT) },
+            { label: "System Types", value: String(SYSTEM_CATEGORIES.length) },
+            { label: "Manufacturer Lines", value: String(LINE_COUNT) },
+            { label: "Manufacturers Represented", value: String(MANUFACTURER_COUNT) },
           ]}
         />
 
@@ -46,13 +47,14 @@ export default async function ProductsBySystemTypePage(props: PageProps<"/produc
 
         <section style={{ padding: "0 0 clamp(64px,9vw,96px)" }}>
           <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
+            <div className="amz-fit-card" style={{ position: "relative", overflow: "hidden", background: "#0F4E85", borderRadius: 20 }}>
+            <BlueprintBackdrop edges />
             <div
               style={{
+                position: "relative",
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))",
                 gap: "clamp(16px,2vw,24px)",
-                background: "#191C1F",
-                borderRadius: 20,
                 padding: "clamp(32px,4.5vw,48px)",
               }}
             >
@@ -65,11 +67,11 @@ export default async function ProductsBySystemTypePage(props: PageProps<"/produc
                     fontSize: 12,
                     letterSpacing: ".14em",
                     textTransform: "uppercase",
-                    color: "#7DB9ED",
+                    color: "#AFD3F3",
                     margin: "0 0 14px",
                   }}
                 >
-                  Not sure which category fits
+                  Not Sure Which Category Fits
                 </p>
                 <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.375rem,1.2rem + .9vw,1.75rem)", lineHeight: 1.3, color: "#FFFFFF", margin: "0 0 14px" }}>
                   Send Us the Load and the Constraint, We&rsquo;ll Tell You the System Type
@@ -122,6 +124,7 @@ export default async function ProductsBySystemTypePage(props: PageProps<"/produc
                   See How Installation Runs
                 </Link>
               </div>
+            </div>
             </div>
           </div>
         </section>

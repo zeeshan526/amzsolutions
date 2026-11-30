@@ -130,7 +130,7 @@ export default function LegalPage({
           {/* Meta strip */}
           <dl style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: "20px 48px", paddingTop: 26, borderTop: "1px solid rgba(255,255,255,.22)" }}>
             <div>
-              <dt style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.56)", margin: "0 0 7px" }}>Last updated</dt>
+              <dt style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.56)", margin: "0 0 7px" }}>Last Updated</dt>
               <dd style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: 14.5, color: "#FFFFFF" }}>{updated}</dd>
             </div>
             <div>

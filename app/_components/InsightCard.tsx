@@ -7,7 +7,7 @@ export default function InsightCard({ article, featured = false }: { article: In
   return (
     <article className={`amz-insight-card${featured ? " amz-insight-featured" : ""}`}>
       <Link href={`/insights/${article.slug}`} className="amz-insight-image" tabIndex={-1} aria-hidden="true">
-        <Image src={article.image} alt={article.imageAlt} fill sizes={featured ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 33vw"} />
+        <Image src={article.image} alt={article.imageAlt} fill sizes={featured ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 33vw"} style={article.imageFit === "contain" ? { objectFit: "contain", background: "#FFFFFF", padding: 10 } : undefined} />
       </Link>
       <div className="amz-insight-card-copy">
         <p className="amz-insight-meta"><span>{article.category}</span><span>{article.readTime}</span></p>

@@ -11,13 +11,23 @@ const FLOW_PATHS = [
   { d: "M-20 740 C 260 700, 620 790, 980 730 S 1360 700, 1460 760", delay: "-12s", warm: true },
 ];
 
-export default function BlueprintBackdrop() {
+/** `edges` keeps the airflow lines to the top and bottom edges only, for compact cards
+ *  where text and buttons fill the middle. */
+/* Compact cards: two lines hugging the top and bottom edges so they stay visible in a short
+   box without reaching the copy in the middle. */
+const EDGE_PATHS = [
+  { d: "M-20 50 C 300 20, 640 90, 980 45 S 1360 25, 1460 60", delay: "0s", warm: false },
+  { d: "M-20 815 C 280 845, 620 785, 960 825 S 1360 845, 1460 805", delay: "-7s", warm: true },
+];
+
+export default function BlueprintBackdrop({ edges = false }: { edges?: boolean }) {
+  const paths = edges ? EDGE_PATHS : FLOW_PATHS;
   return (
-    <div className="amz-bp-bg" aria-hidden="true">
+    <div className={`amz-bp-bg${edges ? " amz-bp-bg--edges" : ""}`} aria-hidden="true">
       <div className="amz-bp-grid" />
       <svg className="amz-bp-flow" viewBox="0 0 1440 860" preserveAspectRatio="none">
-        {FLOW_PATHS.map((p) => <path key={`b${p.d}`} className="base" d={p.d} />)}
-        {FLOW_PATHS.map((p) => <path key={`s${p.d}`} className={`streak${p.warm ? " warm" : ""}`} d={p.d} style={{ animationDelay: p.delay }} />)}
+        {paths.map((p) => <path key={`b${p.d}`} className="base" d={p.d} />)}
+        {paths.map((p) => <path key={`s${p.d}`} className={`streak${p.warm ? " warm" : ""}`} d={p.d} style={{ animationDelay: p.delay }} />)}
       </svg>
     </div>
   );

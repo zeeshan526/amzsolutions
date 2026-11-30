@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-import ContactForm from "../contact/ContactForm";
-import PageMasthead from "../_components/PageMasthead";
+import BlueprintBackdrop from "../_components/BlueprintBackdrop";
 import SiteFooter from "../_components/SiteFooter";
 import SiteHeader from "../_components/SiteHeader";
+import { AMZ_COMPANY } from "../_lib/contact";
 import { pageMetadata } from "../_lib/seo";
+import CostarsForm from "./CostarsForm";
 
 export const metadata: Metadata = pageMetadata({
   title: "COSTARS Program | AMZ Energy Systems",
@@ -13,100 +15,117 @@ export const metadata: Metadata = pageMetadata({
   path: "/costars-program",
 });
 
-const COVERED = [
-  "Unit ventilators and dedicated outside air systems",
-  "Radiant heating and heat pump solutions",
-  "Fan coil and air handling equipment",
-  "Cooling towers and dry coolers",
-  "Heat exchangers and VRF / mini-split systems",
-  "Water treatment systems",
-  "Pool dehumidifiers and ice rink defrosters",
-  "Coil replacements, boilers and electric heat",
-  "Air curtains and kitchen exhaust systems",
-  "ERV / HRV solutions",
-  "Installation services",
-] as const;
-
+/* The four steps of a COSTARS purchase, each with its icon. */
 const STEPS = [
-  { n: "01", title: "Confirm You Qualify", text: "Local public procurement units and state-affiliated entities in Pennsylvania, school districts, municipalities, authorities, are eligible. Registration runs through the PA Department of General Services." },
-  { n: "02", title: "Tell Us the Scope", text: "Same conversation as any project: what the building is doing, the equipment category, the timeline. We price it against the COSTARS contract rather than a separate bid process." },
-  { n: "03", title: "Purchase Through COSTARS", text: "No separate competitive bid required on your end, that's the point of a cooperative purchasing program. The contract has already cleared that step." },
-  { n: "04", title: "Install, Same as Any Job", text: "Design-build, utility incentive management and commissioning run exactly as described on our Installation Services page, COSTARS changes the procurement path, not the field work." },
-] as const;
+  {
+    title: "Confirm You Qualify",
+    text: "Local public procurement units and state-affiliated entities in Pennsylvania are eligible, including school districts, municipalities and authorities. Registration runs through the PA Department of General Services.",
+    icon: (
+      <>
+        <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
+        <path d="M8.5 12l2.5 2.5 4.5-4.5" />
+      </>
+    ),
+  },
+  {
+    title: "Tell Us the Scope",
+    text: "Same conversation as any project: what the building is doing, the equipment category and the timeline. We price it against the COSTARS contract instead of a separate bid.",
+    icon: (
+      <>
+        <path d="M4 6h16M4 12h10M4 18h7" />
+        <circle cx="18" cy="17" r="3" />
+        <path d="M20.2 19.2L22 21" />
+      </>
+    ),
+  },
+  {
+    title: "Purchase Through COSTARS",
+    text: "No separate competitive bid on your end. That is the point of a cooperative purchasing program: the contract has already cleared that step.",
+    icon: (
+      <>
+        <rect x="4" y="3" width="16" height="18" rx="2" />
+        <path d="M8 8h8M8 12h8M8 16h5" />
+      </>
+    ),
+  },
+  {
+    title: "Install, Same as Any Job",
+    text: "Design-build, utility incentive management and commissioning run exactly as on any other project. COSTARS changes the procurement path, not the field work.",
+    icon: (
+      <>
+        <path d="M3 21h18M5 21V10l7-5 7 5v11" />
+        <path d="M10 21v-6h4v6" />
+      </>
+    ),
+  },
+];
 
+/* COSTARS page: blueprint-blue hero with the programme summary beside the enquiry form, then
+   the four steps of a COSTARS purchase. Styles live under .amz-cs and .amz-cp in globals.css. */
 export default function CostarsProgramPage() {
   return (
     <div style={{ fontFamily: "var(--font-body)", color: "#191C1F", background: "#FFFFFF" }}>
       <SiteHeader />
       <main id="main">
-        <PageMasthead
-          eyebrow="COSTARS Program"
-          title="A Faster Procurement Path for Pennsylvania Public Entities"
-          intro="The Commonwealth of Pennsylvania's Cooperative Purchasing Program (COSTARS) helps local public procurement units and state-affiliated entities find suppliers and purchase goods and services at competitive prices, without running a separate bid. AMZ Energy Systems is a COSTARS member."
-          cta={{ label: "Discuss Your COSTARS Project", href: "#costars-contact" }}
-          stats={[
-            { label: "Territory", value: "Pennsylvania" },
-            { label: "Eligible buyers", value: "LPPUs & state entities" },
-            { label: "Product categories", value: String(COVERED.length) },
-          ]}
-        />
-
-        <section style={{ padding: "clamp(56px,8vw,88px) 0" }}>
-          <div style={{ maxWidth: 1000, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.375rem,1.2rem + .9vw,1.75rem)", lineHeight: 1.3, margin: "0 0 16px" }}>
-              What COSTARS Actually Changes
-            </h2>
-            <p style={{ fontSize: 16.5, lineHeight: 1.75, color: "#2D3034", margin: "0 0 18px" }}>
-              A school district or municipality normally has to run its own competitive bid before buying equipment or services above a certain threshold. COSTARS pre-clears that step: because the contract vehicle has already been competitively awarded at the Commonwealth level, an eligible purchasing unit can buy through it directly, which is usually the difference between a multi-month bid cycle and a purchase order.
-            </p>
-            <p style={{ fontSize: 16.5, lineHeight: 1.75, color: "#2D3034", margin: 0 }}>
-              It changes the procurement path, not the engineering. The load calculation, the equipment selection and the installation still get the same attention as a privately bid job, COSTARS just removes the separate bid requirement standing in front of it.
-            </p>
-          </div>
-        </section>
-
-        <section style={{ padding: "clamp(56px,8vw,88px) 0", background: "#F9FAFB", borderTop: "1px solid #E3E5E8", borderBottom: "1px solid #E3E5E8" }}>
-          <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.375rem,1.2rem + .9vw,1.75rem)", lineHeight: 1.3, margin: "0 0 32px", textAlign: "center" }}>
-              Product and Service Categories Covered
-            </h2>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: 12 }}>
-              {COVERED.map((c) => (
-                <li key={c} style={{ display: "flex", gap: 10, alignItems: "flex-start", background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 12, padding: "14px 16px" }}>
-                  <span aria-hidden style={{ flex: "none", width: 7, height: 7, marginTop: 7, borderRadius: 999, background: "#F99615" }} />
-                  <span style={{ fontSize: 14.5, lineHeight: 1.55, color: "#191C1F" }}>{c}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section style={{ padding: "clamp(64px,9vw,96px) 0" }}>
-          <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <div style={{ maxWidth: 680, margin: "0 auto 48px", textAlign: "center" }}>
-              <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: "0 0 20px" }}>
-                How a COSTARS Purchase Runs
-              </h2>
+        <section className="amz-cs" aria-labelledby="amz-cs-title">
+          <BlueprintBackdrop />
+          <div className="amz-cs__inner">
+            <nav aria-label="Breadcrumb" className="amz-in__crumbs">
+              <Link href="/" className="amz-back" aria-label={`Back to ${AMZ_COMPANY} home`} title="Back to Home">
+                <span className="amz-back-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                    <path d="M20 12H4M10 6l-6 6 6 6" />
+                  </svg>
+                </span>
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">COSTARS Program</span>
+            </nav>
+            <div className="amz-cs__wrap">
+              <div>
+                <p className="amz-in__pill">COSTARS Program</p>
+                <h1 className="amz-cs__title" id="amz-cs-title">
+                  A Faster Procurement Path for <em>Pennsylvania Public Entities</em>
+                </h1>
+                <p className="amz-cs__lede">Pennsylvania&rsquo;s Cooperative Purchasing Program (COSTARS) lets local public procurement units and state-affiliated entities buy at competitive prices, without running a separate bid.</p>
+                <dl className="amz-cs__facts">
+                  <div><dt>Territory</dt><dd>Pennsylvania</dd></div>
+                  <div><dt>Eligible Buyers</dt><dd>LPPUs &amp; state entities</dd></div>
+                  <div><dt>Categories</dt><dd>17</dd></div>
+                </dl>
+                <p className="amz-cs__member">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.8 2.8L16 10" /></svg>
+                  AMZ Energy Systems is a COSTARS member
+                </p>
+              </div>
+              <CostarsForm />
             </div>
-            <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,232px),1fr))", gap: 20 }}>
-              {STEPS.map((s) => (
-                <li key={s.n} className="amz-step-card" style={{ background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 16, padding: "30px 26px 26px" }}>
-                  <p style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 34, lineHeight: 1, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums", color: "#AFD3F3", margin: "0 0 22px" }}>{s.n}</p>
-                  <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 20, lineHeight: 1.35, margin: "0 0 10px" }}>{s.title}</h3>
-                  <p style={{ fontSize: 14, lineHeight: 1.6, color: "#444444", margin: 0 }}>{s.text}</p>
+          </div>
+        </section>
+
+        <section className="amz-cp" aria-labelledby="amz-cp-title">
+          <div className="amz-cp__inner">
+            <div className="amz-cp__head">
+              <p className="amz-rg__eyebrow">How It Works</p>
+              <h2 className="amz-cp__h" id="amz-cp-title">How a COSTARS Purchase Runs</h2>
+            </div>
+            <ol className="amz-cp__list">
+              {STEPS.map((st, i) => (
+                <li key={st.title} className="amz-cp__step">
+                  <span className="amz-cp__dot" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{st.icon}</svg>
+                  </span>
+                  <p className="amz-cp__num">Step {i + 1}</p>
+                  <h3 className="amz-cp__t">{st.title}</h3>
+                  <p className="amz-cp__d">{st.text}</p>
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section id="costars-contact" aria-labelledby="costars-contact-heading" style={{ background: "#F3F7FA", padding: "clamp(56px,8vw,88px) 0", scrollMarginTop: "calc(var(--amz-hdr-h) + 24px)" }}>
-          <div style={{ maxWidth: 880, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <p className="amz-insight-eyebrow">COSTARS Program</p>
-            <h2 id="costars-contact-heading" style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(30px,3.6vw,44px)", lineHeight: 1.15, margin: "0 0 18px" }}>Contact Us About Your COSTARS Project</h2>
-            <p style={{ fontSize: 16.5, lineHeight: 1.7, color: "#50565D", margin: "0 0 32px" }}>Tell us which products or services you are interested in and share your project details. You can also attach drawings, specifications or photos.</p>
-            <div style={{ background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 16, padding: "clamp(22px,4vw,40px)" }}>
-              <ContactForm productOptions={COVERED} />
+            <div className="amz-cp__foot">
+              <a className="amz-cp__btn" href="#costars-form">
+                Start Your COSTARS Project
+                <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg></span>
+              </a>
             </div>
           </div>
         </section>

@@ -56,7 +56,7 @@ export default function NewsletterForm() {
       <form className="amz-ft__form" onSubmit={handleSubmit} noValidate>
         <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
         <label htmlFor={id} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
-          Email address
+          Email Address
         </label>
         <input id={id} name="email" type="email" required autoComplete="email" placeholder="Your email address" aria-invalid={error ? true : undefined} />
         <button type="submit" disabled={state === "sending"}>

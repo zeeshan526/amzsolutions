@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 
+import { INDUSTRIES, industryHref } from "./_lib/industries";
 import { INSIGHT_ARTICLES } from "./_lib/insights";
 import { SITE_URL } from "./_lib/seo";
 
-/* Every public page. Add a route here when a page is added; insight articles come from
-   the article list. */
+/* Every public page. Add a route here when a page is added; insight articles and industry
+   pages come from their own lists. */
 const PAGES = [
   "/",
   "/technologies-services",
@@ -25,7 +26,7 @@ const PAGES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...PAGES, ...INSIGHT_ARTICLES.map((a) => `/insights/${a.slug}`)].map((path) => ({
+  return [...PAGES, ...INDUSTRIES.map((i) => industryHref(i.slug)), ...INSIGHT_ARTICLES.map((a) => `/insights/${a.slug}`)].map((path) => ({
     url: `${SITE_URL}${path}`,
     priority: path === "/" ? 1 : 0.7,
   }));

@@ -26,7 +26,7 @@ export default function ManufacturerDirectory() {
     <div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center", justifyContent: "space-between", marginBottom: 22 }}>
         <label style={{ position: "relative", flex: "1 1 260px", maxWidth: 360 }}>
-          <span className="sr-only">Search manufacturers</span>
+          <span className="sr-only">Search Manufacturers</span>
           <input
             type="search"
             value={query}

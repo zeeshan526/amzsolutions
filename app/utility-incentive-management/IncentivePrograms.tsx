@@ -1,47 +1,61 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
+import BlueprintBackdrop from "../_components/BlueprintBackdrop";
+
+/* Utility Incentive Management: "Find the Program for Your Building". A service-area map
+   (not to scale) beside a three-step explainer, then the three programs compared side by side
+   with their rows aligned. Hovering or focusing an area on the map highlights its program
+   card, and clicking it scrolls to the card. Styles live under .amz-rg in globals.css. */
+
+type Region = "pa" | "nj" | "de";
+
 type Program = {
-  id: string;
-  state: string;
-  name: string;
-  summary: string;
+  region: Region;
+  area: string;
+  title: string;
+  utility: string;
+  value: string;
+  bestFor: string;
   covers: string[];
-  process: string[];
-  note: string;
+  steps: string[];
   links: { label: string; href: string }[];
 };
 
 const PROGRAMS: Program[] = [
   {
-    id: "peco",
-    state: "Pennsylvania",
-    name: "PECO Incentive Program",
-    summary: "Rebates, grants and discounts on energy-efficient upgrades, administered through Philadelphia Electric Company's territory.",
+    region: "pa",
+    area: "Eastern Pennsylvania",
+    title: "PECO Incentive Program",
+    utility: "PECO",
+    value: "Rebates, grants and discounts",
+    bestFor: "Facilities in PECO territory, most of our Eastern Pennsylvania install base",
     covers: ["Lighting upgrades", "HVAC equipment", "Insulation improvements", "Smart thermostats"],
-    process: ["Free energy audit and assessment", "Equipment scope matched to eligible measures", "Application filed alongside the mechanical proposal", "Rebate processed after install and inspection"],
-    note: "Covers most of our Eastern Pennsylvania install base.",
+    steps: ["Free energy audit and assessment", "Equipment scope matched to eligible measures", "Application filed alongside the mechanical proposal", "Rebate processed after install and inspection"],
     links: [{ label: "PECO Business Incentives", href: "https://www.peco.com/business" }],
   },
   {
-    id: "nj-direct-install",
-    state: "New Jersey",
-    name: "New Jersey Direct Install Program",
-    summary: "A turnkey program for small and medium-sized businesses, up to 70% of the cost of eligible upgrades covered.",
+    region: "nj",
+    area: "South Jersey",
+    title: "New Jersey Direct Install Program",
+    utility: "Atlantic City Electric",
+    value: "Up to 70% of eligible upgrade cost",
+    bestFor: "Small and medium-sized South Jersey businesses under the program’s size threshold",
     covers: ["Lighting", "HVAC systems", "Refrigeration"],
-    process: ["Free energy assessment", "Turnkey scope and pricing at the discounted rate", "Full project management through the utility's contractor network", "Installed and commissioned under the program's requirements"],
-    note: "Best fit for South Jersey facilities under the program's size threshold.",
+    steps: ["Free energy assessment", "Turnkey scope and pricing at the discounted rate", "Full project management through the utility’s contractor network", "Installed and commissioned under the program’s requirements"],
     links: [{ label: "Atlantic City Electric Direct Install Program", href: "https://homeenergysavings.atlanticcityelectric.com/business/direct-install-program" }],
   },
   {
-    id: "de-other",
-    state: "Delaware & other territories",
-    name: "Utility, State & Federal Programs",
-    summary: "Where there isn't a named program like PECO or Direct Install, we still check what's available and manage the filing.",
+    region: "de",
+    area: "Delaware & Other Territories",
+    title: "Utility, State & Federal Programs",
+    utility: "Utility, state and federal",
+    value: "Every available incentive, checked",
+    bestFor: "Buildings without a named program like PECO or Direct Install",
     covers: ["Utility-specific commercial rebates", "State energy-office programs", "Federal tax incentives where equipment qualifies"],
-    process: ["Identify which programs apply to the utility account", "Estimate the incentive value against the proposed scope", "File and track the application to approval", "Hand over the paperwork trail with the closeout package"],
-    note: "We tell you up front if nothing applies rather than promising a rebate that isn't there.",
+    steps: ["Identify which programs apply to the utility account", "Estimate the incentive value against the proposed scope", "File and track the application to approval", "Hand over the paperwork trail with the closeout package"],
     links: [
       { label: "Delaware Energy Efficiency Investment Fund", href: "https://dnrec.delaware.gov/climate-coastal-energy/energy-office/programs/eeif/" },
       { label: "Energize Delaware for Business", href: "https://energizedelaware.org/business/" },
@@ -49,150 +63,139 @@ const PROGRAMS: Program[] = [
   },
 ];
 
-const STATE_TO_PROGRAM: Record<string, string> = {
-  Pennsylvania: "peco",
-  "New Jersey": "nj-direct-install",
-  Delaware: "de-other",
-  "Not sure": "peco",
-};
+const ZONES: { region: Region; label: string; path: string; text: { x: number; y: number; anchor?: "end" } ; aria: string }[] = [
+  { region: "pa", label: "Eastern PA", path: "M310 54 L430 48 L452 78 L472 96 L458 126 L478 156 L458 194 L432 218 L402 234 L310 238 Z", text: { x: 352, y: 150 }, aria: "Eastern Pennsylvania: PECO Incentive Program" },
+  { region: "nj", label: "South Jersey", path: "M470 178 L584 176 L578 232 L548 302 L512 334 L492 304 L472 254 L458 218 Z", text: { x: 492, y: 222 }, aria: "South Jersey: New Jersey Direct Install Program" },
+  { region: "de", label: "Delaware", path: "M408 238 L432 235 L444 262 L462 300 L472 346 L422 346 L412 300 Z", text: { x: 400, y: 368, anchor: "end" }, aria: "Delaware: Utility, State and Federal Programs" },
+];
+
+const Check = () => (
+  <span className="amz-rg__chk" aria-hidden="true">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+  </span>
+);
 
 export default function IncentivePrograms() {
-  const [activeId, setActiveId] = useState(PROGRAMS[0].id);
-  const active = PROGRAMS.find((p) => p.id === activeId) ?? PROGRAMS[0];
+  const [hi, setHi] = useState<Region | null>(null);
+
+  const goTo = (region: Region) => {
+    setHi(region);
+    const card = document.getElementById(`program-${region}`);
+    if (!card) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    card.focus({ preventScroll: true });
+  };
 
   return (
-    <div>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16, marginBottom: 28 }}>
-        <label style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <span style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 11, letterSpacing: ".12em", textTransform: "uppercase", color: "#5A6068", whiteSpace: "nowrap" }}>
-            Where is the building?
-          </span>
-          <select
-            defaultValue=""
-            onChange={(e) => {
-              const program = STATE_TO_PROGRAM[e.target.value];
-              if (program) setActiveId(program);
-            }}
-            style={{
-              height: 42,
-              padding: "0 14px",
-              borderRadius: 999,
-              border: "1px solid #C7CBD1",
-              background: "#FFFFFF",
-              fontFamily: "var(--font-display)",
-              fontWeight: 600,
-              fontSize: 14,
-              color: "#191C1F",
-            }}
-          >
-            <option value="" disabled>
-              Choose a State…
-            </option>
-            {Object.keys(STATE_TO_PROGRAM).map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div role="tablist" aria-label="Utility incentive program" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 24 }}>
-        {PROGRAMS.map((p) => {
-          const isActive = p.id === activeId;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveId(p.id)}
-              style={{
-                height: 46,
-                padding: "0 20px",
-                borderRadius: 999,
-                border: isActive ? "1.5px solid #1462A7" : "1px solid #E3E5E8",
-                background: isActive ? "#1462A7" : "#FFFFFF",
-                color: isActive ? "#FFFFFF" : "#191C1F",
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                fontSize: 14.5,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {p.state}
-            </button>
-          );
-        })}
-      </div>
-
-      <div style={{ background: "#F9FAFB", border: "1px solid #E3E5E8", borderRadius: 20, padding: "clamp(26px,3.4vw,42px)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: "clamp(24px,3vw,40px)" }}>
-        <div>
-          <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.25rem,1.1rem + .7vw,1.5rem)", lineHeight: 1.25, letterSpacing: "-.01em", margin: "0 0 10px" }}>{active.name}</h2>
-          <p style={{ fontSize: 15, lineHeight: 1.65, color: "#444444", margin: "0 0 20px" }}>{active.summary}</p>
-          <p style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 11, letterSpacing: ".12em", textTransform: "uppercase", color: "#5A6068", margin: "0 0 12px" }}>What it covers</p>
-          <ul style={{ listStyle: "none", margin: "0 0 20px", padding: 0, display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {active.covers.map((c) => (
-              <li
-                key={c}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  height: 32,
-                  padding: "0 14px",
-                  borderRadius: 999,
-                  background: "#EEF5FC",
-                  color: "#1462A7",
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 600,
-                  fontSize: 13,
-                }}
-              >
-                {c}
-              </li>
-            ))}
-          </ul>
-          <p style={{ fontSize: 13.5, lineHeight: 1.6, color: "#5A6068", margin: "0 0 18px", fontStyle: "italic" }}>{active.note}</p>
-          <p style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 11, letterSpacing: ".12em", textTransform: "uppercase", color: "#5A6068", margin: "0 0 10px" }}>Program summary</p>
-          <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-            {active.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer" className="amz-link-arrow" style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14.5, color: "#1462A7", textDecoration: "none" }}>
-                  {l.label} ↗<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+    <section className="amz-rg" aria-labelledby="amz-rg-title">
+      <div className="amz-rg__inner">
+        <div className="amz-rg__head">
+          <p className="amz-rg__eyebrow">Utility Incentives</p>
+          <h2 className="amz-rg__h" id="amz-rg-title">Find the Program for Your Building</h2>
+          <p className="amz-rg__lede">Where your building is decides which incentives apply. Pick your area to see the program, what it covers and how we handle it.</p>
         </div>
-        <div>
-          <p style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 11, letterSpacing: ".12em", textTransform: "uppercase", color: "#5A6068", margin: "0 0 14px" }}>How we run it</p>
-          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 14 }}>
-            {active.process.map((step, i) => (
-              <li key={step} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-                <span
-                  style={{
-                    flex: "none",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: 26,
-                    height: 26,
-                    borderRadius: 999,
-                    background: "#1462A7",
-                    color: "#FFFFFF",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 12,
+
+        <div className="amz-rg__pick">
+          <div className="amz-rg__mapbox">
+            <svg className="amz-rg__map" viewBox="20 30 600 340" role="group" aria-label="Service area map, not to scale" onMouseLeave={() => setHi(null)}>
+              <defs>
+                <pattern id="rgdots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#C7CBD1" /></pattern>
+              </defs>
+              <g className="amz-rg__land">
+                <path d="M40 70 L430 48 L452 78 L472 96 L458 126 L478 156 L458 194 L432 218 L402 234 L40 244 Z" />
+                <path d="M484 46 L564 76 L558 124 L588 152 L578 232 L548 302 L512 334 L492 304 L472 254 L458 218 L478 178 L462 134 L478 102 Z" />
+                <path d="M408 238 L432 235 L444 262 L462 300 L472 346 L422 346 L412 300 Z" />
+              </g>
+              <text className="amz-rg__ctry" x="150" y="160">PENNSYLVANIA</text>
+              <text className="amz-rg__ctry" x="508" y="96">NEW JERSEY</text>
+              {ZONES.map((z) => (
+                <a
+                  key={z.region}
+                  className={`amz-rg__zone${hi === z.region ? " is-hi" : ""}`}
+                  href={`#program-${z.region}`}
+                  data-region={z.region}
+                  aria-label={z.aria}
+                  onMouseEnter={() => setHi(z.region)}
+                  onFocus={() => setHi(z.region)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goTo(z.region);
                   }}
                 >
-                  {i + 1}
-                </span>
-                <span style={{ fontSize: 14.5, lineHeight: 1.6, color: "#191C1F", paddingTop: 3 }}>{step}</span>
-              </li>
-            ))}
+                  <path d={z.path} />
+                  <text x={z.text.x} y={z.text.y} textAnchor={z.text.anchor}>{z.label}</text>
+                </a>
+              ))}
+              <g className="amz-rg__pins" aria-hidden="true">
+                <g transform="translate(452 202)"><circle r="6" /><text x="-10" y="-12" textAnchor="end">Philadelphia</text></g>
+                <g transform="translate(556 276)"><circle r="6" /><text x="0" y="24" textAnchor="middle">Atlantic City</text></g>
+                <g transform="translate(424 252)"><circle r="6" /><text x="-12" y="4" textAnchor="end">Wilmington</text></g>
+              </g>
+            </svg>
+            <span className="amz-rg__note">Service area, not to scale</span>
+          </div>
+          <ol className="amz-rg__how">
+            <li><b>1</b><div><strong>Find Your Area</strong><span>Tap Eastern PA, South Jersey, or Delaware on the map.</span></div></li>
+            <li><b>2</b><div><strong>See Your Program</strong><span>Compare what each program covers and what you can get, side by side.</span></div></li>
+            <li><b>3</b><div><strong>We Handle the Filing</strong><span>Every program follows a clear four-step process alongside your upgrade.</span></div></li>
           </ol>
         </div>
+
+        <div className="amz-rg__grid" onMouseLeave={() => setHi(null)}>
+          {PROGRAMS.map((p) => (
+            <article
+              key={p.region}
+              className={`amz-rg__card${hi === p.region ? " is-hi" : ""}`}
+              id={`program-${p.region}`}
+              tabIndex={-1}
+              aria-labelledby={`rg-${p.region}`}
+              onMouseEnter={() => setHi(p.region)}
+            >
+              <header className="amz-rg__top">
+                <p className="amz-rg__state">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+                  {p.area}
+                </p>
+                <h3 className="amz-rg__title" id={`rg-${p.region}`}>{p.title}</h3>
+                <p className="amz-rg__util">{p.utility}</p>
+              </header>
+              <div className="amz-rg__value"><span className="amz-rg__lbl">What You Can Get</span><strong>{p.value}</strong></div>
+              <div className="amz-rg__row"><span className="amz-rg__lbl">Best for</span><p>{p.bestFor}</p></div>
+              <div className="amz-rg__row">
+                <span className="amz-rg__lbl">What It Covers</span>
+                <ul className="amz-rg__cov">{p.covers.map((c) => <li key={c}><Check />{c}</li>)}</ul>
+              </div>
+              <div className="amz-rg__row">
+                <span className="amz-rg__lbl">How We Run It</span>
+                <ol className="amz-rg__steps">{p.steps.map((s, i) => <li key={s}><span className="amz-rg__n">{i + 1}</span><span>{s}</span></li>)}</ol>
+              </div>
+              <div className="amz-rg__row amz-rg__links">
+                <span className="amz-rg__lbl">Program Summary</span>
+                {p.links.map((l) => (
+                  <a key={l.href} className="amz-rg__link" href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="amz-rg__cta">
+          <BlueprintBackdrop edges />
+          <div>
+            <h3>Not Sure Which Program Applies?</h3>
+            <p>Send us the building&rsquo;s address and the equipment you&rsquo;re planning to replace. We&rsquo;ll identify the utility and the programs it currently offers.</p>
+          </div>
+          <Link className="amz-rg__btn" href="/contact">
+            Send a Message
+            <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          </Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

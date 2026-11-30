@@ -145,7 +145,7 @@ export default function LineCardAdmin() {
             <div>
               <div style={{ padding: "14px 16px", borderRadius: 10, background: "#F9FAFB", border: "1px solid #E3E5E8", marginBottom: 24 }}>
                 <p style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 11, letterSpacing: ".08em", textTransform: "uppercase", color: "#5A6068", margin: "0 0 8px" }}>
-                  Current file
+                  Current File
                 </p>
                 {status.exists && status.url && status.uploadedAt && status.size !== undefined ? (
                   <>

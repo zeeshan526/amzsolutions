@@ -32,7 +32,7 @@ export const ORGANIZATION_JSON_LD = {
   logo: `${SITE_URL}/images/logo/amz-logo.png`,
   image: `${SITE_URL}${OG_IMAGE.url}`,
   description:
-    "Commercial HVAC equipment, installation and utility incentive management for engineers, building owners and contractors across Eastern Pennsylvania, South Jersey and Delaware.",
+    "Commercial HVAC equipment, installation and utility incentive management for engineers, building owners and contractors across Eastern Pennsylvania, South Jersey, and Delaware.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "100 W Oxford Street, Suite W1200",

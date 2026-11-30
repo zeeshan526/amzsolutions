@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 
 import { submitToWeb3Forms } from "../_lib/web3forms";
+import SuccessDialog, { type SuccessContent } from "./SuccessDialog";
 
 /* The contact form inside the Contact Us band. Submits through web3forms; validation is
    shown inline once a field has been touched or the form is submitted. Styles live under
@@ -14,7 +15,8 @@ const MAX_MESSAGE = 1500;
 
 export default function QuoteForm() {
   const id = useId();
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [state, setState] = useState<"idle" | "sending">("idle");
+  const [success, setSuccess] = useState<SuccessContent | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [invalid, setInvalid] = useState<Record<string, boolean>>({});
   const [count, setCount] = useState(0);
@@ -37,10 +39,18 @@ export default function QuoteForm() {
     }
 
     const data = new FormData(form);
+    const showSuccess = () => {
+      const email = String(data.get("email") ?? "");
+      setSuccess({
+        name: String(data.get("name") ?? ""),
+        eyebrow: "Message Received",
+        body: <>We&rsquo;ve got the details of what your building is doing. We&rsquo;ll reply to <b>{email}</b> with the questions we need answered before a visit.</>,
+      });
+    };
     // Honeypot: a real person never sees this field, so anything in it is a bot.
     // Report success so the bot doesn't learn it was caught.
     if (data.get("botcheck")) {
-      setState("sent");
+      showSuccess();
       return;
     }
 
@@ -60,7 +70,8 @@ export default function QuoteForm() {
     });
 
     if (result.ok) {
-      setState("sent");
+      setState("idle");
+      showSuccess();
       form.reset();
       setCount(0);
     } else {
@@ -69,17 +80,6 @@ export default function QuoteForm() {
     }
   };
 
-  if (state === "sent") {
-    return (
-      <div className="amz-form" role="status" aria-live="polite">
-        <div className="amz-form__done">
-          <h3>Message Sent</h3>
-          <p>Thanks. We&rsquo;ll reply to your email with the next steps.</p>
-          <button type="button" className="amz-form__again" onClick={() => setState("idle")}>Send Another Message</button>
-        </div>
-      </div>
-    );
-  }
 
   const fieldProps = (name: string) => ({
     name,
@@ -90,6 +90,7 @@ export default function QuoteForm() {
   });
 
   return (
+    <>
     <form className="amz-form" onSubmit={handleSubmit} noValidate>
       {/* Honeypot, hidden from people, tempting to bots. */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
@@ -161,5 +162,7 @@ export default function QuoteForm() {
         </p>
       </div>
     </form>
+    <SuccessDialog content={success} onClose={() => setSuccess(null)} />
+    </>
   );
 }

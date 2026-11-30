@@ -8,7 +8,7 @@ import { pageMetadata } from "../_lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us | AMZ Energy Systems",
   description:
-    "Send AMZ Energy Systems a message about your building, for engineers, building owners and contractors across Eastern Pennsylvania, South Jersey and Delaware.",
+    "Send AMZ Energy Systems a message about your building, for engineers, building owners and contractors across Eastern Pennsylvania, South Jersey, and Delaware.",
   path: "/contact",
 });
 

@@ -55,14 +55,14 @@ export default async function InsightArticlePage(props: PageProps<"/insights/[sl
             </div>
           </header>
           <div className="amz-insights-container">
-            <div className="amz-article-cover"><Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 1200px) 100vw, 1200px" /></div>
+            <div className="amz-article-cover"><Image src={article.image} alt={article.imageAlt} fill sizes="(max-width: 1200px) 100vw, 1200px" style={article.imageFit === "contain" ? { objectFit: "contain", background: "#FFFFFF", padding: 16 } : undefined} /></div>
             <div className="amz-article-layout">
               <aside className="amz-article-sidebar">
-                <nav aria-label="In this article">
-                  <p className="amz-insight-eyebrow">In this article</p>
+                <nav aria-label="In This Article">
+                  <p className="amz-insight-eyebrow">In This Article</p>
                   {article.sections.map((section, i) => <a key={section.heading} href={`#section-${i + 1}`}>{section.heading}</a>)}
                 </nav>
-                <Link href="/insights" className="amz-article-back">← All insights</Link>
+                <Link href="/insights" className="amz-article-back">← All Insights</Link>
               </aside>
               <div className="amz-article-body">
                 {article.sections.map((section, i) => (
@@ -71,7 +71,7 @@ export default async function InsightArticlePage(props: PageProps<"/insights/[sl
                     {section.body.map((para, j) => <p key={j}>{para}</p>)}
                   </section>
                 ))}
-                <div className="amz-article-contact"><p className="amz-insight-eyebrow">Put ideas into practice</p><h2>What Does This Mean for Your Building?</h2><p>Talk with our team about equipment, project planning and the next step for your facility.</p><Link href="/contact" className="amz-insight-read">Discuss Your Project →</Link></div>
+                <div className="amz-article-contact"><p className="amz-insight-eyebrow">Put Ideas Into Practice</p><h2>What Does This Mean for Your Building?</h2><p>Talk with our team about equipment, project planning and the next step for your facility.</p><Link href="/contact" className="amz-insight-read">Discuss Your Project →</Link></div>
               </div>
             </div>
           </div>
