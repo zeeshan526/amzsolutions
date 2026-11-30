@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { AMZ_COMPANY } from "../_lib/contact";
 import BlueprintBackdrop from "./BlueprintBackdrop";
+import CollageSlideshow, { type Slide } from "./CollageSlideshow";
 
 /* Shared masthead for interior (non-homepage) pages, a dark, breadcrumbed hero that
    sits under the fixed SiteHeader. Modelled on LegalPage's masthead, but generic enough
@@ -26,7 +27,8 @@ export default function PageMasthead({
   stats?: MastheadStat[];
   cta?: { label: string; href: string };
   image?: { src: string; alt: string };
-  collage?: { src: string; alt: string; caption: string }[];
+  /** Collage tiles; the first is the large one. A tile with `slides` crossfades through them. */
+  collage?: (Slide & { slides?: Slide[] })[];
   /** Middle breadcrumb crumb, e.g. "Technologies & Services". Omitted entirely when the
    *  page doesn't sit under a section (About, Contact, Insights, ...). */
   breadcrumbSection?: string;
@@ -134,13 +136,18 @@ export default function PageMasthead({
 
         </div>
         {collage ? (
-          <div className="amz-about-collage" aria-label="Our Systems, Collaboration and Community">
-            {collage.map((item, index) => (
-              <figure key={item.src}>
-                <Image src={item.src} alt={item.alt} fill sizes={index === 0 ? "(max-width: 800px) 100vw, 480px" : "(max-width: 800px) 50vw, 240px"} preload={index === 0} />
-                <figcaption>{item.caption}</figcaption>
-              </figure>
-            ))}
+          <div className={`amz-about-collage${collage.length === 1 ? " is-single" : ""}`} aria-label={collage.length === 1 ? undefined : "Our Systems, Collaboration and Community"}>
+            {collage.map((item, index) => {
+              const sizes = index === 0 ? "(max-width: 800px) 100vw, 520px" : "(max-width: 800px) 50vw, 240px";
+              return item.slides ? (
+                <CollageSlideshow key={item.src} slides={item.slides} label={item.caption} sizes={sizes} preload={index === 0} />
+              ) : (
+                <figure key={item.src}>
+                  <Image src={item.src} alt={item.alt} fill sizes={sizes} preload={index === 0} />
+                  <figcaption>{item.caption}</figcaption>
+                </figure>
+              );
+            })}
           </div>
         ) : image && (
           <div className="amz-masthead-image">

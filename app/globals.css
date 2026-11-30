@@ -1099,7 +1099,6 @@ select.amz-field {
 .amz-about-collage figure { position: relative; overflow: hidden; border-radius: 16px; margin: 0; border: 1px solid rgba(255,255,255,.25); background: #123E64; }
 .amz-about-collage figure:first-child { grid-column: 1 / -1; }
 .amz-about-collage img { object-fit: cover; }
-.amz-about-collage figure:last-child img { object-position: 50% 65%; }
 .amz-about-collage figcaption { position: absolute; inset: auto 0 0; padding: 36px 16px 16px; background: linear-gradient(transparent,rgba(5,23,40,.86)); color: #FFF; font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 1.4; }
 @media (max-width: 800px) { .amz-about-collage { grid-template-rows: clamp(210px,50vw,340px) clamp(180px,34vw,240px); } }
 
@@ -1229,7 +1228,17 @@ background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),lin
 linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
 background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:center;
 -webkit-mask-image:radial-gradient(ellipse 60% 70% at 25% 45%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 25% 45%,#000 10%,transparent 75%)}
-.amz-bp-flow{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 26% 34% at 20% 30%,transparent 40%,#000 100%);mask-image:radial-gradient(ellipse 26% 34% at 20% 30%,transparent 40%,#000 100%)}
+/* The airflow lines are hidden across the text column (the left part of the centred
+   content area) so they never run through a heading or paragraph like a strike-through;
+   they stay visible in the outer margins and on the image side. Below 900px the text spans
+   the full width, so the lines are dropped there. */
+.amz-bp-flow{position:absolute;inset:0;width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 660px),transparent calc(50% - 580px),transparent calc(50% + 190px),#000 calc(50% + 270px),#000 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 660px),transparent calc(50% - 580px),transparent calc(50% + 190px),#000 calc(50% + 270px),#000 100%)}
+@media (max-width:900px){.amz-bp-flow{display:none}}
+/* The Contact band runs wider, with its text hard against the left edge, so its lines are
+   hidden across the whole text column and only show beside the form. */
+.amz-contact .amz-bp-flow{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 46%,#000 54%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 46%,#000 54%,#000 100%)}
 .amz-bp-flow path{fill:none;stroke-linecap:round}
 .amz-bp-flow .base{stroke:rgba(255,255,255,.08);stroke-width:1}
 .amz-bp-flow .streak{stroke:rgba(255,255,255,.6);stroke-width:1.3;stroke-dasharray:110 1500;animation:amzCStreak 15s linear infinite}
@@ -1484,3 +1493,141 @@ background:linear-gradient(to top,rgba(11,17,24,.9) 0,rgba(11,17,24,.55) 45%,rgb
   }
 }
 @media (prefers-reduced-motion: reduce) { .amz-mkt .amz-flip, .amz-mkt .amz-flip-front::after { transition: none !important; } .amz-mkt .amz-flip:hover { transform: none !important; } }
+
+/* About: Who We Are. Photo with an offset outline frame beside the mission copy and the
+   three decarbonization pillars. The heading is two fixed lines on wider screens. */
+.amz-who{--ink:#191C1F;--muted:#5A6068;--line:#E3E5E8;--blue:#1462A7;--sky:#D8E9F9;background:#FFFFFF;color:var(--ink);padding:clamp(56px,8vw,96px) clamp(20px,4vw,40px)}
+.amz-who *{box-sizing:border-box}
+.amz-who__inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:stretch}
+/* The photo fills the full height of the text column beside it. */
+.amz-who__media{position:relative;isolation:isolate;display:flex}
+.amz-who__photo{position:relative;flex:1;margin:0;border-radius:28px;overflow:hidden;min-height:360px;box-shadow:0 30px 60px -36px rgba(15,79,135,.5)}
+.amz-who__photo img{object-fit:cover}
+.amz-who__frame{position:absolute;right:-18px;bottom:-18px;width:62%;height:62%;border:2px solid var(--sky);border-radius:28px;z-index:-1}
+.amz-who__eyebrow{display:inline-flex;align-items:center;gap:14px;margin:0 0 16px;font-family:var(--font-body);font-weight:700;font-size:12px;line-height:1;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+.amz-who__eyebrow::before,.amz-who__eyebrow::after{content:"";width:28px;height:1px;background:var(--blue)}
+.amz-who__title{margin:0;font-weight:700;font-size:clamp(28px,2.5vw,40px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+.amz-who__title span{display:block;white-space:nowrap}
+.amz-who__body > p:not(.amz-who__eyebrow){margin:18px 0 0;color:var(--muted);font-size:clamp(15px,1.15vw,17px);line-height:1.65;max-width:60ch}
+.amz-who__pillars{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.amz-who__pillars li{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:16px;font-family:var(--font-heading);font-weight:600;font-size:16px;line-height:1.3;color:var(--ink);transition:border-color .25s,transform .25s,box-shadow .25s}
+.amz-who__ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#FFFFFF}
+@media (hover:hover) and (pointer:fine){
+  .amz-who__pillars li:hover{border-color:#AFD3F3;transform:translateX(4px);box-shadow:0 12px 24px -20px rgba(20,98,167,.5)}
+}
+@media (max-width:900px){
+  .amz-who__inner{grid-template-columns:1fr;gap:36px}
+  .amz-who__photo{flex:none;width:100%;min-height:0;aspect-ratio:16/10;border-radius:20px}
+  .amz-who__frame{display:none}
+  .amz-who__title span{display:inline;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){.amz-who__pillars li{transition:none}}
+
+/* About: Values. Same dark blueprint backdrop as Why Engineers Choose AMZ (glow, grid,
+   drifting airflow lines kept clear of the heading) with raised graphite cards. */
+.amz-vl{position:relative;overflow:hidden;isolation:isolate;background:#171A1D;color:#EEF1F3;padding:clamp(64px,9vw,120px) clamp(20px,4vw,40px)}
+.amz-vl__bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.amz-vl__glow{position:absolute;left:50%;top:58%;width:min(1000px,120vw);height:min(560px,80vh);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(60,110,160,.22),rgba(60,110,160,.06) 55%,transparent);filter:blur(10px)}
+.amz-vl__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(125,180,230,.085) 1px,transparent 1px),linear-gradient(90deg,rgba(125,180,230,.085) 1px,transparent 1px),linear-gradient(rgba(125,180,230,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(125,180,230,.025) 1px,transparent 1px);background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:center;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 55%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 65% at 50% 55%,#000 20%,transparent 75%)}
+.amz-vl__flow{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 30% 14% at 50% 22%,transparent 50%,#000 100%);mask-image:radial-gradient(ellipse 30% 14% at 50% 22%,transparent 50%,#000 100%)}
+.amz-vl__flow path{fill:none;stroke-linecap:round}
+.amz-vl__flow .base{stroke:rgba(125,180,230,.12);stroke-width:1}
+.amz-vl__flow .streak{stroke:rgba(125,180,230,.55);stroke-width:1.2;stroke-dasharray:90 1400;animation:amzVlStreak 16s linear infinite}
+.amz-vl__flow .streak.warm{stroke:rgba(247,148,29,.6)}
+@keyframes amzVlStreak{from{stroke-dashoffset:1490}to{stroke-dashoffset:0}}
+.amz-vl__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.amz-vl__card{position:relative;display:flex;flex-direction:column;padding:32px 30px 30px;border-radius:22px;background:#22272C;border:1px solid #3A4148;transition:border-color .25s,background .25s}
+.amz-vl__ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#1462A7;color:#FFFFFF}
+.amz-vl__t{margin:24px 0 0;font-weight:700;font-size:clamp(21px,1.8vw,24px);line-height:1.25;color:#FFFFFF}
+.amz-vl__d{margin:12px 0 0;color:#A9B5C1;font-size:16px;line-height:1.65}
+@media (hover:hover) and (pointer:fine){.amz-vl__card:hover{border-color:#7DB4E6;background:#2A3137}}
+@media (max-width:900px){.amz-vl__cards{grid-template-columns:1fr}}
+/* Cards rise in one after another as the section scrolls into view. */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .amz-vl__card{animation:amzVlIn linear backwards;animation-timeline:view();animation-range:entry calc(var(--i,0) * 8%) entry calc(70% + var(--i,0) * 8%)}
+    @keyframes amzVlIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  }
+}
+@media (prefers-reduced-motion:reduce){.amz-vl__flow .streak{animation:none}.amz-vl__card{transition:none}}
+
+/* About: organisations we support. Logo tile on a faint blueprint grid, name and cause,
+   and a round link to the charity's own site. */
+.amz-og{background:#FFFFFF;color:#191C1F;padding:clamp(56px,8vw,104px) clamp(20px,4vw,40px)}
+.amz-og *{box-sizing:border-box}
+.amz-og__inner{max-width:1140px;margin:0 auto}
+.amz-og__head{text-align:center;max-width:820px;margin:0 auto clamp(32px,4.5vw,52px)}
+.amz-og__eyebrow{display:inline-flex;align-items:center;gap:14px;margin:0 0 16px;font-family:var(--font-body);font-weight:700;font-size:12px;line-height:1;letter-spacing:.13em;text-transform:uppercase;color:#1462A7}
+.amz-og__eyebrow::before,.amz-og__eyebrow::after{content:"";width:28px;height:1px;background:#1462A7}
+.amz-og__h{margin:0;font-weight:700;font-size:clamp(1.625rem,1.17rem + 1.94vw,2.4375rem);line-height:1.15;letter-spacing:-.012em;color:#191C1F}
+.amz-og__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,20px)}
+.amz-og__card{position:relative;display:flex;align-items:center;gap:18px;padding:14px;background:#FFFFFF;border:1px solid #E3E5E8;border-radius:20px;transition:border-color .25s,background .25s}
+.amz-og__logo{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:14px;background:#F9FAFB;background-image:linear-gradient(rgba(20,98,167,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,98,167,.06) 1px,transparent 1px);background-size:12px 12px}
+.amz-og__logo img{max-width:78%;max-height:74%;width:auto;height:auto}
+.amz-og__mono{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#1462A7;color:#FFFFFF;font-family:var(--font-heading);font-weight:700;font-size:18px;line-height:1;letter-spacing:.02em}
+.amz-og__body{min-width:0;padding-right:40px}
+.amz-og__name{margin:0;font-weight:700;font-size:18px;line-height:1.25;color:#191C1F}
+.amz-og__cause{margin:6px 0 0;display:inline-block;padding:4px 10px;border-radius:999px;background:#EEF5FC;color:#0F4E85;font-family:var(--font-body);font-weight:600;font-size:13px;line-height:1.2}
+.amz-og__site{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #E3E5E8;color:#5A6068;transition:background .2s,color .2s,border-color .2s}
+.amz-og__foot{display:flex;justify-content:center;margin-top:clamp(28px,4vw,44px)}
+.amz-og__cta{display:inline-flex;align-items:center;gap:14px;padding:6px 6px 6px 24px;border-radius:999px;background:#0F77B7;color:#FFFFFF;font-family:var(--font-body);font-weight:600;font-size:16px;line-height:1;text-decoration:none;transition:background .2s}
+.amz-og__cta span[aria-hidden]{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#FFFFFF;color:#0F77B7;transition:transform .25s}
+.amz-og a:focus-visible{outline:3px solid #F99615;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .amz-og__card:hover{border-color:#AFD3F3;background:#FAFCFE}
+  .amz-og__site:hover{background:#1462A7;border-color:#1462A7;color:#FFFFFF}
+  .amz-og__cta:hover{background:#1462A7}
+  .amz-og__cta:hover span[aria-hidden]{transform:translateX(3px)}
+}
+@media (max-width:960px){.amz-og__grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.amz-og__grid{grid-template-columns:1fr}.amz-og__logo{width:80px;height:80px}}
+@media (prefers-reduced-motion:reduce){.amz-og *{transition:none}}
+
+/* About: How We Work call to action. Blueprint-blue band with the four project steps on a
+   connecting line and a blue pill button. */
+.amz-ct{position:relative;overflow:hidden;isolation:isolate;background:#0F4E85;color:#FFFFFF;padding:clamp(64px,8vw,104px) clamp(20px,4vw,40px);text-align:center}
+.amz-ct *{box-sizing:border-box}
+.amz-ct__bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.amz-ct__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:96px 96px,96px 96px,24px 24px,24px 24px;background-position:center;-webkit-mask-image:radial-gradient(ellipse 60% 75% at 50% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 75% at 50% 50%,#000 10%,transparent 75%)}
+.amz-ct__flow{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 32% 40% at 50% 38%,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 32% 40% at 50% 38%,transparent 45%,#000 100%)}
+.amz-ct__flow path{fill:none;stroke-linecap:round}
+.amz-ct__flow .base{stroke:rgba(255,255,255,.08);stroke-width:1}
+.amz-ct__flow .streak{stroke:rgba(255,255,255,.6);stroke-width:1.3;stroke-dasharray:110 1500;animation:amzCtStreak 15s linear infinite}
+.amz-ct__flow .streak.warm{stroke:rgba(249,150,21,.8)}
+@keyframes amzCtStreak{from{stroke-dashoffset:1610}to{stroke-dashoffset:0}}
+.amz-ct__inner{position:relative;z-index:1;max-width:1040px;margin:0 auto}
+.amz-ct__eyebrow{display:inline-flex;align-items:center;gap:14px;margin:0 0 16px;font-family:var(--font-body);font-weight:700;font-size:12px;line-height:1;letter-spacing:.13em;text-transform:uppercase;color:#AFD3F3}
+.amz-ct__eyebrow::before,.amz-ct__eyebrow::after{content:"";width:28px;height:1px;background:rgba(255,255,255,.3)}
+.amz-ct__h{margin:0;font-weight:700;font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem);line-height:1.12;letter-spacing:-.015em;color:#FFFFFF}
+.amz-ct__lede{margin:16px auto 0;max-width:52ch;color:rgba(255,255,255,.82);font-size:clamp(16px,1.3vw,19px);line-height:1.6}
+.amz-ct__steps{position:relative;list-style:none;margin:clamp(32px,4.5vw,48px) auto 0;padding:0;max-width:640px;display:grid;grid-template-columns:repeat(4,1fr)}
+.amz-ct__steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:23px;height:2px;background:linear-gradient(90deg,#7DB4E6,#7DB4E6 70%,#F99615)}
+.amz-ct__steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.amz-ct__dot{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#0F4E85;border:2px solid #7DB4E6;color:#FFFFFF}
+.amz-ct__steps li:last-child .amz-ct__dot{border-color:#F99615;background:#F99615}
+.amz-ct__lbl{font-family:var(--font-heading);font-weight:600;font-size:14px;line-height:1.2;color:#E3ECF5}
+.amz-ct__btn{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(32px,4.5vw,44px);padding:6px 6px 6px 26px;border-radius:999px;background:#0F77B7;color:#FFFFFF;font-family:var(--font-body);font-weight:600;font-size:17px;line-height:1;text-decoration:none;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);transition:background .2s}
+.amz-ct__btn span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FFFFFF;color:#0F77B7;transition:transform .25s}
+.amz-ct__btn:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.amz-ct__btn:hover{background:#1879CD}.amz-ct__btn:hover span{transform:translateX(3px)}}
+@media (max-width:520px){.amz-ct__lbl{font-size:12px}.amz-ct__dot{width:40px;height:40px}.amz-ct__steps::before{top:19px}}
+@media (prefers-reduced-motion:reduce){.amz-ct__flow .streak{animation:none}.amz-ct__btn,.amz-ct__btn span{transition:none}}
+.amz-og__lede{margin:14px auto 0;max-width:62ch;color:#5A6068;font-size:clamp(16px,1.25vw,18px);line-height:1.6}
+
+/* About banner: the large collage tile crossfades through team volunteering photos. */
+.amz-about-collage .amz-slides:first-child { grid-column: 1 / -1; }
+.amz-slides { position: relative; overflow: hidden; border-radius: 16px; margin: 0; border: 1px solid rgba(255,255,255,.25); background: #123E64; }
+.amz-slides__item { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.amz-slides__item.is-active { opacity: 1; }
+.amz-slides__item img { object-fit: cover; transform: scale(1.04); transition: transform 5s ease-out; }
+.amz-slides__item.is-active img { transform: scale(1); }
+.amz-slides figcaption { z-index: 1; padding-right: 170px; }
+.amz-slides__controls { position: absolute; z-index: 2; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 999px; background: rgba(5,23,40,.55); backdrop-filter: blur(6px); }
+.amz-slides__dot { position: relative; width: 22px; height: 26px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.amz-slides__dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 999px; transform: translate(-50%,-50%); background: rgba(255,255,255,.5); transition: width .3s, background .3s; }
+.amz-slides__dot.is-active::before { width: 16px; background: #FFFFFF; }
+.amz-slides button:focus-visible { outline: 2px solid #F99615; outline-offset: 1px; border-radius: 999px; }
+/* A collage with only the slideshow gives it the full height of both rows. */
+.amz-about-collage.is-single { grid-template-rows: 502px; }
+@media (max-width: 800px) { .amz-about-collage.is-single { grid-template-rows: clamp(260px,72vw,420px); } }
+@media (prefers-reduced-motion: reduce) { .amz-slides__item, .amz-slides__item img { transition: none; transform: none; } }
