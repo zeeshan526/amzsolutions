@@ -846,7 +846,7 @@ export default function Home() {
             <circle cx="200" cy="200" r="104" fill="none" stroke="#AFD3F3" strokeWidth="2" strokeDasharray="4 10" />
           </svg>
           <div style={{ maxWidth: 1550, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <div className="amz-head" style={{ maxWidth: 760, margin: "0 auto clamp(24px,2.6vw,32px)", textAlign: "center" }}>
+            <div className="amz-head" style={{ maxWidth: 760, margin: "0 auto clamp(32px,3vw,40px)", textAlign: "center" }}>
               <Eyebrow>How We Work</Eyebrow>
               <h2 style={{ fontWeight: 600, fontSize: "clamp(28px,2.6vw,36px)", lineHeight: 1.2, letterSpacing: "-.01em", color: "#1C1E21", margin: 0 }}>
                 We Solve the Mechanical Problem
@@ -893,9 +893,9 @@ export default function Home() {
         <WhyEngineers />
 
         {/* Premier partners */}
-        <section id="partners" data-screen-label="Premier partners" style={{ padding: "clamp(64px,9vw,96px) 0", borderBottom: "1px solid #E3E5E8" }}>
+        <section id="partners" data-screen-label="Premier partners" style={{ padding: "clamp(64px,9vw,96px) 0 clamp(48px,6vw,72px)", borderBottom: "1px solid #E3E5E8" }}>
           <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <div className="amz-head" style={{ maxWidth: 680, margin: "0 auto 56px", textAlign: "center" }}>
+            <div className="amz-head" style={{ maxWidth: 680, margin: "0 auto clamp(32px,4vw,48px)", textAlign: "center" }}>
               <Eyebrow>Premier Partners</Eyebrow>
               <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: "0 0 20px" }}>
                 <a
@@ -949,7 +949,7 @@ export default function Home() {
         {/* Testimonials ring, temporarily hidden until reviews are ready. */}
         <section hidden id="testimonials" data-screen-label="Testimonials" style={{ padding: "clamp(64px,9vw,96px) 0", background: "#F9FAFB", borderBottom: "1px solid #E3E5E8", overflow: "hidden" }}>
           <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
-            <div className="amz-head" style={{ maxWidth: 640, margin: "0 auto 56px", textAlign: "center" }}>
+            <div className="amz-head" style={{ maxWidth: 640, margin: "0 auto clamp(32px,4vw,48px)", textAlign: "center" }}>
               <Eyebrow>In Their Words</Eyebrow>
               <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.625rem,1.17rem + 1.94vw,2.4375rem)", lineHeight: 1.15, letterSpacing: "-.012em", margin: 0 }}>Every Side <span className="amz-accent">of the Work</span></h2>
             </div>

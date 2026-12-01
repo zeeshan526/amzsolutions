@@ -31,7 +31,7 @@ export default function ManufacturersPage() {
           ]}
         />
 
-        <section style={{ padding: "clamp(56px,8vw,88px) 0 clamp(64px,9vw,96px)" }}>
+        <section className="amz-tool-sec" style={{ padding: "clamp(28px,4vw,48px) 0 clamp(64px,9vw,96px)" }}>
           <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
             <ManufacturerDirectory />
           </div>

@@ -39,7 +39,7 @@ export default async function ProductsBySystemTypePage(props: PageProps<"/produc
           ]}
         />
 
-        <section style={{ padding: "clamp(56px,8vw,88px) 0" }}>
+        <section className="amz-tool-sec" style={{ padding: "clamp(28px,4vw,48px) 0 clamp(56px,8vw,88px)" }}>
           <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 clamp(20px,4vw,40px)" }}>
             <SystemTypeExplorer initialSlug={categoryParam} />
           </div>

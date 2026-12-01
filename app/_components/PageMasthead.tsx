@@ -107,7 +107,7 @@ export default function PageMasthead({
         >
           {title}
         </h1>
-        <p style={{ fontSize: "clamp(1.0625rem,.98rem + .4vw,1.25rem)", lineHeight: 1.6, color: "rgba(255,255,255,.88)", margin: "0 0 clamp(28px,4vw,40px)", maxWidth: "62ch" }}>{intro}</p>
+        <p style={{ fontSize: "clamp(1.0625rem,.98rem + .4vw,1.25rem)", lineHeight: 1.6, color: "rgba(255,255,255,.88)", margin: cta || (stats && stats.length > 0) ? "0 0 clamp(28px,4vw,40px)" : 0, maxWidth: "62ch" }}>{intro}</p>
 
         {cta && (
           <a

@@ -90,7 +90,6 @@ export default function WhyEngineers() {
             <div className="amz-why__img">
               <Image src="/images/why/four-checks-skyline.jpg" alt="" fill sizes="360px" style={{ objectFit: "cover" }} />
             </div>
-            <div className="amz-why__hubtext">Four Checks</div>
           </div>
           {point(2)}
           {point(3)}

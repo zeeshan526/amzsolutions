@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 import ArrowIcon from "../_components/ArrowIcon";
@@ -18,6 +18,7 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
     initialSlug && SYSTEM_CATEGORIES.some((c) => c.slug === initialSlug) ? initialSlug : SYSTEM_CATEGORIES[0].slug
   );
   const [query, setQuery] = useState("");
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const active = SYSTEM_CATEGORIES.find((c) => c.slug === activeSlug) ?? SYSTEM_CATEGORIES[0];
 
@@ -29,8 +30,10 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
 
   return (
     <div>
-      {/* Chip rail */}
-      <div role="tablist" aria-label="System type" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: "clamp(28px,4vw,40px)" }}>
+      {/* Chip rail. On phones it becomes one swipeable row that sticks under the header
+          (.amz-sys-rail in globals.css), so switching category never costs a scroll back up. */}
+      <div className="amz-sys-rail" style={{ marginBottom: 28 }}>
+      <div className="amz-sys-tabs" role="tablist" aria-label="System type" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         {SYSTEM_CATEGORIES.map((c) => {
           const isActive = c.slug === activeSlug;
           return (
@@ -40,9 +43,18 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
               role="tab"
               aria-selected={isActive}
               id={c.slug}
-              onClick={() => {
+              onClick={(e) => {
                 setActiveSlug(c.slug);
                 setQuery("");
+                // Bring the tapped chip fully into view in the swipe row, and if the reader is
+                // already down in the list, return to the top of the new category's list.
+                e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+                const panel = panelRef.current;
+                if (panel && panel.getBoundingClientRect().top < 0) {
+                  const rail = e.currentTarget.closest<HTMLElement>(".amz-sys-rail");
+                  const offset = (rail ? rail.getBoundingClientRect().bottom : 0) + 12;
+                  window.scrollTo({ top: panel.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+                }
               }}
               style={{
                 display: "inline-flex",
@@ -86,10 +98,11 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
           );
         })}
       </div>
+      </div>
 
       {/* Detail panel */}
-      <div role="tabpanel" aria-labelledby={active.slug} style={{ background: "#F9FAFB", border: "1px solid #E3E5E8", borderRadius: 20, padding: "clamp(24px,3.4vw,40px)" }}>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "flex-start", justifyContent: "space-between", marginBottom: 26 }}>
+      <div ref={panelRef} className="amz-sys-panel" role="tabpanel" aria-labelledby={active.slug} style={{ background: "#F9FAFB", border: "1px solid #E3E5E8", borderRadius: 20, padding: "clamp(24px,3.4vw,40px)" }}>
+        <div className="amz-dir-head" style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "flex-start", justifyContent: "space-between", marginBottom: 26 }}>
           <div style={{ maxWidth: "56ch" }}>
             <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.375rem,1.2rem + .8vw,1.75rem)", lineHeight: 1.2, letterSpacing: "-.012em", margin: "0 0 10px" }}>
               {active.title}
@@ -165,7 +178,7 @@ export default function SystemTypeExplorer({ initialSlug }: { initialSlug?: stri
           </ul>
         )}
 
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 20, marginTop: 26, paddingTop: 22, borderTop: "1px solid #E3E5E8" }}>
+        <div className="amz-dir-foot" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 20, marginTop: 26, paddingTop: 22, borderTop: "1px solid #E3E5E8" }}>
           <Link href="/contact" className="amz-link-arrow" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 14.5, color: "#1462A7", textDecoration: "none" }}>
             Ask an Engineer About {active.short}
             <ArrowIcon />
