@@ -2121,3 +2121,10 @@ background:linear-gradient(to top,rgba(11,17,24,.9) 0,rgba(11,17,24,.55) 45%,rgb
 /* Homepage: Social Impact follows the white Line Card section (only a hairline between
    them), so it takes a lighter top padding instead of stacking two full section gaps. */
 #testimonials + .amz-si { padding-top: clamp(48px, 6vw, 80px); }
+
+/* Homepage partner-logo strip label: on narrow phones keep it on one line (smaller,
+   tighter tracking, shorter side rules) instead of wrapping with the rules left floating. */
+@media (max-width: 420px) {
+  .amz-trust-eyebrow { font-size: 11px !important; letter-spacing: .1em !important; white-space: nowrap; gap: 8px !important; }
+  .amz-trust-eyebrow .amz-trust-line { width: 16px !important; }
+}

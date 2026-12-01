@@ -794,7 +794,7 @@ export default function Home() {
 
         {/* Trusted partners marquee */}
         <section data-screen-label="Trusted partners" style={{ padding: "clamp(40px,5vw,56px) 0", background: "#FFFFFF" }}>
-          <p
+          <p className="amz-trust-eyebrow"
             style={{
               display: "flex",
               alignItems: "center",
@@ -810,9 +810,9 @@ export default function Home() {
               margin: "0 0 32px",
             }}
           >
-            <span aria-hidden style={{ width: 28, height: 1, background: "currentColor", opacity: 0.42, flex: "none" }} />
+            <span className="amz-trust-line" aria-hidden style={{ width: 28, height: 1, background: "currentColor", opacity: 0.42, flex: "none" }} />
             Trusted Manufacturer Partners
-            <span aria-hidden style={{ width: 28, height: 1, background: "currentColor", opacity: 0.42, flex: "none" }} />
+            <span className="amz-trust-line" aria-hidden style={{ width: 28, height: 1, background: "currentColor", opacity: 0.42, flex: "none" }} />
           </p>
           <div
             className="amz-marquee-wrap"
