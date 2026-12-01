@@ -15,6 +15,7 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false); // mobile menu
   const [stuck, setStuck] = useState(false); // header scrolled state
   const [onDark, setOnDark] = useState(false); // condensed bar is over a dark section
+  const [topLight, setTopLight] = useState(false); // page opens on a light hero (articles)
   const headerRef = useRef<HTMLElement | null>(null);
 
   // Header scroll state: read-driven, not event-latched.
@@ -24,6 +25,7 @@ export default function SiteHeader() {
       const y = el.scrollTop || window.scrollY || document.body.scrollTop || 0;
       setStuck(y > 80);
       setOnDark(y > 80 && isDarkBehind(headerRef.current));
+      setTopLight(y <= 80 && !!document.querySelector('[data-header-top="light"]'));
     };
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
@@ -62,7 +64,7 @@ export default function SiteHeader() {
       </a>
 
       {/* Header */}
-      <header ref={headerRef} className={`amz-hdr${stuck ? " amz-stuck" : ""}${onDark ? " amz-on-dark" : ""}`} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 200, padding: 0, pointerEvents: "none" }}>
+      <header ref={headerRef} className={`amz-hdr${stuck ? " amz-stuck" : ""}${onDark ? " amz-on-dark" : ""}${topLight ? " amz-top-light" : ""}`} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 200, padding: 0, pointerEvents: "none" }}>
         <div
           className="amz-bar"
           style={{

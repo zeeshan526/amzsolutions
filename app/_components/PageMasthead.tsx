@@ -18,6 +18,7 @@ export default function PageMasthead({
   stats,
   cta,
   breadcrumbSection,
+  breadcrumb,
   image,
   collage,
 }: {
@@ -32,6 +33,8 @@ export default function PageMasthead({
   /** Middle breadcrumb crumb, e.g. "Technologies & Services". Omitted entirely when the
    *  page doesn't sit under a section (About, Contact, Insights, ...). */
   breadcrumbSection?: string;
+  /** Short label for the current page in the breadcrumb, when the title is a long sentence. */
+  breadcrumb?: string;
 }) {
   return (
     <section style={{ background: "#0F4E85", position: "relative", overflow: "hidden" }}>
@@ -46,7 +49,7 @@ export default function PageMasthead({
       >
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" style={{ marginBottom: "clamp(28px,4vw,44px)" }}>
-          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <ol className="amz-mh-crumbs" style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <li>
               <Link href="/" className="amz-back" aria-label={`Back to ${AMZ_COMPANY} home`} title="Back to Home">
                 <span className="amz-back-icon" aria-hidden="true">
@@ -63,7 +66,7 @@ export default function PageMasthead({
               </>
             )}
             <li aria-hidden style={{ color: "rgba(255,255,255,.34)", fontSize: 14 }}>/</li>
-            <li style={{ fontSize: 14.5, color: "rgba(255,255,255,.60)" }}>{title}</li>
+            <li aria-current="page" style={{ fontSize: 14.5, color: "rgba(255,255,255,.60)" }}>{breadcrumb ?? title}</li>
           </ol>
         </nav>
 

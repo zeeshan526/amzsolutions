@@ -136,6 +136,7 @@ export default function AboutPage() {
       <main id="main">
         <PageMasthead
           eyebrow="About Us"
+          breadcrumb="About Us"
           collage={[
             { src: "community-slides", alt: "", caption: "Community Involvement", slides: VOLUNTEER_SLIDES },
           ]}

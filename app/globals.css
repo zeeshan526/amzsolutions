@@ -669,7 +669,7 @@ animation:amzLdSpin 1.6s linear infinite}
 /* Sidebar contents list, pinned while the body scrolls. */
 .amz-legal-toc {
   position: sticky;
-  top: 28px;
+  top: 100px; /* clears the condensed site header */
   border-left: 2px solid var(--graphite-200);
   padding-left: 20px;
 }
@@ -2032,3 +2032,64 @@ background:linear-gradient(to top,rgba(11,17,24,.9) 0,rgba(11,17,24,.55) 45%,rgb
 @keyframes amzOkFlow{to{stroke-dashoffset:-60;opacity:0}}
 @keyframes amzOkUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.amz-ok *{animation-duration:.01ms!important;animation-delay:0s!important}.amz-ok__logo{clip-path:none}.amz-ok__badge{transform:scale(1)}.amz-ok__badge path{stroke-dashoffset:0}}
+
+/* Interior-page breadcrumb on phones: one line, the current page trimmed with an ellipsis
+   rather than wrapping under the back button. */
+@media (max-width: 640px) {
+  .amz-mh-crumbs { flex-wrap: nowrap !important; min-width: 0; }
+  .amz-mh-crumbs > li { white-space: nowrap; }
+  .amz-mh-crumbs > li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Phones: organization cards put the logo beside the name and cause, and let the
+   description run the full card width below instead of a narrow column. */
+@media (max-width: 600px) {
+  .amz-so__row { grid-template-columns: 64px 1fr; align-items: center; row-gap: 12px; }
+  .amz-so__row > div:not([class]) { display: contents; }
+  .amz-so__logo { width: 64px; height: 64px; }
+  .amz-so__mono { width: 40px; height: 40px; font-size: 13px; }
+  .amz-so__d { grid-column: 1 / -1; margin: 0; }
+}
+/* Phones: "Other Industries" tiles are two-up, so keep the category label on one line. */
+@media (max-width: 480px) {
+  .amz-ip__ocap { left: 14px; right: 14px; bottom: 14px; }
+  .amz-ip__ocat { font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
+  .amz-ip__ot { font-size: 16px; }
+}
+
+/* Phones: crop the incentive map to the service area (the western Pennsylvania outline is
+   only context), so place names and tap areas render about 1.7x larger. */
+@media (max-width: 600px) {
+  .amz-rg__mapbox { overflow: hidden; }
+  .amz-rg__map { width: 171.4%; max-width: none; margin-left: -71.4%; }
+}
+
+/* Phones: manufacturer directory. Category chips scroll sideways in one row, and cards
+   sit two-up with tighter padding, roughly halving a 36-card page. */
+@media (max-width: 600px) {
+  .amz-mfr-chips { flex-wrap: nowrap !important; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 4px; scrollbar-width: none; scroll-padding-inline: 20px; }
+  .amz-mfr-chips::-webkit-scrollbar { display: none; }
+  .amz-mfr-chips > * { flex: none; white-space: nowrap; }
+  .amz-mfr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .amz-mfr-grid > .amz-partner-card { padding: 14px 12px !important; }
+  .amz-mfr-grid > .amz-partner-card img { max-width: 100% !important; }
+  .amz-mfr-grid .amz-link-arrow { font-size: 12.5px !important; }
+}
+
+/* Pages whose hero is light (articles, marked data-header-top="light"): before the bar
+   sticks, use the colour logo and dark links/burger so they don't vanish into the page. */
+.amz-hdr.amz-top-light:not(.amz-stuck) .amz-logo-hero { opacity: 0; }
+.amz-hdr.amz-top-light:not(.amz-stuck) .amz-logo-stuck { opacity: 1; }
+.amz-hdr.amz-top-light:not(.amz-stuck) .amz-logo-t,
+.amz-hdr.amz-top-light:not(.amz-stuck) .amz-nav-a { color: #191C1F !important; }
+.amz-hdr.amz-top-light:not(.amz-stuck) .amz-burger { background: #191C1F !important; }
+
+/* Legal pages: the closing CTA card (.amz-st) inside the reading column. No section
+   padding of its own, always one column, button under the copy, plus a postal address. */
+.amz-st--inline { padding: 0; margin-top: clamp(40px, 5vw, 60px); background: none; }
+.amz-st--inline .amz-st__card { grid-template-columns: 1fr; gap: 24px; padding: clamp(28px, 4vw, 48px); border-radius: 24px; }
+.amz-st--inline .amz-st__h { font-size: clamp(24px, 2.2vw, 32px); }
+.amz-st__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; }
+.amz-st__addr { display: flex; gap: 12px; margin: 0; font-style: normal; font-size: 15.5px; line-height: 1.55; color: rgba(255, 255, 255, .82); }
+.amz-st__addr svg { flex: none; margin-top: 2px; color: #AFD3F3; }
+@media (max-width: 600px) { .amz-st--inline .amz-st__btn { width: 100%; } }

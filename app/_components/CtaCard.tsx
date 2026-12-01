@@ -5,7 +5,8 @@ import Link from "next/link";
    airflow lines and grid stay on the right side, clear of the copy. Styles live under
    .amz-st in globals.css. */
 
-const FLOW_PATHS = [
+/** Airflow lines behind the card, shared with the legal pages' contact card. */
+export const CTA_FLOW_PATHS = [
   { d: "M-20 80 C 240 30, 540 140, 860 80 S 1300 50, 1460 110", delay: "0s", warm: false },
   { d: "M-20 230 C 220 280, 520 180, 840 240 S 1280 290, 1460 210", delay: "-6s", warm: true },
   { d: "M-20 380 C 300 340, 640 430, 980 370 S 1380 350, 1460 400", delay: "-10s", warm: false },
@@ -30,8 +31,8 @@ export default function CtaCard({
         <div className="amz-st__bg" aria-hidden="true">
           <div className="amz-st__grid" />
           <svg className="amz-st__flow" viewBox="0 0 1440 440" preserveAspectRatio="none">
-            {FLOW_PATHS.map((p) => <path key={`b${p.d}`} className="base" d={p.d} />)}
-            {FLOW_PATHS.map((p) => <path key={`s${p.d}`} className={`streak${p.warm ? " warm" : ""}`} d={p.d} style={{ animationDelay: p.delay }} />)}
+            {CTA_FLOW_PATHS.map((p) => <path key={`b${p.d}`} className="base" d={p.d} />)}
+            {CTA_FLOW_PATHS.map((p) => <path key={`s${p.d}`} className={`streak${p.warm ? " warm" : ""}`} d={p.d} style={{ animationDelay: p.delay }} />)}
           </svg>
         </div>
         <div>

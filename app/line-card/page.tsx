@@ -20,6 +20,7 @@ export default function LineCardPage() {
       <main id="main">
         <PageMasthead
           eyebrow="Line Card"
+          breadcrumb="Line Card"
           title="AMZ Energy Systems Product Line Card"
           intro="Every manufacturer we represent, organised by category, in one PDF, kept current as the lines we carry change. This link always serves whatever version is current; bookmark it rather than the PDF itself."
         />

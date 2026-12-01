@@ -51,7 +51,7 @@ export default function ManufacturerDirectory() {
         </p>
       </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 30 }}>
+      <div className="amz-mfr-chips" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 30 }}>
         <button
           type="button"
           onClick={() => setCategory(null)}
@@ -101,7 +101,7 @@ export default function ManufacturerDirectory() {
       {results.length === 0 ? (
         <p style={{ fontSize: 15, color: "#5A6068" }}>No manufacturer matches “{query}”.</p>
       ) : (
-        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,240px),1fr))", gap: 16 }}>
+        <ul className="amz-mfr-grid" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,240px),1fr))", gap: 16 }}>
           {results.map((m) => (
             <li key={m.name} className="amz-partner-card" style={{ display: "flex", flexDirection: "column", background: "#FFFFFF", border: "1px solid #E3E5E8", borderRadius: 16, padding: 22 }}>
               <div style={{ height: 44, display: "flex", alignItems: "center", marginBottom: 16 }}>

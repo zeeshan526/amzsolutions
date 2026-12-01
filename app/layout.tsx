@@ -47,6 +47,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Keep smooth scrolling for in-page anchors, but let Next.js jump straight to the top on
+      // page navigation (Next 16 no longer does this unless asked; without it a long page
+      // could land partway down or at the footer of the next page).
+      data-scroll-behavior="smooth"
       className={`${archivo.variable} ${overpass.variable} h-full antialiased`}
       suppressHydrationWarning
     >

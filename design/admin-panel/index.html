@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Admin · AMZ Energy Systems (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Overpass:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   AMZ Website Admin: clickable design prototype.
+   Visual language follows amzenergysystems.com: blueprint-blue (#0F4E85) with a faint grid
+   and drifting airflow lines, white rounded cards, pill buttons with an arrow circle,
+   Overpass headings and Archivo text. Everything here is front-end only (no saving).
+   ========================================================================== */
+:root{
+  --deep:#0F4E85;--blue:#1462A7;--btn:#0F77B7;--btn-h:#0B66A0;--sky:#EEF5FC;--sky-2:#D8E9F9;--ice:#AFD3F3;
+  --amber:#F99615;--amber-d:#AD670B;--green:#1F8A4C;--green-bg:#E6F4EC;--red:#B42318;--red-bg:#FEF3F2;
+  --ink:#191C1F;--ink-2:#2D3034;--muted:#5A6068;--faint:#727983;--line:#E3E5E8;--line-2:#EDF0F3;
+  --bg:#F4F6F9;--card:#FFFFFF;--field:#F7F9FB;
+  --r-lg:22px;--r-md:16px;--r-sm:12px;
+  --shadow-1:0 1px 2px rgba(16,24,40,.05);
+  --shadow-2:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(15,78,133,.25);
+  --shadow-3:0 30px 80px -30px rgba(9,22,36,.55);
+  --head:"Overpass","Helvetica Neue",Arial,sans-serif;--body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --side:272px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5}
+h1,h2,h3,h4{font-family:var(--head);margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- shared blueprint backdrop ---------- */
+.bp{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bp::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:96px 96px,96px 96px,24px 24px,24px 24px}
+.bp svg{position:absolute;inset:0;width:100%;height:100%}
+.bp path{fill:none;stroke-linecap:round}
+.bp .base{stroke:rgba(255,255,255,.09);stroke-width:1}
+.bp .streak{stroke:rgba(255,255,255,.6);stroke-width:1.3;stroke-dasharray:110 1500;animation:streak 15s linear infinite}
+.bp .streak.warm{stroke:rgba(249,150,21,.85)}
+@keyframes streak{from{stroke-dashoffset:1610}to{stroke-dashoffset:0}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:14.5px;line-height:1;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
+.btn-primary{background:var(--btn);color:#fff;padding:5px 5px 5px 20px;gap:12px}
+.btn-primary .dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--btn);transition:transform .25s}
+.btn-primary:hover{background:var(--btn-h)}.btn-primary:hover .dot{transform:translateX(3px)}
+.btn-primary.plain{padding:0 20px}
+.btn-amber{background:var(--amber);color:var(--ink)}.btn-amber:hover{background:#FFA933}
+.btn-outline{background:#fff;border-color:#C7CBD1;color:var(--ink)}.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.btn-ghost{background:transparent;color:var(--muted)}.btn-ghost:hover{background:var(--line-2);color:var(--ink)}
+.btn-danger{background:transparent;color:var(--red)}.btn-danger:hover{background:var(--red-bg)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:all .2s}
+.icon-btn:hover{border-color:var(--ice);color:var(--blue);background:var(--sky)}
+.icon-btn.danger:hover{border-color:#F4C7C2;color:var(--red);background:var(--red-bg)}
+
+/* ---------- form controls ---------- */
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-weight:600;font-size:13.5px;color:var(--ink-2)}
+.label .opt{font-weight:400;color:var(--faint);font-size:12.5px}
+.hint{font-size:12.5px;color:var(--faint);line-height:1.45}
+.input,.select,.textarea{width:100%;background:var(--field);border:1px solid #D9DEE4;border-radius:var(--r-sm);padding:11px 13px;font-size:15px;line-height:1.45;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.textarea{resize:vertical;min-height:88px}
+.input:focus,.select:focus,.textarea:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,98,167,.12)}
+.counter{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.counter.warn{color:var(--amber-d)}.counter.over{color:var(--red)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row-3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.switch{position:relative;flex:none;width:46px;height:26px;border-radius:999px;border:0;background:#C7CBD1;cursor:pointer;transition:background .2s;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--btn)}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--sky);color:var(--deep);font-size:12.5px;font-weight:600;line-height:1.3}
+.chip.green{background:var(--green-bg);color:var(--green)}.chip.amber{background:#FDF1E2;color:var(--amber-d)}.chip.grey{background:var(--line-2);color:var(--muted)}
+.chip .d{width:7px;height:7px;border-radius:50%;background:currentColor}
+.choice{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #D9DEE4;background:#fff;font-size:13.5px;cursor:pointer;transition:all .2s;user-select:none}
+.choice[aria-pressed="true"]{border-color:var(--blue);background:var(--sky);color:var(--deep);font-weight:600}
+.choice[aria-pressed="true"]::before{content:"✓";font-size:12px}
+.dropzone{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:22px;border:1.5px dashed #B9C3CE;border-radius:var(--r-md);background:var(--field);color:var(--muted);text-align:left;cursor:pointer;transition:all .2s}
+.dropzone:hover,.dropzone.over{border-color:var(--blue);background:var(--sky)}
+.dropzone .ic{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#fff;color:var(--blue);box-shadow:var(--shadow-1)}
+.dropzone b{color:var(--blue)}
+.dropzone small{display:block;margin-top:3px;font-size:12.5px;color:var(--faint)}
+.dropzone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* ---------- login ---------- */
+.login{display:none;min-height:100vh;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+body[data-screen="login"] .login{display:grid}
+body[data-screen="login"] .app{display:none}
+.login__brand{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:48px clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between}
+.login__brand .bp::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 30% 45%,rgba(20,98,167,.7),transparent 70%)}
+.brandmark{position:relative;z-index:1;display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
+.brandmark img{width:44px;height:54px;object-fit:contain}
+.brandmark b{display:block;font-family:var(--body);font-weight:700;font-size:21px;line-height:1;letter-spacing:-.01em}
+.brandmark small{display:block;margin-top:4px;font-family:var(--body);font-stretch:75%;font-weight:700;font-size:10.5px;letter-spacing:.13em}
+.login__copy{position:relative;z-index:1;max-width:520px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(255,255,255,.34);border-radius:999px;font-stretch:75%;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.login__copy h1{margin:22px 0 16px;font-size:clamp(34px,3.6vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.login__copy p{margin:0;color:rgba(255,255,255,.86);font-size:18px;line-height:1.6}
+.login__ticks{position:relative;z-index:1;list-style:none;margin:0;padding:22px 0 0;display:flex;flex-wrap:wrap;gap:12px 28px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:rgba(255,255,255,.86)}
+.login__ticks li{display:flex;align-items:center;gap:8px}
+.login__ticks svg{color:#7FD18B}
+.login__form{display:grid;place-items:center;padding:40px 24px;background:var(--bg)}
+.login__card{width:100%;max-width:420px;background:#fff;border-radius:26px;padding:40px 36px 32px;box-shadow:var(--shadow-2);display:flex;flex-direction:column;gap:20px}
+.login__card h2{font-size:28px;font-weight:700}
+.login__card p.sub{margin:6px 0 0;color:var(--muted)}
+.pw{position:relative}
+.pw .input{padding-right:48px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--faint);cursor:pointer;display:grid;place-items:center}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--btn)}
+.login__foot{font-size:13px;color:var(--faint);text-align:center}
+
+/* ---------- app shell ---------- */
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--deep);color:#fff;display:flex;flex-direction:column;padding:22px 16px 18px;z-index:30}
+.side .bp::before{opacity:.8}
+.side > :not(.bp){position:relative;z-index:1}
+.side .brandmark{padding:2px 8px 22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.side .brandmark img{width:36px;height:44px}
+.side .brandmark b{font-size:18px}
+.side .tag{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.12em;padding:4px 8px;border-radius:999px;background:rgba(249,150,21,.2);color:#FFB24D}
+.nav{display:flex;flex-direction:column;gap:2px;margin-top:18px;overflow:auto}
+.nav__label{margin:14px 12px 6px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.nav a{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:12px;color:rgba(255,255,255,.82);text-decoration:none;font-size:14.5px;transition:background .2s,color .2s}
+.nav a svg{flex:none;opacity:.85}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a[aria-current="page"]{background:#fff;color:var(--deep);font-weight:600;box-shadow:0 8px 20px -12px rgba(0,0,0,.5)}
+.nav a[aria-current="page"] svg{opacity:1;color:var(--blue)}
+.nav a .count{margin-left:auto;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.14)}
+.nav a[aria-current="page"] .count{background:var(--sky);color:var(--deep)}
+.nav a .alert{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(249,150,21,.25)}
+.side__foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:10px}
+.avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);font-weight:700;font-size:13px}
+.side__foot .who{min-width:0;font-size:13px;line-height:1.3}
+.side__foot .who small{display:block;color:rgba(255,255,255,.6)}
+.side__foot a{margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;background:rgba(255,255,255,.1)}
+
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;height:68px;padding:0 clamp(18px,3vw,36px);background:rgba(244,246,249,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,229,232,.8)}
+.menu-btn{display:none}
+.search{position:relative;flex:1;max-width:420px}
+.search input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 64px 0 40px;font-size:14px;outline:none}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(20,98,167,.12)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:600 11px/1 var(--body);color:var(--faint);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:4px 6px;background:#fff}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.live .pulse{position:relative;width:9px;height:9px;border-radius:50%;background:#22A35A}
+.live .pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #22A35A;opacity:.5;animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:.6}to{transform:scale(1.6);opacity:0}}
+
+.content{padding:28px clamp(18px,3vw,36px) 120px;max-width:1280px;width:100%;margin:0 auto}
+.screen{display:none;animation:screenIn .35s ease both}
+.screen.is-active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* page header: a slim blueprint band, echoing the site's page banners */
+.phead{position:relative;overflow:hidden;border-radius:24px;background:var(--deep);color:#fff;padding:26px 28px;margin-bottom:24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.phead > :not(.bp){position:relative;z-index:1}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.62);margin-bottom:12px}
+.crumb a{color:rgba(255,255,255,.75);text-decoration:none}.crumb a:hover{color:#fff}
+.phead h1{font-size:clamp(26px,2.6vw,34px);font-weight:700;line-height:1.1}
+.phead p{margin:8px 0 0;max-width:62ch;color:rgba(255,255,255,.84);font-size:15px}
+.phead .acts{display:flex;flex-wrap:wrap;gap:10px}
+.phead .btn-outline{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.phead .btn-outline:hover{background:#fff;color:var(--deep);border-color:#fff}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.card-pad{padding:24px}
+.card h2{font-size:18px;font-weight:700}
+.card .sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0 0 10px;font-weight:700;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before,.eyebrow::after{content:"";width:22px;height:1px;background:currentColor}
+.grid-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:22px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:18px}
+.grid-2 > *,.lc > *,.split > *,.editor > *{min-width:0}
+
+/* ---------- overview ---------- */
+.hello{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+.hello h1{font-size:clamp(28px,2.8vw,38px);font-weight:700;line-height:1.1}
+.hello p{margin:8px 0 0;color:var(--muted);font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.stat{position:relative;overflow:hidden;padding:18px 20px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.stat small{display:block;font-stretch:75%;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.stat b{display:block;margin-top:10px;font-family:var(--head);font-size:24px;font-weight:700;line-height:1.1}
+.stat span{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--muted)}
+.stat.hero{background:var(--deep);border-color:var(--deep);color:#fff}
+.stat.hero small{color:rgba(255,255,255,.6)}.stat.hero span{color:rgba(255,255,255,.8)}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.area{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:20px;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .25s,transform .25s,box-shadow .25s}
+.area:hover{border-color:var(--ice);transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.area .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--sky);color:var(--blue);transition:background .25s,color .25s}
+.area:hover .ic{background:var(--btn);color:#fff}
+.area h3{font-size:17px;font-weight:700}
+.area p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.area .foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--faint)}
+.area .go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);color:var(--blue);transition:all .25s}
+.area:hover .go{background:var(--btn);border-color:var(--btn);color:#fff;transform:translateX(2px)}
+.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.todo li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--field);border:1px solid var(--line-2)}
+.todo .ic{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#FDF1E2;color:var(--amber-d)}
+.todo li div{flex:1;min-width:0;font-size:14px}
+.todo li div small{display:block;color:var(--faint);font-size:12.5px}
+.publish{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--deep);color:#fff;padding:24px}
+.publish > :not(.bp){position:relative;z-index:1}
+.publish h2{font-size:18px}
+.publish p{margin:8px 0 16px;color:rgba(255,255,255,.82);font-size:14px}
+
+/* ---------- page text ---------- */
+.split{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+.subnav{position:sticky;top:90px;padding:10px}
+.subnav input{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-bottom:8px;font-size:13.5px;background:var(--field);outline:none}
+.subnav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:0 12px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:14px}
+.subnav a:hover{background:var(--line-2)}
+.subnav a[aria-current="true"]{background:var(--sky);color:var(--deep);font-weight:600}
+.subnav a .chip{padding:2px 7px;font-size:11px}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.steps-edit{display:flex;flex-direction:column;gap:12px}
+.step-edit{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--field)}
+.step-edit .n{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--btn);color:#fff;font:700 12px/1 var(--head);vertical-align:middle}
+.step-edit summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.step-edit summary::-webkit-details-marker{display:none}
+.step-edit summary .chev{transition:transform .2s;color:var(--faint)}
+.step-edit[open] summary .chev{transform:rotate(180deg)}
+.step-edit .body{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.preview{position:sticky;top:90px}
+.preview__bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+.preview__bar .dots{display:flex;gap:6px}.preview__bar .dots i{width:9px;height:9px;border-radius:50%;background:#D9DEE4}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--line-2)}
+.seg button{border:0;background:transparent;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:var(--shadow-1)}
+.site-prev{padding:28px 22px;background:#fff;text-align:center;transition:max-width .3s;margin:0 auto}
+.site-prev.mobile{max-width:340px}
+.site-prev .eyebrow{justify-content:center}
+.site-prev h3{font-size:22px;line-height:1.2;font-weight:600;white-space:pre-line}
+.site-prev .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:left}
+.site-prev.mobile .cards{grid-template-columns:1fr}
+.site-prev .scard{border:1px solid #E6E3DE;border-radius:12px;padding:14px;background:#F3F0EB}
+.site-prev .scard:nth-child(even){background:#fff}
+.site-prev .scard b{display:block;font:700 18px/1 var(--head);color:var(--ice)}
+.site-prev .scard strong{display:block;margin:8px 0 4px;font:600 14px/1.3 var(--head)}
+.site-prev .scard span{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ---------- sortable lists ---------- */
+.sortable{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sitem{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);transition:box-shadow .2s,border-color .2s,opacity .2s,background .2s}
+.sitem:hover{border-color:var(--ice)}
+.sitem.dragging{opacity:.5;border-style:dashed;border-color:var(--blue)}
+.sitem.drop-target{box-shadow:0 -3px 0 var(--blue)}
+.sitem.is-off{background:var(--field)}
+.sitem.is-off .stitle,.sitem.is-off .sthumb{opacity:.55}
+.grip{display:grid;place-items:center;flex:none;width:28px;height:40px;border-radius:8px;color:#9CA2AB;cursor:grab}
+.grip:hover{background:var(--line-2);color:var(--ink)}
+.pos{flex:none;width:24px;text-align:center;font:700 13px/1 var(--head);color:var(--faint);font-variant-numeric:tabular-nums}
+.sthumb{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sky-2);color:var(--deep);font:700 15px/1 var(--head)}
+.stitle{flex:1;min-width:0}
+.stitle b{display:block;font-size:15px;font-weight:600}
+.stitle span{display:block;margin-top:2px;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sacts{display:flex;align-items:center;gap:8px}
+.lock{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--line-2);color:var(--muted);font-size:14px}
+.lock b{color:var(--ink-2)}
+.lock .chip{margin-left:auto}
+
+/* testimonials banner */
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:#fff;margin-bottom:18px}
+.banner .ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--blue)}
+.banner div{flex:1 1 260px}
+.banner b{display:block;font-family:var(--head);font-size:16px}
+.banner span{font-size:13.5px;color:var(--muted)}
+
+/* ---------- partners grid ---------- */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.lcard{position:relative;display:flex;flex-direction:column;border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:box-shadow .25s,border-color .25s,transform .25s}
+.lcard:hover{border-color:var(--ice);box-shadow:var(--shadow-2)}
+.lcard.dragging{opacity:.5}
+.lcard.drop-target{box-shadow:-4px 0 0 var(--blue)}
+.lcard .logo{position:relative;display:grid;place-items:center;height:130px;background:var(--field);background-image:linear-gradient(rgba(20,98,167,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,98,167,.05) 1px,transparent 1px);background-size:14px 14px}
+.lcard .logo img{max-width:62%;max-height:58%;object-fit:contain}
+.lcard .badge{position:absolute;left:12px;top:12px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:var(--shadow-1);font:700 12px/1 var(--head);color:var(--deep)}
+.lcard .grip{position:absolute;right:8px;top:8px;background:#fff;box-shadow:var(--shadow-1)}
+.lcard .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.lcard .info b{font-size:15.5px}
+.lcard .chips{display:flex;flex-wrap:wrap;gap:6px}
+.lcard .acts{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+.lcard .acts a{font-size:13px;text-decoration:none;font-weight:600}
+.add-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:270px;border:1.5px dashed #B9C3CE;border-radius:20px;background:transparent;color:var(--muted);cursor:pointer;transition:all .25s}
+.add-card:hover{border-color:var(--blue);background:var(--sky);color:var(--blue)}
+.add-card .plus{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:var(--shadow-1);color:var(--blue);font-size:26px}
+
+/* ---------- photos ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.pcard{position:relative;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:box-shadow .25s}
+.pcard:hover{box-shadow:var(--shadow-2)}
+.pcard.dragging{opacity:.5}.pcard.drop-target{box-shadow:-4px 0 0 var(--blue)}
+.pcard .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--line-2)}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pcard:hover .ph img{transform:scale(1.04)}
+.pcard .ov{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:space-between;padding:10px;background:linear-gradient(180deg,rgba(9,22,36,.5),transparent 45%);opacity:0;transition:opacity .25s}
+.pcard:hover .ov,.pcard:focus-within .ov{opacity:1}
+.pcard .ov .grip{background:rgba(255,255,255,.92)}
+.pcard .ov .row{display:flex;gap:6px}
+.pcard .ov .icon-btn{width:32px;height:32px;border-radius:10px}
+.pcard .cap{padding:12px 14px}
+.pcard .cap b{display:block;font-size:14px}
+.pcard .cap span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .alt-missing{position:absolute;left:10px;bottom:10px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#fff;border:1px solid var(--line);margin-bottom:16px}
+.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--deep);color:#fff}
+
+/* ---------- section order ---------- */
+.wire{position:sticky;top:90px;padding:18px}
+.wire__frame{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--field);display:flex;flex-direction:column;gap:6px}
+.wire__frame span{display:flex;align-items:center;justify-content:center;height:32px;border-radius:8px;background:var(--sky-2);color:#0A3B66;font-size:12px;font-weight:600;transition:all .3s}
+.wire__frame span.dark{background:#171A1D;color:#fff}
+.wire__frame span.blue{background:var(--deep);color:#fff}
+.wire__frame span.hero{height:58px;background:var(--deep);color:#fff}
+.wire__frame span.flash{animation:flash .6s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(249,150,21,.8)}100%{box-shadow:0 0 0 8px rgba(249,150,21,0)}}
+
+/* ---------- line card ---------- */
+.lc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+.pdf{position:relative;aspect-ratio:8.5/11;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-2);overflow:hidden;transform:rotate(-2deg)}
+.pdf .top{height:30%;background:var(--deep);position:relative;overflow:hidden;padding:12px;color:#fff}
+.pdf .top img{width:26px;height:32px;object-fit:contain}
+.pdf .top b{display:block;margin-top:8px;font:700 13px/1.1 var(--head)}
+.pdf .lines{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pdf .lines i{display:block;height:20px;border-radius:4px;background:var(--line-2)}
+.pdf .tagx{position:absolute;right:8px;bottom:8px;font:700 10px/1 var(--body);padding:4px 6px;border-radius:6px;background:var(--red-bg);color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 18px;font-size:13.5px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.linkbox{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--field);border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.linkbox code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink-2)}
+.progress{height:8px;border-radius:999px;background:var(--line-2);overflow:hidden;margin-top:14px;display:none}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--btn),#4FA3DC);border-radius:999px;transition:width .2s}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line)}
+.table td{padding:14px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.table tr:last-child td{border-bottom:0}
+
+/* ---------- footer preview ---------- */
+.fprev{position:relative;overflow:hidden;border-radius:20px;background:#0B1118;color:#F2F5F8;padding:26px}
+.fprev > :not(.bp){position:relative;z-index:1}
+/* mirrors .amz-ft on the site, stacked as on narrower screens */
+.fprev__logo{display:block;width:50px;height:auto;margin-bottom:18px}
+.fprev .li > span{background:#0B1118;box-shadow:0 0 0 6px #0B1118;border-radius:4px}
+.fprev__mission{margin:0 0 22px;font-size:16px;line-height:1.55;color:#F2F5F8}
+.fprev__kicker{display:block;margin:0 0 6px;font-weight:500;font-size:15px;line-height:1.3;color:#A9B5C1}
+.fprev .send{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fprev .send b{font:600 30px/1.08 var(--head);letter-spacing:-.02em;color:#fff}
+.fprev .send i{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.28);color:#fff;font-style:normal}
+.fprev .li{display:flex;gap:12px;font-size:15px;line-height:1.5;color:#A9B5C1;margin-top:10px}
+.fprev .li[hidden]{display:none}
+.fprev .li svg{flex:none;margin-top:2px;color:#7DB4E6}
+
+/* ---------- drawer & modal ---------- */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(9,22,36,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(480px,100%);background:#fff;box-shadow:var(--shadow-3);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.drawer__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer__head h2{font-size:19px}
+.drawer__body{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:16px}
+.drawer__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 22px;border-top:1px solid var(--line);background:var(--field)}
+.modal{position:fixed;left:50%;top:50%;z-index:90;width:min(540px,calc(100% - 32px));max-height:calc(100vh - 48px);overflow:auto;background:#fff;border-radius:24px;box-shadow:var(--shadow-3);transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.modal.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.modal .drawer__body{max-height:none}
+.qprev{border-radius:16px;background:var(--field);border:1px solid var(--line);padding:18px;position:relative}
+.qprev::before{content:"“";position:absolute;right:16px;top:-6px;font:700 64px/1 var(--head);color:var(--ice)}
+.qprev p{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.qprev div{display:flex;align-items:center;gap:10px}
+.qprev div b{display:block;font-size:14px}.qprev div span{font-size:12.5px;color:var(--muted)}
+.avatar-up{display:flex;align-items:center;gap:16px}
+.avatar-up .sthumb{width:72px;height:72px;font-size:22px}
+
+/* ---------- save bar & toast ---------- */
+.savebar{position:fixed;left:50%;bottom:22px;z-index:70;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:999px;background:#0B1118;color:#fff;box-shadow:var(--shadow-3);transform:translate(-50%,calc(100% + 40px));transition:transform .35s cubic-bezier(.2,.8,.2,1);margin-left:calc(var(--side) / 2)}
+.savebar.show{transform:translate(-50%,0)}
+.savebar .d{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(249,150,21,.25)}
+.savebar span{font-size:14px;white-space:nowrap}
+.savebar .btn-ghost{color:rgba(255,255,255,.8)}.savebar .btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+/* Top-right, clear of the bottom save bar. */
+.toasts{position:fixed;right:22px;top:84px;z-index:100;display:flex;flex-direction:column;gap:10px}
+.toast{display:flex;align-items:flex-start;gap:12px;width:min(360px,calc(100vw - 44px));padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-2);animation:toastIn .35s cubic-bezier(.2,.8,.2,1) both}
+.toast .ic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--green-bg);color:var(--green)}
+.toast > div{flex:1;min-width:0}.toast b{display:block;font-size:14px}.toast > div > span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--muted)}
+.toast.out{animation:toastOut .3s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(30px)}}
+
+
+/* search results + toast action + misc (interactive build) */
+.results{position:fixed;z-index:60;width:min(420px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-2);padding:6px}
+.results a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px}
+.results a small{color:var(--faint);font-size:12px}
+.results a:hover,.results a.is-active{background:var(--sky)}
+.results p{margin:0;padding:12px;color:var(--faint);font-size:13.5px}
+.toast .undo{margin-left:auto;align-self:center;border:0;background:transparent;color:var(--blue);font-weight:700;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px}
+.toast .undo:hover{background:var(--sky)}
+.pcard[hidden],.lcard[hidden]{display:none}
+#m-logo-prev img{width:100%;height:100%;object-fit:contain;padding:6px}
+.sthumb img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.site-prev .hero-prev{border-radius:14px;background:#0F4E85;color:#fff;padding:22px;text-align:left;margin-top:14px}
+.site-prev .hero-prev small{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#AFD3F3}
+.site-prev .hero-prev strong{display:block;margin:6px 0;font:700 20px/1.15 var(--head)}
+.site-prev .hero-prev span{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.5}
+.site-prev .lede{margin:8px auto 0;max-width:46ch;font-size:13px;color:var(--muted);line-height:1.55}
+.site-prev.dark{background:#171A1D;color:#fff}.site-prev.dark h3{color:#fff}.site-prev.dark .scard{background:#22272C;border-color:#3A4148}.site-prev.dark .scard span{color:#A9B5C1}.site-prev.dark .eyebrow{color:#7DB9ED}
+.site-prev.blue{background:#0F4E85;color:#fff}.site-prev.blue h3{color:#fff}.site-prev.blue .lede{color:rgba(255,255,255,.85)}.site-prev.blue .eyebrow{color:#AFD3F3}.site-prev.blue .scard{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}.site-prev.blue .scard span{color:rgba(255,255,255,.8)}
+
+
+/* photo editor: replace + focus point with crop previews */
+.pedit{position:relative;border-radius:16px;overflow:hidden;background:var(--line-2);cursor:crosshair}
+.pedit img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pedit .focus{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(15,78,133,.8),0 4px 12px rgba(0,0,0,.35);pointer-events:none;transition:left .2s,top .2s}
+.pedit .focus::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}
+.pedit__bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;gap:8px;cursor:default}
+.pedit__btn{position:relative;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:var(--shadow-1)}
+.pedit__btn:hover{background:#fff;color:var(--blue)}
+.pedit__btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.crops{display:grid;grid-template-columns:1fr 1.6fr .75fr;gap:8px;align-items:end;margin-top:4px}
+.crops span{display:flex;flex-direction:column;gap:4px}
+.crops img{width:100%;border-radius:8px;object-fit:cover;background:var(--line-2)}
+.crops span:nth-child(1) img{aspect-ratio:1}.crops span:nth-child(2) img{aspect-ratio:16/9}.crops span:nth-child(3) img{aspect-ratio:3/4}
+.crops small{font-size:11.5px;color:var(--faint);text-align:center}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){.editor{grid-template-columns:1fr}.preview{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.wire{position:static}}
+@media (max-width:960px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-3)}
+  body.nav-open .side{transform:none}
+  .menu-btn{display:grid}
+  .savebar{margin-left:0}
+  .split{grid-template-columns:1fr}.subnav{position:static;display:flex;gap:6px;overflow-x:auto}.subnav input{display:none}.subnav a{flex:none}
+  .login{grid-template-columns:1fr}.login__brand{min-height:auto;gap:40px}
+}
+@media (max-width:640px){.search{display:none}.stats{grid-template-columns:1fr 1fr}.row-2,.row-3{grid-template-columns:1fr}.lc{grid-template-columns:1fr}.pdf{max-width:160px}.search kbd{display:none}.live span{display:none}.phead{padding:22px}.sacts .btn-sm{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-screen="login">
+
+<!-- Shared SVG airflow lines, cloned into every .bp block by the script below -->
+<template id="flow-tpl">
+  <svg viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+    <path class="base" d="M-20 110 C 260 60, 560 170, 880 110 S 1320 80, 1460 140"/>
+    <path class="base" d="M-20 300 C 220 350, 520 250, 840 310 S 1280 360, 1460 280"/>
+    <path class="base" d="M-20 500 C 300 460, 640 550, 980 490 S 1380 470, 1460 520"/>
+    <path class="streak" style="animation-delay:0s" d="M-20 110 C 260 60, 560 170, 880 110 S 1320 80, 1460 140"/>
+    <path class="streak warm" style="animation-delay:-6s" d="M-20 300 C 220 350, 520 250, 840 310 S 1280 360, 1460 280"/>
+    <path class="streak" style="animation-delay:-10s" d="M-20 500 C 300 460, 640 550, 980 490 S 1380 470, 1460 520"/>
+  </svg>
+</template>
+
+<!-- ============================== LOGIN ============================== -->
+<div class="login">
+  <section class="login__brand" aria-label="AMZ Energy Systems">
+    <div class="bp"></div>
+    <a class="brandmark" href="#login">
+      <img src="../../public/images/logo/amz-logo-white.png" alt="">
+      <span><b>AMZ</b><small>ENERGY SYSTEMS</small></span>
+    </a>
+    <div class="login__copy">
+      <span class="pill">Website Admin</span>
+      <h1>Keep the Website as Current as the Line Card.</h1>
+      <p>Update page text, testimonials, partners, community photos and the line card. Changes go live on amzenergysystems.com within about a minute.</p>
+    </div>
+    <ul class="login__ticks">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nothing changes until you press Save</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Preview before you publish</li>
+    </ul>
+  </section>
+  <section class="login__form">
+    <form class="login__card" id="login-form" novalidate>
+      <div>
+        <h2>Welcome Back</h2>
+        <p class="sub">Enter the admin password to continue.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="pw">Password</label>
+        <div class="pw">
+          <input class="input" id="pw" type="password" autocomplete="current-password" placeholder="••••••••••••">
+          <button type="button" id="pw-toggle" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" checked> Keep me signed in on this device</label>
+      <button class="btn btn-primary" type="submit" style="width:100%;justify-content:space-between">Sign In<span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <p class="login__foot">Forgot the password? Ask the person who manages the website.</p>
+    </form>
+  </section>
+</div>
+
+<!-- ============================== APP ============================== -->
+<div class="app">
+  <aside class="side" id="side" aria-label="Admin navigation">
+    <div class="bp"></div>
+    <a class="brandmark" href="#overview">
+      <img src="../../public/images/logo/amz-logo-white.png" alt="">
+      <span><b>AMZ</b><small>ENERGY SYSTEMS</small></span>
+      <span class="tag">ADMIN</span>
+    </a>
+    <nav class="nav">
+      <a href="#overview" data-nav="overview"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</a>
+      <p class="nav__label">Content</p>
+      <a href="#text" data-nav="text"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>Page Text</a>
+      <a href="#testimonials" data-nav="testimonials"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.3A8 8 0 1 1 21 12z"/></svg>Testimonials<span class="alert" title="Section hidden"></span></a>
+      <a href="#partners" data-nav="partners"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Premier Partners<span class="count">6</span></a>
+      <a href="#photos" data-nav="photos"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Community Photos<span class="count">8</span></a>
+      <p class="nav__label">Site</p>
+      <a href="#sections" data-nav="sections"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg>Section Order</a>
+      <a href="#linecard" data-nav="linecard"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg>Line Card</a>
+      <a href="#footer" data-nav="footer"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Footer Details<span class="alert" title="Phone not set"></span></a>
+    </nav>
+    <div class="side__foot">
+      <span class="avatar">AMZ</span>
+      <span class="who">AMZ Team<small>Shared admin</small></span>
+      <a href="#login" aria-label="Log out" title="Log out"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <label class="search">
+        <span class="sr-only">Search the admin</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search sections, partners, photos…">
+        <kbd>⌘K</kbd>
+      </label>
+      <div class="right">
+        <span class="live"><i class="pulse"></i><span>Live on amzenergysystems.com</span></span>
+        <a class="btn btn-outline btn-sm" href="https://www.amzenergysystems.com" target="_blank" rel="noopener">View Site ↗</a>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="screen" id="screen-overview" aria-labelledby="ov-h">
+        <div class="hello">
+          <div>
+            <p class="eyebrow">Website Admin</p>
+            <h1 id="ov-h"><span id="greet">Good Morning</span>, AMZ Team</h1>
+            <p>Pick an area to update. Nothing goes live until you press Save.</p>
+          </div>
+          <a class="btn btn-primary" href="#linecard">Upload New Line Card<span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span></a>
+        </div>
+
+        <div class="stats">
+          <div class="stat hero"><div class="bp"></div><div style="position:relative"><small>Website</small><b>Live</b><span><i class="pulse" style="position:relative;width:8px;height:8px;border-radius:50%;background:#7FD18B"></i>amzenergysystems.com</span></div></div>
+          <div class="stat"><small>Line Card</small><b>Sept. 2026</b><span>Current PDF version</span></div>
+          <div class="stat"><small>Premier Partners</small><b>6</b><span>On the homepage</span></div>
+          <div class="stat"><small>Testimonials</small><b>6</b><span><span class="chip amber" style="margin:0"><span class="d"></span>Section Hidden</span></span></div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h2 class="sr-only">Editable areas</h2>
+            <div class="areas">
+              <a class="area" href="#text"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg></span><h3>Page Text</h3><p>Headings and descriptions on homepage sections, with a live preview.</p><span class="foot">9 sections<span class="go">→</span></span></a>
+              <a class="area" href="#testimonials"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.3A8 8 0 1 1 21 12z"/></svg></span><h3>Testimonials</h3><p>Add, reorder or hide quotes and photos in &ldquo;In Their Words&rdquo;.</p><span class="foot">6 quotes<span class="go">→</span></span></a>
+              <a class="area" href="#partners"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Premier Partners</h3><p>Reorder, add or remove the manufacturers under &ldquo;Our Line Card&rdquo;.</p><span class="foot">6 manufacturers<span class="go">→</span></span></a>
+              <a class="area" href="#photos"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><h3>Community Photos</h3><p>Upload volunteer photos and write their captions.</p><span class="foot">8 photos<span class="go">→</span></span></a>
+              <a class="area" href="#sections"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg></span><h3>Section Order</h3><p>Drag homepage sections into a new order, or hide one.</p><span class="foot">7 movable<span class="go">→</span></span></a>
+              <a class="area" href="#footer"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3>Footer Details</h3><p>Office address, phone and email shown in the site footer.</p><span class="foot">Address · Phone<span class="go">→</span></span></a>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card card-pad">
+              <div class="cardhead"><div><h2>Needs Attention</h2><p class="sub">Small fixes that make the site feel finished.</p></div></div>
+              <ul class="todo">
+                <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/></svg></span><div>Testimonials section is hidden<small>Visitors can&rsquo;t see &ldquo;In Their Words&rdquo; yet.</small></div><a class="btn btn-outline btn-sm" href="#testimonials">Review</a></li>
+                <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div>No phone number in the footer<small>Add one so visitors can call.</small></div><a class="btn btn-outline btn-sm" href="#footer">Add</a></li>
+                <li><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><div>2 photos need alt text<small>Describes the photo for screen readers and Google.</small></div><a class="btn btn-outline btn-sm" href="#photos">Fix</a></li>
+              </ul>
+            </div>
+            <div class="publish"><div class="bp"></div>
+              <h2>How Publishing Works</h2>
+              <p>Edits stay as drafts until you press Save. Saved changes appear on the live site within about a minute.</p>
+              <a class="btn btn-amber btn-sm" href="https://www.amzenergysystems.com" target="_blank" rel="noopener">Open the Website ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE TEXT ============ -->
+      <section class="screen" id="screen-text" aria-labelledby="tx-h">
+        <div class="phead"><div class="bp"></div>
+          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Page Text</span></nav><h1 id="tx-h">Page Text</h1><p>Edit headings and descriptions. The preview updates as you type.</p></div>
+          <div class="acts"><a class="btn btn-outline btn-sm" id="text-seeon" href="https://www.amzenergysystems.com/" target="_blank" rel="noopener">See on Site ↗</a></div>
+        </div>
+        <div class="split">
+          <nav class="card subnav" aria-label="Homepage sections">
+            <input type="search" id="text-filter" placeholder="Filter sections" aria-label="Filter sections">
+            <div id="text-nav"></div>
+          </nav>
+          <div class="editor">
+            <div class="stack" id="text-editor"></div>
+            <div class="card preview" style="overflow:hidden">
+              <div class="preview__bar"><span class="dots"><i></i><i></i><i></i></span><span>Live Preview</span><span class="seg" role="group" aria-label="Preview size"><button type="button" aria-pressed="true" data-size="desktop">Desktop</button><button type="button" aria-pressed="false" data-size="mobile">Phone</button></span></div>
+              <div class="site-prev" id="site-prev"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TESTIMONIALS ============ -->
+      <section class="screen" id="screen-testimonials" aria-labelledby="ts-h">
+        <div class="phead"><div class="bp"></div>
+          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Testimonials</span></nav><h1 id="ts-h">Testimonials</h1><p>The quotes in &ldquo;In Their Words&rdquo;. Drag to reorder; hide a quote without deleting it.</p></div>
+          <div class="acts"><button class="btn btn-primary" data-open="drawer-quote" data-new>Add Testimonial<span class="dot">+</span></button></div>
+        </div>
+        <div class="banner">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <div><b>Show &ldquo;In Their Words&rdquo; on the Homepage</b><span id="sec-text">Hidden right now. Your quotes are kept here until you switch it on.</span></div>
+          <span class="chip amber" id="sec-chip"><span class="d"></span>Hidden</span>
+          <button class="switch" id="sec-switch" role="switch" aria-checked="false" aria-label="Show testimonials section on the homepage"></button>
+        </div>
+        <ul class="sortable" data-sortable id="quotes">
+          <li class="sitem" draggable="true"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">1</span><span class="sthumb">MC</span><span class="stitle"><b>Mechanical Contractor</b><span>“They caught a pump-head error in our submittal review before it went to the field.”</span></span><span class="sacts"><span class="chip grey">Office tower retrofit</span><button class="switch" role="switch" aria-checked="true" aria-label="Show this quote"></button><button class="icon-btn" data-open="drawer-quote" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></li>
+          <li class="sitem" draggable="true"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">2</span><span class="sthumb">ME</span><span class="stitle"><b>Mechanical Engineer</b><span>“I get the selection with the part-load data and the sound power attached.”</span></span><span class="sacts"><span class="chip grey">Healthcare practice</span><button class="switch" role="switch" aria-checked="true" aria-label="Show this quote"></button><button class="icon-btn" data-open="drawer-quote" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></li>
+          <li class="sitem" draggable="true"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">3</span><span class="sthumb">BO</span><span class="stitle"><b>Building Owner</b><span>“We replaced the plant over two summers without closing a floor.”</span></span><span class="sacts"><span class="chip grey">Multi-tenant portfolio</span><button class="switch" role="switch" aria-checked="true" aria-label="Show this quote"></button><button class="icon-btn" data-open="drawer-quote" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></li>
+          <li class="sitem" draggable="true"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">4</span><span class="sthumb">FD</span><span class="stitle"><b>Facilities Director</b><span>“They scoped the whole job around our summer window and hit it.”</span></span><span class="sacts"><span class="chip grey">K-12 district</span><button class="switch" role="switch" aria-checked="true" aria-label="Show this quote"></button><button class="icon-btn" data-open="drawer-quote" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></li>
+          <li class="sitem is-off" draggable="true"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">5</span><span class="sthumb">PE</span><span class="stitle"><b>Project Engineer</b><span>“They showed us the worst-hour case before we signed, not after.”</span></span><span class="sacts"><span class="chip grey">Data centre operator</span><button class="switch" role="switch" aria-checked="false" aria-label="Show this quote"></button><button class="icon-btn" data-open="drawer-quote" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></li>
+          <li class="sitem" draggable="true"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">6</span><span class="sthumb">CE</span><span class="stitle"><b>Chief Engineer</b><span>“Pressure relationships held through the phasing, and every reading was documented.”</span></span><span class="sacts"><span class="chip grey">Hospital campus</span><button class="switch" role="switch" aria-checked="true" aria-label="Show this quote"></button><button class="icon-btn" data-open="drawer-quote" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></li>
+        </ul>
+      </section>
+
+      <!-- ============ PARTNERS ============ -->
+      <section class="screen" id="screen-partners" aria-labelledby="pt-h">
+        <div class="phead"><div class="bp"></div>
+          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Premier Partners</span></nav><h1 id="pt-h">Premier Partners</h1><p>The manufacturer cards under &ldquo;Our Line Card&rdquo; on the homepage. Drag a card to change its position.</p></div>
+          <div class="acts"><button class="btn btn-primary" data-open="modal-partner">Add Manufacturer<span class="dot">+</span></button></div>
+        </div>
+        <ul class="lgrid" data-sortable id="partners">
+          <li class="lcard" draggable="true"><div class="logo"><span class="badge">1</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/aermec.png" alt="Aermec logo"></div><div class="info"><b>Aermec</b><div class="chips"><span class="chip">Chillers</span><span class="chip">Heat Pumps</span></div><div class="acts"><a href="https://aermec-na.com/" target="_blank" rel="noopener">aermec-na.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Aermec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
+          <li class="lcard" draggable="true"><div class="logo"><span class="badge">2</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/dunham-bush.png" alt="Dunham-Bush logo"></div><div class="info"><b>Dunham-Bush</b><div class="chips"><span class="chip">Chillers</span><span class="chip">Air Handling</span></div><div class="acts"><a href="https://dbamericas.com/" target="_blank" rel="noopener">dbamericas.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Dunham-Bush"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
+          <li class="lcard" draggable="true"><div class="logo"><span class="badge">3</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/american-cooling-tower.png" alt="American Cooling Tower logo"></div><div class="info"><b>American Cooling Tower</b><div class="chips"><span class="chip">Heat Rejection</span></div><div class="acts"><a href="https://www.americancoolingtower.com/" target="_blank" rel="noopener">americancoolingtower.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit American Cooling Tower"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
+          <li class="lcard" draggable="true"><div class="logo"><span class="badge">4</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/galletti.png" alt="Galletti logo"></div><div class="info"><b>Galletti</b><div class="chips"><span class="chip">Terminal Units</span></div><div class="acts"><a href="https://www.galletti-na.com/" target="_blank" rel="noopener">galletti-na.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Galletti"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
+          <li class="lcard" draggable="true"><div class="logo"><span class="badge">5</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/hisense.png" alt="Hisense logo"></div><div class="info"><b>Hisense</b><div class="chips"><span class="chip">VRF</span><span class="chip">Light Commercial</span></div><div class="acts"><a href="https://hisensecomfort.com/" target="_blank" rel="noopener">hisensecomfort.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Hisense"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
+          <li class="lcard" draggable="true"><div class="logo"><span class="badge">6</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/superior-rex.png" alt="Superior Rex logo"></div><div class="info"><b>Superior Rex</b><div class="chips"><span class="chip">Coils</span><span class="chip">Heat Transfer</span></div><div class="acts"><a href="https://www.superiorrex.com/" target="_blank" rel="noopener">superiorrex.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Superior Rex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
+          <li style="list-style:none"><button class="add-card" style="width:100%" data-open="modal-partner"><span class="plus">+</span><b>Add a Manufacturer</b><small>Logo, website and categories</small></button></li>
+        </ul>
+      </section>
+
+      <!-- ============ PHOTOS ============ -->
+      <section class="screen" id="screen-photos" aria-labelledby="ph-h">
+        <div class="phead"><div class="bp"></div>
+          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Community Photos</span></nav><h1 id="ph-h">Community Photos</h1><p>Volunteer photos in the Social Impact sections. Drag to reorder; click a photo to edit its caption.</p></div>
+        </div>
+        <label class="dropzone" style="margin-bottom:18px"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span><b>Upload photos</b> or drag them here<small>JPG or PNG. Large photos are resized automatically, so they won&rsquo;t slow the site down.</small></span><input type="file" accept="image/*" multiple aria-label="Upload photos"></label>
+        <div class="tabs" role="tablist" aria-label="Where photos appear"><button role="tab" aria-selected="true" data-where="home">Homepage Grid · <span data-count-where="home">8</span></button><button role="tab" aria-selected="false" data-where="about">About Banner Slideshow · <span data-count-where="about">6</span></button></div>
+        <ul class="pgrid" data-sortable id="photos">
+          <li class="pcard" draggable="true" data-where="home about"><div class="ph"><img src="../../public/images/impact/home/tree-planting.jpg" alt="Team members planting a tree beside a creek"><div class="ov"><span class="grip" aria-hidden="true">⋮⋮</span><span class="row"><button class="icon-btn" data-open="drawer-photo" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button><button class="icon-btn danger" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div></div><div class="cap"><b>Tree Planting</b><span>Planting new trees along the creek on a fall volunteer day.</span></div></li>
+          <li class="pcard" draggable="true" data-where="home about"><div class="ph"><img src="../../public/images/impact/home/park-cleanup.jpg" alt="Team members at a park cleanup"><div class="ov"><span class="grip" aria-hidden="true">⋮⋮</span><span class="row"><button class="icon-btn" data-open="drawer-photo" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button><button class="icon-btn danger" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div></div><div class="cap"><b>Love Your Park Cleanup</b><span>Sweeping paths, tidying beds and repairing fencing.</span></div></li>
+          <li class="pcard" draggable="true" data-where="home about"><div class="ph"><img src="../../public/images/impact/home/meal-prep.jpg" alt="Volunteers preparing sandwiches"><div class="ov"><span class="grip" aria-hidden="true">⋮⋮</span><span class="row"><button class="icon-btn" data-open="drawer-photo" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button><button class="icon-btn danger" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div></div><div class="cap"><b>Caring for Friends Meal Prep</b><span>Making sandwiches for neighbours in need.</span></div></li>
+          <li class="pcard" draggable="true" data-where="home about"><div class="ph"><img src="../../public/images/impact/home/meal-boxes.jpg" alt="Team beside packed food boxes"><div class="ov"><span class="grip" aria-hidden="true">⋮⋮</span><span class="row"><button class="icon-btn" data-open="drawer-photo" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button><button class="icon-btn danger" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div></div><div class="cap"><b>Packing Meals to Deliver</b><span>Loading packed meal boxes for delivery.</span></div></li>
+          <li class="pcard" draggable="true" data-where="home"><div class="ph"><img src="../../public/images/impact/home/donation-drive.jpg" alt=""><span class="chip amber alt-missing"><span class="d"></span>Needs Alt Text</span><div class="ov"><span class="grip" aria-hidden="true">⋮⋮</span><span class="row"><button class="icon-btn" data-open="drawer-photo" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button><button class="icon-btn danger" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div></div><div class="cap"><b>Clothing and Home Goods Drive</b><span>Coats, bedding, toys and home goods collected.</span></div></li>
+          <li class="pcard" draggable="true" data-where="home about"><div class="ph"><img src="../../public/images/impact/home/volunteer-visit.jpg" alt="Team members kneeling with a dog"><div class="ov"><span class="grip" aria-hidden="true">⋮⋮</span><span class="row"><button class="icon-btn" data-open="drawer-photo" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button><button class="icon-btn danger" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div></div><div class="cap"><b>Volunteer Visit</b><span>Meeting one of the dogs during a volunteer visit.</span></div></li>
+          <li class="pcard" draggable="true" data-where="home about"><div class="ph"><img src="../../public/images/impact/home/food-sorting.jpg" alt="Team sorting food donations"><div class="ov"><span class="grip" aria-hidden="true">⋮⋮</span><span class="row"><button class="icon-btn" data-open="drawer-photo" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button><button class="icon-btn danger" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div></div><div class="cap"><b>Sorting Food Donations</b><span>Portioning and packing donated food.</span></div></li>
+          <li class="pcard" draggable="true" data-where="home"><div class="ph"><img src="../../public/images/impact/home/chester-eastside-flyer.jpg" alt=""><span class="chip amber alt-missing"><span class="d"></span>Needs Alt Text</span><div class="ov"><span class="grip" aria-hidden="true">⋮⋮</span><span class="row"><button class="icon-btn" data-open="drawer-photo" aria-label="Edit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button><button class="icon-btn danger" aria-label="Delete"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span></div></div><div class="cap"><b>Benefiting Chester Eastside</b><span>Our drive supporting Chester Eastside.</span></div></li>
+        </ul>
+      </section>
+
+      <!-- ============ SECTION ORDER ============ -->
+      <section class="screen" id="screen-sections" aria-labelledby="so-h">
+        <div class="phead"><div class="bp"></div>
+          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Section Order</span></nav><h1 id="so-h">Homepage Section Order</h1><p>Drag sections into a new order or hide one. The hero always comes first and the contact form last.</p></div>
+          <div class="acts"><button class="btn btn-outline btn-sm" id="reset-order">Reset to Default</button></div>
+        </div>
+        <div class="grid-2">
+          <div class="stack" style="gap:10px">
+            <div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Hero Video</b><span class="chip grey">Always First</span></div>
+            <ul class="sortable" data-sortable id="order">
+              <li class="sitem" draggable="true" data-key="Technologies & Services"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">1</span><span class="stitle"><b>Technologies &amp; Services</b><span>Four service cards</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
+              <li class="sitem" draggable="true" data-key="How We Work"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">2</span><span class="stitle"><b>How We Work</b><span>Four process steps</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
+              <li class="sitem" draggable="true" data-key="Industries" data-tone="light"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">3</span><span class="stitle"><b>Industries We Serve</b><span>Five industry tiles</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
+              <li class="sitem" draggable="true" data-key="Why Engineers" data-tone="dark"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">4</span><span class="stitle"><b>Why Engineers Choose AMZ</b><span>The four checks</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
+              <li class="sitem" draggable="true" data-key="Our Line Card"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">5</span><span class="stitle"><b>Our Line Card</b><span>Premier partner cards</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
+              <li class="sitem is-off" draggable="true" data-key="In Their Words"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">6</span><span class="stitle"><b>In Their Words</b><span>Testimonials</span></span><span class="sacts"><span class="chip amber">Hidden</span><button class="switch" role="switch" aria-checked="false" aria-label="Show section"></button></span></li>
+              <li class="sitem" draggable="true" data-key="Social Impact"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">7</span><span class="stitle"><b>Social Impact</b><span>Volunteer photo grid</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
+            </ul>
+            <div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Contact Form</b><span class="chip grey">Always Last</span></div>
+          </div>
+          <div class="card wire">
+            <div class="cardhead"><div><h2>Page Outline</h2><p class="sub">Updates as you drag.</p></div></div>
+            <div class="wire__frame" id="wire"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LINE CARD ============ -->
+      <section class="screen" id="screen-linecard" aria-labelledby="lc-h">
+        <div class="phead"><div class="bp"></div>
+          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Line Card</span></nav><h1 id="lc-h">Line Card</h1><p>Every &ldquo;Download the Line Card&rdquo; button on the site serves the file here. The public link never changes.</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="stack">
+            <div class="card card-pad">
+              <div class="lc">
+                <div class="pdf" aria-hidden="true"><div class="top"><div class="bp"></div><img src="../../public/images/logo/amz-logo-white.png" alt="" style="position:relative"><b style="position:relative">Line Card</b></div><div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="tagx">PDF</span></div>
+                <div>
+                  <span class="chip green"><span class="d"></span>Live Version</span>
+                  <h2 style="margin-top:10px;font-size:22px">AMZ Line Card – Sept. 2026</h2>
+                  <div class="meta"><span>File <b>AMZ Line Card - Sept. 2026.pdf</b></span><span>Uploaded <b>Sept. 2026</b></span></div>
+                  <div class="linkbox"><code id="pub-link">https://www.amzenergysystems.com/api/line-card/download</code><button class="btn btn-ghost btn-sm" id="copy-link">Copy Link</button></div>
+                  <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><a class="btn btn-outline btn-sm" href="../../public/amz-line-card.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div>
+                </div>
+              </div>
+            </div>
+            <div class="card card-pad">
+              <div class="cardhead"><div><h2>Replace With a New Version</h2><p class="sub">The old file is kept in the history below, so you can switch back.</p></div></div>
+              <label class="dropzone" id="lc-drop"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span><b>Choose a PDF</b> or drag it here<small>PDF only, up to 20 MB</small></span><input type="file" accept="application/pdf" id="lc-file" aria-label="Choose a PDF"></label>
+              <div class="progress" id="lc-progress"><i></i></div>
+            </div>
+          </div>
+          <div class="card card-pad">
+            <div class="cardhead"><div><h2>Version History</h2><p class="sub">Restore an earlier file in one click.</p></div></div>
+            <table class="table" id="lc-history">
+              <thead><tr><th>Version</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><b>Sept. 2026</b><br><span class="hint">AMZ Line Card - Sept. 2026.pdf</span></td><td><span class="chip green"><span class="d"></span>Live</span></td><td style="text-align:right"></td></tr>
+                <tr><td><b>Feb. 2026</b><br><span class="hint">AMZ Line Card (no Wilo) - Feb. 2026.pdf</span></td><td><span class="chip grey">Previous</span></td><td style="text-align:right"><button class="btn btn-ghost btn-sm" data-restore>Restore</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <section class="screen" id="screen-footer" aria-labelledby="ft-h">
+        <div class="phead"><div class="bp"></div>
+          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Footer Details</span></nav><h1 id="ft-h">Footer Details</h1><p>Contact details shown in the footer on every page and on the Contact page.</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card card-pad">
+            <div class="cardhead"><div><h2>Office Address and Phone</h2><p class="sub">The preview on the right updates as you type.</p></div></div>
+            <div class="stack" style="gap:14px">
+              <div class="field"><label class="label" for="f-street">Street Address</label><input class="input" id="f-street" data-bind="street" value="100 W Oxford Street, Suite W1200"></div>
+              <div class="row-3">
+                <div class="field"><label class="label" for="f-city">City</label><input class="input" id="f-city" data-bind="city" value="Philadelphia"></div>
+                <div class="field"><label class="label" for="f-state">State</label><input class="input" id="f-state" data-bind="state" value="PA"></div>
+                <div class="field"><label class="label" for="f-zip">ZIP Code</label><input class="input" id="f-zip" data-bind="zip" value="19122"></div>
+              </div>
+              <div class="row-2">
+                <div class="field"><label class="label" for="f-phone">Phone <span class="opt">Recommended</span></label><input class="input" id="f-phone" type="tel" data-bind="phone" placeholder="(215) 000-0000"><span class="hint">Tapping it on a phone starts a call.</span></div>
+                <div class="field"><label class="label" for="f-email">Email <span class="opt">Optional</span></label><input class="input" id="f-email" type="email" data-bind="email" placeholder="info@amzenergysystems.com"></div>
+              </div>
+              <label class="check"><input type="checkbox" checked> Link the address to Google Maps</label>
+            </div>
+          </div>
+          <div class="stack">
+            <p class="eyebrow" style="margin:0">Footer Preview</p>
+            <p class="hint" style="margin:-8px 0 0">Matches the site footer as it looks on narrower screens. Phone and email only appear once you add them.</p>
+            <div class="fprev"><div class="bp"></div>
+              <img class="fprev__logo" src="../../public/images/logo/amz-logo-white.png" alt="">
+              <p class="fprev__mission">We engineer, install and maintain the mechanical systems that decide whether a building performs, and hand over the numbers that prove it.</p>
+              <span class="fprev__kicker">Get in Touch</span>
+              <div class="send"><b>Send a Message</b><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></i></div>
+              <div class="li"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><span data-out="street">100 W Oxford Street, Suite W1200</span><br><span data-out="city">Philadelphia</span>, <span data-out="state">PA</span> <span data-out="zip">19122</span></span></div>
+              <div class="li" data-row="phone" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-out="phone"></span></div>
+              <div class="li" data-row="email" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-out="email"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ DRAWERS & MODALS ============ -->
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer-quote" role="dialog" aria-modal="true" aria-labelledby="dq-h">
+  <div class="drawer__head"><h2 id="dq-h">Edit Testimonial</h2><button class="icon-btn" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer__body">
+    <div class="avatar-up"><span class="sthumb" id="q-thumb">MC</span><div class="stack" style="gap:6px"><label class="btn btn-outline btn-sm" style="position:relative">Upload Photo<input type="file" accept="image/*" id="q-photo" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Upload photo"></label><span class="hint">Square photo, JPG or PNG. Initials show if there&rsquo;s no photo.</span></div></div>
+    <div class="field"><label class="label" for="q-text">Quote <span class="counter" data-count="q-text" data-max="180"></span></label><textarea class="textarea" id="q-text" rows="4" data-bind="q"></textarea></div>
+    <div class="row-2"><div class="field"><label class="label" for="q-name">Name or Title</label><input class="input" id="q-name" data-bind="qn"></div><div class="field"><label class="label" for="q-role">Role and Project</label><input class="input" id="q-role" data-bind="qr"></div></div>
+    <div class="field"><label class="label" for="q-video">Video Review Link <span class="opt">Optional</span></label><input class="input" id="q-video" type="url" placeholder="https://"></div>
+    <p class="eyebrow" style="margin:6px 0 0">Preview</p>
+    <div class="qprev"><p data-out="q"></p><div><span class="sthumb" id="q-thumb-sm" style="width:36px;height:36px;font-size:12px"></span><span><b data-out="qn"></b><span data-out="qr"></span></span></div></div>
+  </div>
+  <div class="drawer__foot"><button class="btn btn-danger btn-sm" id="q-delete">Delete</button><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-close>Cancel</button><button class="btn btn-primary plain btn-sm" id="q-save">Save Testimonial</button></span></div>
+</aside>
+
+<aside class="drawer" id="drawer-photo" role="dialog" aria-modal="true" aria-labelledby="dp-h">
+  <div class="drawer__head"><h2 id="dp-h">Edit Photo</h2><button class="icon-btn" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer__body">
+    <div class="field">
+      <span class="label">Photo <span class="opt">Click the photo to set the focus point</span></span>
+      <div class="pedit" id="p-stage">
+        <img id="p-img" src="" alt="">
+        <span class="focus" id="p-focus" aria-hidden="true"></span>
+        <div class="pedit__bar">
+          <label class="btn btn-sm pedit__btn">Replace Photo<input type="file" accept="image/*" id="p-replace" aria-label="Replace photo"></label>
+          <button type="button" class="btn btn-sm pedit__btn" id="p-center">Center Focus</button>
+        </div>
+      </div>
+      <span class="hint">The focus point stays in view wherever the site crops this photo (grid tiles, the About slideshow, phones).</span>
+      <div class="crops" aria-hidden="true"><span><img id="p-crop-sq" alt=""><small>Square</small></span><span><img id="p-crop-wide" alt=""><small>Wide</small></span><span><img id="p-crop-tall" alt=""><small>Tall</small></span></div>
+    </div>
+    <div class="field"><label class="label" for="p-title">Title</label><input class="input" id="p-title"></div>
+    <div class="field"><label class="label" for="p-cap">Caption <span class="counter" data-count="p-cap" data-max="110"></span></label><textarea class="textarea" id="p-cap" rows="3"></textarea></div>
+    <div class="field"><label class="label" for="p-alt">Alt Text <span class="opt">Required</span></label><input class="input" id="p-alt" placeholder="e.g. Donated coats, toys and home goods in a building lobby"><span class="hint">Describe what&rsquo;s in the photo. Screen readers read it aloud and Google uses it in image search.</span></div>
+    <div class="field"><span class="label">Show In</span><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="choice" aria-pressed="true" data-place="home">Homepage Grid</button><button class="choice" aria-pressed="false" data-place="about">About Banner Slideshow</button></div></div>
+  </div>
+  <div class="drawer__foot"><button class="btn btn-danger btn-sm" id="p-delete">Delete Photo</button><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-close>Cancel</button><button class="btn btn-primary plain btn-sm" id="p-save">Save Photo</button></span></div>
+</aside>
+
+<div class="modal" id="modal-partner" role="dialog" aria-modal="true" aria-labelledby="mp-h">
+  <div class="drawer__head"><h2 id="mp-h">Add a Manufacturer</h2><button class="icon-btn" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="drawer__body">
+    <label class="dropzone" id="m-drop"><span class="ic" id="m-logo-prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span><b>Upload logo</b> or drag it here<small>PNG or SVG with a transparent background works best</small></span><input type="file" accept="image/*" id="m-logo" aria-label="Upload logo"></label>
+    <div class="row-2"><div class="field"><label class="label" for="m-name">Manufacturer Name</label><input class="input" id="m-name" placeholder="e.g. Wilo"></div><div class="field"><label class="label" for="m-site">Website</label><input class="input" id="m-site" type="url" placeholder="https://"></div></div>
+    <div class="field"><span class="label">Product Categories</span><div style="display:flex;flex-wrap:wrap;gap:8px" id="m-cats"><button class="choice" aria-pressed="false">Chillers</button><button class="choice" aria-pressed="false">Air Handling</button><button class="choice" aria-pressed="false">Heat Pumps</button><button class="choice" aria-pressed="false">Pumps</button><button class="choice" aria-pressed="false">Heat Rejection</button><button class="choice" aria-pressed="false">VRF</button><button class="choice" aria-pressed="false">Light Commercial</button><button class="choice" aria-pressed="false">Terminal Units</button><button class="choice" aria-pressed="false">Coils</button><button class="choice" aria-pressed="false">Heat Transfer</button></div></div>
+  </div>
+  <div class="drawer__foot"><button class="btn btn-danger btn-sm" id="m-delete">Remove</button><span class="hint" id="m-hint">Added to the end of the list. Drag it to reposition.</span><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-close>Cancel</button><button class="btn btn-primary plain btn-sm" id="m-save">Add Manufacturer</button></span></div>
+</div>
+
+<!-- Search results -->
+<div class="results" id="results" role="listbox" aria-label="Search results" hidden></div>
+
+<!-- Save bar: appears as soon as anything is edited -->
+<div class="savebar" id="savebar" role="region" aria-label="Unsaved changes">
+  <i class="d"></i><span>You have unsaved changes</span>
+  <button class="btn btn-ghost btn-sm" id="discard">Discard</button>
+  <button class="btn btn-primary btn-sm plain" id="save">Save &amp; Publish</button>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

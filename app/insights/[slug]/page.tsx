@@ -44,7 +44,7 @@ export default async function InsightArticlePage(props: PageProps<"/insights/[sl
       <main id="main">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(articleJsonLd)} />
         <article>
-          <header className="amz-article-header">
+          <header className="amz-article-header" data-header-top="light">
             <div className="amz-insights-container">
               <nav aria-label="Breadcrumb" className="amz-article-breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/insights">Insights</Link><span aria-hidden="true">/</span><span>Article</span></nav>
               <p className="amz-insight-eyebrow">{article.category}</p>

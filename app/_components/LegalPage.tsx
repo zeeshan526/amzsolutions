@@ -2,8 +2,12 @@ import Link from "next/link";
 
 import { AMZ_ADDRESS_LINES, AMZ_COMPANY } from "../_lib/contact";
 import BlueprintBackdrop from "./BlueprintBackdrop";
+import { CTA_FLOW_PATHS } from "./CtaCard";
+import SiteFooter from "./SiteFooter";
+import SiteHeader from "./SiteHeader";
 
-/* Shared chrome for the footer's legal pages (/privacy, /terms, /accessibility).
+/* Shared layout for the footer's legal pages (/privacy, /terms, /accessibility), inside the
+   same SiteHeader and SiteFooter as every other page.
    Server component, static text, so nothing here needs the client. The contents
    sidebar sticks via CSS alone (see .amz-legal-* in globals.css), which is why there
    is no scroll listener: no JS, and it keeps working before hydration. */
@@ -68,11 +72,13 @@ export default function LegalPage({
   const others = LEGAL_PAGES.filter((p) => p.label.toLowerCase() !== title.toLowerCase());
 
   return (
+    <>
+    <SiteHeader />
     <main id="main" style={{ background: "#FFFFFF" }}>
       {/* Masthead */}
       <section style={{ background: "#0F4E85", position: "relative", overflow: "hidden" }}>
         <BlueprintBackdrop />
-        <div style={{ position: "relative", maxWidth: 1120, margin: "0 auto", padding: "clamp(24px,3.5vw,36px) clamp(20px,4vw,40px) clamp(52px,7vw,84px)" }}>
+        <div style={{ position: "relative", maxWidth: 1120, margin: "0 auto", padding: "calc(var(--amz-hdr-h) + clamp(20px,3vw,32px)) clamp(20px,4vw,40px) clamp(52px,7vw,84px)" }}>
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" style={{ marginBottom: "clamp(32px,4.5vw,52px)" }}>
             <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -86,7 +92,7 @@ export default function LegalPage({
                 </Link>
               </li>
               <li aria-hidden style={{ color: "rgba(255,255,255,.34)", fontSize: 14 }}>/</li>
-              <li style={{ fontSize: 14.5, color: "rgba(255,255,255,.60)" }}>{title}</li>
+              <li aria-current="page" style={{ fontSize: 14.5, color: "rgba(255,255,255,.60)" }}>{title}</li>
             </ol>
           </nav>
 
@@ -205,38 +211,44 @@ export default function LegalPage({
               })}
             </div>
 
-            {/* Contact */}
-            <section style={{ marginTop: "clamp(40px,5vw,60px)", background: "#0F4E85", color: "#FFFFFF", padding: "clamp(28px,4vw,44px)", position: "relative", overflow: "hidden" }}>
-              <svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "140%", height: "100%", opacity: 0.12 }}>
-                <path className="amz-swoosh" pathLength={1} d="M-80,270 A1200,1200 0 0 1 900,90" fill="none" stroke="#FFFFFF" strokeWidth="26" />
-              </svg>
-              <svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "140%", height: "100%" }}>
-                <path className="amz-swoosh-glint" pathLength={1} d="M-80,270 A1200,1200 0 0 1 900,90" fill="none" strokeWidth="4" />
-              </svg>
-              <div style={{ position: "relative" }}>
-                <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.25rem,1.1rem + .6vw,1.5rem)", lineHeight: 1.25, color: "#FFFFFF", margin: "0 0 14px" }}>{contactHeading}</h2>
-                <p style={{ fontSize: 16.5, lineHeight: 1.7, color: "rgba(255,255,255,.88)", margin: "0 0 28px", maxWidth: "58ch" }}>{contactIntro}</p>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: "24px 40px" }}>
-                  <div>
-                    <p style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.56)", margin: "0 0 10px" }}>Message</p>
-                    <Link
-                      href="/contact"
-                      style={{ display: "inline-flex", alignItems: "center", gap: 10, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(20px,2.2vw,24px)", color: "#FFFFFF", textDecoration: "none" }}
-                    >
-                      Send a Message &rarr;
-                    </Link>
-                  </div>
-                  <div>
-                    <p style={{ fontFamily: "var(--font-display)", fontStretch: "75%", fontWeight: 700, fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(255,255,255,.56)", margin: "0 0 10px" }}>Post</p>
-                    <address style={{ fontStyle: "normal", fontSize: 16, lineHeight: 1.65, color: "#FFFFFF" }}>
-                      <span style={{ display: "block" }}>{AMZ_COMPANY}</span>
+            {/* Contact: the same blueprint card as the closing CTA on the service pages
+                (.amz-st), same grid and airflow lines, set to a single column to fit the reading column, with the postal
+                address kept because the copy invites people to write in. */}
+            <section className="amz-st amz-st--inline" aria-labelledby="legal-contact-h">
+              <div className="amz-st__card">
+                <div className="amz-st__bg" aria-hidden="true">
+                  <div className="amz-st__grid" />
+                  <svg className="amz-st__flow" viewBox="0 0 1440 440" preserveAspectRatio="none">
+                    {CTA_FLOW_PATHS.map((p) => <path key={`b${p.d}`} className="base" d={p.d} />)}
+                    {CTA_FLOW_PATHS.map((p) => <path key={`s${p.d}`} className={`streak${p.warm ? " warm" : ""}`} d={p.d} style={{ animationDelay: p.delay }} />)}
+                  </svg>
+                </div>
+                <div>
+                  <p className="amz-st__eyebrow">Get in Touch</p>
+                  <h2 className="amz-st__h" id="legal-contact-h">{contactHeading}</h2>
+                  <p className="amz-st__p">{contactIntro}</p>
+                </div>
+                <div className="amz-st__row">
+                  <address className="amz-st__addr">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" />
+                      <circle cx="12" cy="9" r="2.5" />
+                    </svg>
+                    <span>
+                      {AMZ_COMPANY}
                       {AMZ_ADDRESS_LINES.map((line) => (
-                        <span key={line} style={{ display: "block" }}>
-                          {line}
-                        </span>
+                        <span key={line} style={{ display: "block" }}>{line}</span>
                       ))}
-                    </address>
-                  </div>
+                    </span>
+                  </address>
+                  <Link className="amz-st__btn" href="/contact">
+                    Send a Message
+                    <span aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                  </Link>
                 </div>
               </div>
             </section>
@@ -262,5 +274,7 @@ export default function LegalPage({
         </div>
       </div>
     </main>
+    <SiteFooter />
+    </>
   );
 }
