@@ -56,7 +56,7 @@ const VERTICALS = [
     tag: "Healthcare",
     title: "Hospitals",
     text: "Pressure relationships, air-change rates and filtration that must hold continuously and be provable on inspection.",
-    img: "/images/verticals/hospital-v3.webp",
+    img: "/images/verticals/hospital-v5.jpg",
     alt: "Hospital exterior, a rooftop air handler being craned into place and a nurses' station corridor",
   },
   {
@@ -83,7 +83,7 @@ const VERTICALS = [
     tag: "Industrial",
     title: "Industrial & Manufacturing",
     text: "Process load, not comfort load, drives the design, so carbon reduction has to come from real efficiency gains and heat recovery.",
-    img: "/images/verticals/industrial-v3.webp",
+    img: "/images/verticals/industrial-v5.jpg",
     alt: "Industrial plant exterior, rooftop ductwork, a chiller plant and a manufacturing floor",
   },
 ].map((v) => ({ ...v, considerations: MARKET_SEGMENTS.find((m) => m.slug === v.slug)?.considerations ?? [] }));

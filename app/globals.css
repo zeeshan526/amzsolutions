@@ -2131,8 +2131,10 @@ background:linear-gradient(to top,rgba(11,17,24,.9) 0,rgba(11,17,24,.55) 45%,rgb
 }
 
 /* AMZ Specifier section (.amz-why): the skyline hub sits alone in the middle with the single
-   button to the Specifier app under it (the four-check map and its tabs were removed). */
-.amz-why__solo { display: flex; justify-content: center; margin: clamp(40px, 6vh, 64px) 0 clamp(36px, 5vh, 56px); }
+   button to the Specifier app under it (the four-check map and its tabs were removed), so the
+   section no longer fills the screen; it takes the standard section padding instead. */
+.amz-why { min-height: 0; padding: clamp(56px, 8vw, 104px) clamp(20px, 4vw, 40px); }
+.amz-why__solo { display: flex; justify-content: center; margin: clamp(32px, 4vw, 48px) 0; }
 .amz-why__solo .amz-why__hub { width: clamp(280px, min(34vw, 46vh), 420px); margin: 0; }
 .amz-why__ctarow { display: flex; justify-content: center; }
 .amz-why__cta { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 6px 6px 26px; border-radius: 999px; background: #0F77B7; color: #FFFFFF; font-family: var(--font-body); font-weight: 600; font-size: 16px; line-height: 1; text-decoration: none; transition: background .2s; }
