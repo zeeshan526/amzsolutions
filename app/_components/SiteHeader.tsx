@@ -100,12 +100,20 @@ export default function SiteHeader() {
           </Link>
 
           <nav aria-label="Main" className="amz-w" style={{ flex: "1 1 auto", minWidth: 0, display: "flex", justifyContent: "center" }}>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", alignItems: "center", gap: "clamp(14px,1.6vw,28px)" }}>
+            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", alignItems: "center", gap: "clamp(14px,1.15vw,28px)" }}>
               {AMZ_NAV_LINKS.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="amz-nav-a" style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15, textDecoration: "none", whiteSpace: "nowrap", color: "#FFFFFF" }}>
-                    {l.label}
-                  </Link>
+                  {l.external ? (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="amz-nav-a" style={{ display: "inline-flex", alignItems: "center", gap: 5, fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15, textDecoration: "none", whiteSpace: "nowrap", color: "#FFFFFF" }}>
+                      {l.label}
+                      <ExternalIcon size={12} />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <Link href={l.href} className="amz-nav-a" style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 15, textDecoration: "none", whiteSpace: "nowrap", color: "#FFFFFF" }}>
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -225,14 +233,29 @@ export default function SiteHeader() {
             <ul style={{ listStyle: "none", margin: 0, padding: "12px 0", flex: "1 1 auto", minHeight: 0, overflowY: "auto", overscrollBehavior: "contain" }}>
               {AMZ_NAV_LINKS.map((l) => (
                 <li key={l.label}>
-                  <Link
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="amz-mobile-item"
-                    style={{ display: "flex", alignItems: "center", minHeight: 56, padding: "0 24px", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 22, color: "#FFFFFF", textDecoration: "none" }}
-                  >
-                    {l.label}
-                  </Link>
+                  {l.external ? (
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpen(false)}
+                      className="amz-mobile-item"
+                      style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 56, padding: "0 24px", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 22, color: "#FFFFFF", textDecoration: "none" }}
+                    >
+                      {l.label}
+                      <ExternalIcon size={16} />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={l.href}
+                      onClick={() => setOpen(false)}
+                      className="amz-mobile-item"
+                      style={{ display: "flex", alignItems: "center", minHeight: 56, padding: "0 24px", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 22, color: "#FFFFFF", textDecoration: "none" }}
+                    >
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -275,3 +298,12 @@ function isDarkBehind(header: HTMLElement | null) {
 }
 
 const luminance = (r: number, g: number, b: number) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+
+/* Small up-right arrow marking a link that leaves the site (the AMZ Specifier). */
+function ExternalIcon({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none" }}>
+      <path d="M7 17L17 7M9 7h8v8" />
+    </svg>
+  );
+}

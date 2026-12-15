@@ -1,3 +1,5 @@
+import { SPECIFIER_URL } from "./specifier";
+
 /* Shared site navigation, the header, mobile menu and footer all read from here so a
    link only ever needs to change in one place. Anchors are rooted at "/" so they still
    resolve correctly from pages other than the homepage. */
@@ -13,7 +15,13 @@ export const AMZ_TECH_MENU = [
    About; Markets Served, Insights and Contact were taken out of it at the client's request
    (contact now lives behind the "Contact Us" button). The rest stay reachable from the
    footer. */
-export const AMZ_NAV_LINKS = [...AMZ_TECH_MENU, { label: "About", href: "/about" }] as const;
+export type NavLink = { label: string; href: string; external?: boolean };
+/* "AMZ Specifier" (the client's "Specifier Tool" tab) goes to the separate Specifier app, so it opens in a new tab. */
+export const AMZ_NAV_LINKS: readonly NavLink[] = [
+  ...AMZ_TECH_MENU,
+  { label: "About", href: "/about" },
+  { label: "AMZ Specifier", href: SPECIFIER_URL, external: true },
+];
 
 export const AMZ_CONTACT_HREF = "/contact";
 

@@ -9,6 +9,7 @@ import ImpactMosaic from "./_components/ImpactMosaic";
 import SiteFooter from "./_components/SiteFooter";
 import SiteHeader from "./_components/SiteHeader";
 import TechnologyServices from "./_components/TechnologyServices";
+import LineCardTicker from "./_components/LineCardTicker";
 import WhyEngineers from "./_components/WhyEngineers";
 import { LINE_CARD_HREF } from "./_lib/lineCard";
 import { MARKET_SEGMENTS } from "./_lib/markets";
@@ -55,7 +56,7 @@ const VERTICALS = [
     tag: "Healthcare",
     title: "Hospitals",
     text: "Pressure relationships, air-change rates and filtration that must hold continuously and be provable on inspection.",
-    img: "/images/verticals/hospital-v2.webp",
+    img: "/images/verticals/hospital-v3.webp",
     alt: "Hospital exterior, a rooftop air handler being craned into place and a nurses' station corridor",
   },
   {
@@ -82,55 +83,10 @@ const VERTICALS = [
     tag: "Industrial",
     title: "Industrial & Manufacturing",
     text: "Process load, not comfort load, drives the design, so carbon reduction has to come from real efficiency gains and heat recovery.",
-    img: "/images/verticals/industrial-v2.webp",
+    img: "/images/verticals/industrial-v3.webp",
     alt: "Industrial plant exterior, rooftop ductwork, a chiller plant and a manufacturing floor",
   },
 ].map((v) => ({ ...v, considerations: MARKET_SEGMENTS.find((m) => m.slug === v.slug)?.considerations ?? [] }));
-
-const PARTNER_CARDS = [
-  {
-    logo: "/images/partners/aermec.png",
-    alt: "Aermec",
-    href: "https://aermec-na.com/",
-    categories: ["Chillers", "Heat Pumps"],
-    text: "Air- and water-cooled chillers, reversible heat pumps, fan coils. Our default for mid-size plant rooms with tight acoustic limits.",
-  },
-  {
-    logo: "/images/partners/dunham-bush.png",
-    alt: "Dunham-Bush",
-    href: "https://dbamericas.com/",
-    categories: ["Chillers", "Air Handling"],
-    text: "Screw and centrifugal chillers, custom air handling. Where a long service life and rebuildable plant matter more than first cost.",
-  },
-  {
-    logo: "/images/partners/american-cooling-tower.png",
-    alt: "American Cooling Tower",
-    href: "https://www.americancoolingtower.com/",
-    categories: ["Heat Rejection"],
-    text: "Field-erected and factory cooling towers, basin and fill rebuilds. Retrofits into existing structures where the footprint cannot change.",
-  },
-  {
-    logo: "/images/partners/galletti.png",
-    alt: "Galletti",
-    href: "https://www.galletti-na.com/",
-    categories: ["Terminal Units"],
-    text: "Fan coils, unit ventilators and terminal heat pumps. Classroom and guest-room applications where sound power drives the selection.",
-  },
-  {
-    logo: "/images/partners/hisense.png",
-    alt: "Hisense",
-    href: "https://hisensecomfort.com/",
-    categories: ["VRF", "Light Commercial"],
-    text: "VRF, mini-splits and light commercial packaged equipment. Tenant fit-outs and additions with no room for central plant.",
-  },
-  {
-    logo: "/images/partners/superior-rex.png",
-    alt: "Superior Rex",
-    href: "https://www.superiorrex.com/",
-    categories: ["Coils", "Heat Transfer"],
-    text: "Replacement and custom coils, condensers and heat-transfer products. Same-geometry replacements for plant that is otherwise sound.",
-  },
-];
 
 type Testimonial = {
   avatar: string | null;
@@ -450,7 +406,7 @@ function HeroScrollStage() {
   }, []);
 
   return (
-    <section data-screen-label="Hero" data-header-tone="light" ref={trackRef} style={{ position: "relative", background: "#0F4E85", height: HERO_HEIGHT }}>
+    <section data-screen-label="Hero" data-header-tone="light" data-header-top="light" ref={trackRef} style={{ position: "relative", background: "#0F4E85", height: HERO_HEIGHT }}>
       <div ref={stageRef} className="amz-hero-stage">
         {/* next/image "fill" needs a positioned parent other than the sticky stage. */}
         <div aria-hidden="true" className="amz-hero-media">
@@ -463,7 +419,7 @@ function HeroScrollStage() {
         <span ref={loadingRef} className="amz-hero-loading" role="status">Preparing your view…</span>
         <div className="amz-hero-copy">
           {HERO_OVERLAYS.map((block, i) => (
-            <div key={block.heading} ref={el => { overlayRefs.current[i] = el; }} className="amz-hero-overlay" style={{ gridArea: "1 / 1", alignSelf: "end", justifySelf: block.align === "center" ? "center" : "start", width: "100%", maxWidth: block.align === "center" ? 880 : "min(52rem, max(58%, 380px))", textAlign: block.align === "center" ? "center" : "left", opacity: i === 0 ? 1 : 0, pointerEvents: i === 0 ? "auto" : "none" }}>
+            <div key={block.heading} ref={el => { overlayRefs.current[i] = el; }} className="amz-hero-overlay" style={{ gridArea: "1 / 1", alignSelf: "end", justifySelf: block.align === "center" ? "center" : "start", width: "100%", maxWidth: block.align === "center" ? 980 : "min(52rem, max(58%, 380px))", textAlign: block.align === "center" ? "center" : "left", opacity: i === 0 ? 1 : 0, pointerEvents: i === 0 ? "auto" : "none" }}>
               <HeroOverlayCopy block={block} tabbable={i === 0} headingLevel={i === 0 ? "h1" : "h2"} />
             </div>
           ))}
@@ -493,7 +449,7 @@ function HeroOverlayCopy({
             fontFamily: "var(--font-display)",
             fontStretch: "75%",
             fontWeight: 700,
-            fontSize: 12,
+            fontSize: 13,
             lineHeight: 1.2,
             letterSpacing: ".22em",
             textTransform: "uppercase",
@@ -509,7 +465,7 @@ function HeroOverlayCopy({
           fontFamily: "var(--font-overpass)",
           fontStyle: "normal",
           fontWeight: 700,
-          fontSize: "clamp(2.25rem,4.06vw,78px)",
+          fontSize: "clamp(2.5rem,4.6vw,88px)",
           lineHeight: 1.1,
           color: "#FFFFFF",
           margin: "0 0 16px",
@@ -525,12 +481,12 @@ function HeroOverlayCopy({
         style={{
           fontFamily: "var(--font-archivo)",
           fontStyle: "normal",
-          fontSize: "clamp(14px,.833vw,16px)",
-          lineHeight: 1.2,
+          fontSize: "clamp(16px,1.15vw,21px)",
+          lineHeight: 1.45,
           color: "#FFFFFF",
           margin: 0,
           // Wide enough that each hero description sits on two balanced lines.
-          maxWidth: block.align === "center" ? "min(600px,34vw)" : "min(700px,40vw)",
+          maxWidth: block.align === "center" ? "min(720px,50vw)" : "min(760px,44vw)",
           textWrap: "balance",
           marginInline: block.align === "center" ? "auto" : undefined,
         }}
@@ -916,33 +872,7 @@ export default function Home() {
                 The manufacturers we represent most often, and what we specify them for. Every line links straight to the product pages and selection data.
               </p>
             </div>
-            <div className="amz-lc__grid">
-              {PARTNER_CARDS.map((p) => (
-                <article key={p.alt} className="amz-lc__card amz-quick">
-                  <div className="amz-lc__top">
-                    <a className="amz-lc__logo" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} website (opens in a new tab)`}>
-                      <Image src={p.logo} alt={`${p.alt} logo`} width={400} height={120} />
-                    </a>
-                    <a className="amz-lc__site" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} website (opens in a new tab)`} title="Website">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M7 17L17 7M9 7h8v8" />
-                      </svg>
-                    </a>
-                  </div>
-                  <h3 className="amz-lc__name">{p.alt}</h3>
-                  <ul className="amz-lc__cats" aria-label="Equipment types">
-                    {p.categories.map((c) => <li key={c}>{c}</li>)}
-                  </ul>
-                  <p className="amz-lc__desc">{p.text}</p>
-                  <a className="amz-lc__range" href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.alt} product range (opens in a new tab)`}>
-                    <span>Product Range</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </a>
-                </article>
-              ))}
-            </div>
+            <LineCardTicker />
           </div>
         </section>
 

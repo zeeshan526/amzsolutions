@@ -37,7 +37,7 @@ export const INDUSTRIES: Industry[] = [
     category: "Healthcare",
     name: "Hospitals",
     lede: "Pressure control, filtration and infection control on floors that can’t shut down.",
-    image: "/images/verticals/hospital-v2.webp",
+    image: "/images/verticals/hospital-v3.webp",
     imageAlt: "Hospital entrance, an air handler lifted by crane, rooftop ductwork and a nurses\u2019 station",
     points: [
       "Positive and negative pressure rooms maintained through equipment staging and phased replacement",
@@ -82,7 +82,7 @@ export const INDUSTRIES: Industry[] = [
     category: "Industrial",
     name: "Industrial & Manufacturing",
     lede: "Electrification, high-bay heating and heat recovery, planned around production schedules.",
-    image: "/images/verticals/industrial-v2.webp",
+    image: "/images/verticals/industrial-v3.webp",
     imageAlt: "Manufacturing plant exterior, rooftop air handling, a water-cooled chiller and a production floor",
     points: [
       "Heat pump technology applied to process or space heating where the economics support electrification",

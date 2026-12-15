@@ -34,7 +34,7 @@ const FLOW_PATHS = [
 
 export default function ImpactMosaic({
   eyebrow = "Social Impact",
-  title = "The Second Half of \u201cBuildings and Communities\u201d",
+  title = "Commitment to Community Outreach",
 }: { eyebrow?: string; title?: string } = {}) {
   const [open, setOpen] = useState<string | null>(null);
 

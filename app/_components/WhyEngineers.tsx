@@ -1,18 +1,10 @@
-"use client";
-
 import Image from "next/image";
-import { useRef, useState } from "react";
 
-/* "Why Mechanical Engineers Choose AMZ": four checks arranged around a hub image. Each
-   point is a tab; hovering (with a mouse), clicking or arrowing between them swaps the
-   detail text below. Styles live under .amz-why in globals.css. */
+import { SPECIFIER_URL } from "../_lib/specifier";
 
-const CHECKS = [
-  { pos: "top", title: "Assumptions Attached", text: "Every selection arrives with its load basis, part-load curve and sound data. Where we modelled instead of measured, the copy says so." },
-  { pos: "left", title: "In the Design Meeting, Not Just the Bid", text: "We sit in the review while the scheme is still moving. If a cheaper line meets your spec, you hear it before submittals, not after." },
-  { pos: "right", title: "Schedules That Stay Current", text: "Equipment moves, spec sections don’t. We keep the schedule and the blocks current, so today’s spec still matches what lands on site." },
-  { pos: "bottom", title: "One Engineer, Start to Finish", text: "The person who sized it attends start-up and signs the readings: one named contact, no handover to a service desk halfway through the job." },
-] as const;
+/* "AMZ Specifier" section (formerly "Why Mechanical Engineers Choose AMZ"): heading, the
+   skyline hub with its orbit ring, and a single button out to the AMZ
+   Specifier app. Styles live under .amz-why in globals.css. */
 
 const FLOW_PATHS = [
   "M-20 90 C 300 40, 620 150, 960 90 S 1460 60, 1460 120",
@@ -29,46 +21,8 @@ const STREAKS = [
 ];
 
 export default function WhyEngineers() {
-  const [active, setActive] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  const onKey = (e: React.KeyboardEvent, i: number) => {
-    const step = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const next = (i + step + CHECKS.length) % CHECKS.length;
-    setActive(next);
-    tabs.current[next]?.focus();
-  };
-
-  const point = (i: number) => {
-    const c = CHECKS[i];
-    return (
-      <div key={c.pos} className={`amz-why__point amz-why__point--${c.pos}`}>
-        <div className="amz-why__pt">
-          <button
-            ref={(el) => { tabs.current[i] = el; }}
-            type="button"
-            className="amz-why__btn"
-            role="tab"
-            id={`amz-why-t${i}`}
-            aria-controls={`amz-why-p${i}`}
-            aria-selected={active === i}
-            tabIndex={active === i ? 0 : -1}
-            onClick={() => setActive(i)}
-            onMouseEnter={() => { if (window.matchMedia("(hover: hover)").matches) setActive(i); }}
-            onKeyDown={(e) => onKey(e, i)}
-          >
-            {c.title}
-          </button>
-          <span className="amz-why__stem" aria-hidden="true" />
-        </div>
-      </div>
-    );
-  };
-
   return (
-    <section id="engineers" className="amz-why" aria-labelledby="amz-why-title" data-screen-label="Why engineers choose AMZ">
+    <section id="engineers" className="amz-why" aria-labelledby="amz-why-title" data-screen-label="AMZ Specifier">
       <div className="amz-why__bg" aria-hidden="true">
         <div className="amz-why__glow" />
         <div className="amz-why__grid" />
@@ -80,28 +34,27 @@ export default function WhyEngineers() {
 
       <div className="amz-why__inner">
         <p className="amz-why__eyebrow">For the Design Community</p>
-        <h2 className="amz-why__title" id="amz-why-title">Why Mechanical Engineers Choose AMZ</h2>
+        <h2 className="amz-why__title" id="amz-why-title">AMZ Specifier &ndash; Design &amp; Select HVAC Equipment</h2>
 
-        <div className="amz-why__map" role="tablist" aria-label="Four checks">
-          {point(0)}
-          {point(1)}
-          <div className="amz-why__hub" aria-hidden="true">
+        <div className="amz-why__solo" aria-hidden="true">
+          <div className="amz-why__hub">
             <div className="amz-why__orbit" />
             <div className="amz-why__img">
-              <Image src="/images/why/four-checks-skyline.jpg" alt="" fill sizes="360px" style={{ objectFit: "cover" }} />
+              <Image src="/images/why/four-checks-skyline.jpg" alt="" fill sizes="420px" style={{ objectFit: "cover" }} />
             </div>
           </div>
-          {point(2)}
-          {point(3)}
         </div>
 
-        <div className="amz-why__detail" aria-live="polite">
-          {CHECKS.map((c, i) => (
-            <div key={c.pos} className="amz-why__panel" id={`amz-why-p${i}`} role="tabpanel" aria-labelledby={`amz-why-t${i}`} hidden={active !== i}>
-              <h3>{c.title}</h3>
-              <p>{c.text}</p>
-            </div>
-          ))}
+        <div className="amz-why__ctarow">
+          <a className="amz-why__cta" href={SPECIFIER_URL} target="_blank" rel="noopener noreferrer">
+            Open the AMZ Specifier
+            <span aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </section>
