@@ -121,14 +121,12 @@
       { title: "High-Rise Office & Residential", text: "Staged replacement without emptying the building." },
       { title: "Schools", text: "Healthy air, quiet classrooms and a hard summer-shutdown window." },
       { title: "Industrial & Manufacturing", text: "Electrification, high-bay heating and heat recovery, planned around production." } ] } },
-    { id: "why", name: "Why Engineers Choose AMZ", anchor: "#engineers", tone: "dark", fields: [
+    { id: "why", name: "AMZ Specifier", anchor: "#engineers", tone: "dark", note: "The button opens the AMZ Specifier in a new tab. The same link is used by “AMZ Specifier” in the site menu.", fields: [
       { k: "eyebrow", label: "Small Label Above the Heading", v: "For the Design Community" },
-      { k: "title", label: "Heading", v: "Why Mechanical Engineers Choose AMZ", max: 60 } ], items: { label: "The Four Checks", list: [
-      { title: "Assumptions Attached", text: "Every selection arrives with its load basis, part-load curve and sound data. Where we modelled instead of measured, the copy says so." },
-      { title: "In the Design Meeting, Not Just the Bid", text: "We sit in the review while the scheme is still moving. If a cheaper line meets your spec, you hear it before submittals, not after." },
-      { title: "Schedules That Stay Current", text: "Equipment moves, spec sections don’t. We keep the schedule and the blocks current, so today’s spec still matches what lands on site." },
-      { title: "One Engineer, Start to Finish", text: "The person who sized it attends start-up and signs the readings: one named contact, no handover to a service desk." } ] } },
-    { id: "linecard", name: "Our Line Card", anchor: "#partners", tone: "light", note: "The manufacturer cards themselves are edited in Premier Partners.", fields: [
+      { k: "title", label: "Heading", v: "AMZ Specifier – Design & Select HVAC Equipment", max: 60 },
+      { k: "btn", label: "Button Label", v: "Open the AMZ Specifier", max: 30 },
+      { k: "link", label: "Button Link (Specifier Address)", v: "https://amz-staging-web.onrender.com/login" } ] },
+    { id: "linecard", name: "Our Line Card", anchor: "#partners", tone: "light", note: "The manufacturers themselves are edited in Manufacturers. They show A to Z automatically.", fields: [
       { k: "eyebrow", label: "Small Label Above the Heading", v: "Premier Partners" },
       { k: "title", label: "Heading", v: "Our Line Card", max: 40 },
       { k: "lede", label: "Intro Line", v: "The manufacturers we represent most often, and what we specify them for. Every line links straight to the product pages and selection data.", max: 180, area: true } ] },
@@ -137,7 +135,7 @@
       { k: "title", label: "Heading", v: "Every Side of the Work", max: 50 } ] },
     { id: "impact", name: "Social Impact", anchor: "#impact", tone: "light", note: "The photos and captions are edited in Community Photos.", fields: [
       { k: "eyebrow", label: "Small Label Above the Heading", v: "Social Impact" },
-      { k: "title", label: "Heading", v: "The Second Half of “Buildings and Communities”", max: 70 } ] },
+      { k: "title", label: "Heading", v: "Commitment to Community Outreach", max: 70 } ] },
     { id: "contact", name: "Contact", anchor: "#contact", tone: "blue", fields: [
       { k: "title", label: "Heading", v: "Tell Us What the Building Is Doing", max: 50 },
       { k: "lede", label: "Intro Line", v: "We’ll come and measure.", max: 80 } ], items: { label: "The Three Steps", numbered: true, list: [
@@ -219,6 +217,7 @@
       if (get("eyebrow")) html += '<p class="eyebrow">' + esc(get("eyebrow")) + "</p>";
       html += "<h3>" + esc(get("title")) + "</h3>";
       if (get("lede")) html += '<p class="lede">' + esc(get("lede")) + "</p>";
+      if (get("btn")) html += '<span class="pbtn">' + esc(get("btn")) + "<i>↗</i></span>";
       if (s.items) {
         html += '<div class="cards">' + s.items.list.map(function (it, i) {
           return '<div class="scard">' + (s.items.numbered ? "<b>" + String(i + 1).padStart(2, "0") + "</b>" : "") + "<strong>" + esc(it.title) + "</strong><span>" + esc(it.text) + "</span></div>";
@@ -355,10 +354,47 @@
   });
   $("#q-delete").addEventListener("click", function () { if (!qEditing) return; var li = qEditing; closeOverlay(); removeWithUndo(li, "Testimonial"); });
 
-  /* ============================== PARTNERS ============================== */
+  /* ============================== MANUFACTURERS ============================== */
+  // Every manufacturer on the site (from app/_lib/manufacturers.ts). Always shown A to Z,
+  // as on the homepage ticker and Products by Manufacturer, so there is no manual ordering.
+  var MFRS = [{"n": "ACE Heaters", "c": "Chillers & Boilers", "l": "/images/partners/ace-heaters.png", "w": "https://aceheaters.com/"}, {"n": "Aermec", "c": "Chillers & Boilers", "l": "/images/partners/aermec.png", "w": "https://aermec-na.com/"}, {"n": "American Cooling Tower", "c": "Heat Rejection & Heat Exchangers", "l": "/images/partners/american-cooling-tower.png", "w": "https://www.americancoolingtower.com/"}, {"n": "Blue Frontier", "c": "Humidity Control", "l": "/images/partners/blue-frontier.png", "w": "https://bluefrontierac.com/"}, {"n": "Compu-Aire", "c": "DX & Heat Recovery", "l": "/images/partners/compu-aire.png", "w": "https://www.compu-aire.com/"}, {"n": "Direct Coil", "c": "Coils, Dampers & Fans", "l": "/images/partners/direct-coil.png", "w": "https://directcoil.com/"}, {"n": "Dunham-Bush", "c": "Chillers & Boilers", "l": "/images/partners/dunham-bush.png", "w": "https://dbamericas.com/"}, {"n": "EB Air Control", "c": "Coils, Dampers & Fans", "l": "/images/partners/eb-air-control.png", "w": "https://ebaircontrol.com/"}, {"n": "Enertech", "c": "Heat Pumps", "l": "/images/partners/enertech.png", "w": "https://enertechusa.com/"}, {"n": "Engineered Air", "c": "Air Handlers & Fan Coils", "l": "/images/partners/engineered-air.png", "w": "https://www.engineeredair.com/"}, {"n": "Floaire", "c": "Coils, Dampers & Fans", "l": "/images/partners/floaire.png", "w": "https://www.floaire.com/"}, {"n": "Galletti", "c": "Heat Pumps", "l": "/images/partners/galletti.png", "w": "https://www.galletti-na.com/"}, {"n": "General Water Systems", "c": "Air and Water Treatment", "l": "/images/partners/general-water-systems.png", "w": ""}, {"n": "Go Fog", "c": "Air and Water Treatment", "l": "/images/partners/go-fog.png", "w": "https://www.gofoginc.com/"}, {"n": "Hisense VRF", "c": "VRF, Splits & VTACs", "l": "/images/partners/hisense.png", "w": "https://hisensecomfort.com/"}, {"n": "Innovative Air", "c": "Humidity Control", "l": "/images/partners/innovative-air.png", "w": "https://www.dehumidifiers.com/"}, {"n": "Kelvion", "c": "Heat Rejection & Heat Exchangers", "l": "/images/partners/kelvion.svg", "w": "https://www.kelvion.com/"}, {"n": "King Electric", "c": "Terminal Heating & Cooling", "l": "/images/partners/king-electric.png", "w": "https://king-electric.com/"}, {"n": "Mainstream Fans", "c": "Coils, Dampers & Fans", "l": "/images/partners/mainstream.svg", "w": "https://mainstream-corp.com/"}, {"n": "NEXGEN DOAS", "c": "DX & Heat Recovery", "l": "/images/partners/nexgen-doas.png", "w": "https://www.nexgendoas.com/"}, {"n": "Nu-Air", "c": "DX & Heat Recovery", "l": "/images/partners/nu-air.svg", "w": "https://nu-airventilation.com/"}, {"n": "Rosemex", "c": "Air Handlers & Fan Coils", "l": "/images/partners/rosemex.png", "w": "https://www.rosemex.com/"}, {"n": "S&P Fans", "c": "Coils, Dampers & Fans", "l": "/images/partners/sp-fans.svg", "w": "https://www.solerpalau-usa.com/"}, {"n": "Schwank", "c": "Terminal Heating & Cooling", "l": "/images/partners/schwank.svg", "w": "https://www.schwankgroup.com/"}, {"n": "Steamovap", "c": "Humidity Control", "l": "/images/partners/steamovap.svg", "w": "https://steamovap.com/"}, {"n": "Sterling HVAC", "c": "Terminal Heating & Cooling", "l": "/images/partners/sterling.svg", "w": "https://www.sterlinghvac.com/"}, {"n": "Superior Rex", "c": "Air Handlers & Fan Coils", "l": "/images/partners/superior-rex.png", "w": "https://www.superiorrex.com/"}, {"n": "Thermo2000", "c": "Chillers & Boilers", "l": "/images/partners/thermo2000.png", "w": "https://www.thermo2000.com/en/"}, {"n": "Thermoplus", "c": "DX & Heat Recovery", "l": "/images/partners/thermoplus.png", "w": "https://thermoplus.com/"}, {"n": "Unilux HVAC", "c": "Air Handlers & Fan Coils", "l": "/images/partners/unilux.png", "w": "https://uniluxhvac.com/"}, {"n": "Vents-US", "c": "Coils, Dampers & Fans", "l": "/images/partners/vents-us.svg", "w": "https://vents-us.com/"}, {"n": "Warren HVAC", "c": "Terminal Heating & Cooling", "l": "/images/partners/warren.png", "w": "https://www.warrenhvac.com/"}, {"n": "Wilo Pumps", "c": "Pumps", "l": "/images/partners/wilo.png", "w": "https://wilo.com/us/en_us/"}, {"n": "XNRGY", "c": "Air Handlers & Fan Coils", "l": "/images/partners/xnrgy.png", "w": "https://www.xnrgy.com/"}, {"n": "ZAMBA HVAC", "c": "Terminal Heating & Cooling", "l": "/images/partners/zamba.svg", "w": "https://www.zambahvac.com/"}];
+  var EDIT_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>';
+  function siteLabel(url) { return url ? url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "") + " \u2197" : "Add website"; }
+  function mfrCard(m) {
+    var li = document.createElement("li"); li.className = "lcard";
+    li.innerHTML = '<div class="logo"></div><div class="info"><b></b><div class="chips"><span class="chip"></span></div><div class="acts"><a target="_blank" rel="noopener"></a><span><button class="icon-btn" data-open="modal-partner">' + EDIT_SVG + "</button></span></div></div>";
+    fillCard(li, m.n, m.c, m.w, m.l ? "../../public" + m.l : "");
+    return li;
+  }
+  function fillCard(li, name, cat, site, logo) {
+    li.querySelector(".info b").textContent = name;
+    li.querySelector(".chip").textContent = cat;
+    var a = li.querySelector(".acts a"); a.dataset.href = site || ""; a.href = site || "#"; a.textContent = siteLabel(site);
+    li.querySelector(".icon-btn").setAttribute("aria-label", "Edit " + name);
+    var box = li.querySelector(".logo");
+    box.innerHTML = logo ? '<img src="' + logo + '" alt="' + esc(name) + ' logo">' : '<span class="sthumb">' + esc(initials(name)) + "</span>";
+  }
+  function sortMfrs() {
+    var ul = $("#partners");
+    $$(".lcard", ul).sort(function (x, y) { return x.querySelector(".info b").textContent.localeCompare(y.querySelector(".info b").textContent); }).forEach(function (li) { ul.appendChild(li); });
+  }
+  function countPartners() {
+    var n = $$("#partners .lcard").length;
+    $$('[data-nav="partners"] .count').forEach(function (c) { c.textContent = n; });
+    filterMfrs();
+  }
+  function filterMfrs() {
+    var q = ($("#mfr-filter").value || "").trim().toLowerCase(), shown = 0, cards = $$("#partners .lcard");
+    cards.forEach(function (li) {
+      var hit = !q || li.textContent.toLowerCase().indexOf(q) > -1; li.hidden = !hit; if (hit) shown++;
+    });
+    $("#mfr-count").textContent = q ? shown + " of " + cards.length + " manufacturers" : cards.length + " manufacturers";
+    $("#mfr-empty").hidden = shown > 0;
+  }
+  MFRS.forEach(function (m) { $("#partners").appendChild(mfrCard(m)); });
+  $("#mfr-filter").addEventListener("input", filterMfrs);
+
   var pEditing = null;
-  function countPartners() { var n = $$("#partners .lcard").length; $$('[data-nav="partners"] .count').forEach(function (c) { c.textContent = n; }); }
-  function setCats(list) { $$("#m-cats .choice").forEach(function (c) { c.setAttribute("aria-pressed", list.indexOf(c.textContent) > -1); }); }
   function logoPreview(src) { $("#m-logo-prev").innerHTML = src ? '<img src="' + src + '" alt="">' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>'; }
   function openPartner(card) {
     pEditing = card || null;
@@ -369,10 +405,10 @@
     $("#m-logo").value = "";
     if (card) {
       $("#m-name").value = card.querySelector(".info b").textContent;
-      $("#m-site").value = card.querySelector(".acts a").href;
-      setCats($$(".chips .chip", card).map(function (c) { return c.textContent; }));
+      $("#m-site").value = card.querySelector(".acts a").dataset.href || "";
+      $("#m-cat").value = card.querySelector(".chip").textContent;
       $("#m-logo")._url = card.querySelector(".logo img") ? card.querySelector(".logo img").getAttribute("src") : "";
-    } else { $("#m-name").value = ""; $("#m-site").value = ""; setCats([]); $("#m-logo")._url = ""; }
+    } else { $("#m-name").value = ""; $("#m-site").value = ""; $("#m-cat").selectedIndex = 0; $("#m-logo")._url = ""; }
     logoPreview($("#m-logo")._url);
     openOverlay("modal-partner");
   }
@@ -383,22 +419,12 @@
   });
   $("#m-save").addEventListener("click", function () {
     var name = $("#m-name").value.trim(), site = $("#m-site").value.trim();
-    var cats = $$('#m-cats .choice[aria-pressed="true"]').map(function (c) { return c.textContent; });
-    if (!name) { toast("Add the manufacturer’s name", "The name is shown under the logo."); return; }
-    var card = pEditing;
-    if (!card) {
-      card = document.createElement("li"); card.className = "lcard"; card.draggable = true;
-      card.innerHTML = '<div class="logo"><span class="badge"></span><span class="grip" aria-hidden="true">⋮⋮</span></div><div class="info"><b></b><div class="chips"></div><div class="acts"><a target="_blank" rel="noopener"></a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div>';
-      $("#partners").insertBefore(card, $("#partners .add-card").closest("li"));
-    }
-    card.querySelector(".info b").textContent = name;
-    card.querySelector(".chips").innerHTML = cats.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("");
-    var a = card.querySelector(".acts a"); a.href = site || "#"; a.textContent = site ? site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + " ↗" : "Add website";
-    var logo = card.querySelector(".logo"), img = logo.querySelector("img"), url = $("#m-logo")._url;
-    if (url) { if (!img) { img = document.createElement("img"); logo.appendChild(img); } img.src = url; img.alt = name + " logo"; }
-    else if (!img) { var ph = logo.querySelector(".sthumb") || document.createElement("span"); ph.className = "sthumb"; ph.textContent = initials(name); logo.appendChild(ph); }
-    renumber($("#partners")); countPartners(); closeOverlay(); dirty();
-    toast(pEditing ? "Manufacturer updated" : "Manufacturer added", "Press Save & Publish to put it live.");
+    if (!name) { toast("Add the manufacturer\u2019s name", "The name is shown under the logo."); return; }
+    var card = pEditing || mfrCard({ n: name, c: "", w: "", l: "" });
+    if (!pEditing) $("#partners").appendChild(card);
+    fillCard(card, name, $("#m-cat").value, site, $("#m-logo")._url);
+    sortMfrs(); countPartners(); closeOverlay(); dirty();
+    toast(pEditing ? "Manufacturer updated" : "Manufacturer added", "Placed in A to Z order. Press Save & Publish to put it live.");
   });
   $("#m-delete").addEventListener("click", function () { if (!pEditing) return; var c = pEditing; closeOverlay(); removeWithUndo(c, c.querySelector(".info b").textContent); });
 
@@ -559,11 +585,11 @@
   function index() {
     var out = [
       { t: "Overview", s: "Screen", go: "overview" }, { t: "Page Text", s: "Screen", go: "text" }, { t: "Testimonials", s: "Screen", go: "testimonials" },
-      { t: "Premier Partners", s: "Screen", go: "partners" }, { t: "Community Photos", s: "Screen", go: "photos" }, { t: "Section Order", s: "Screen", go: "sections" },
+      { t: "Manufacturers", s: "Screen", go: "partners" }, { t: "Community Photos", s: "Screen", go: "photos" }, { t: "Section Order", s: "Screen", go: "sections" },
       { t: "Line Card", s: "Screen", go: "linecard" }, { t: "Footer Details", s: "Screen", go: "footer" }, { t: "Phone Number", s: "Footer Details", go: "footer" }, { t: "Office Address", s: "Footer Details", go: "footer" }
     ];
     SECTIONS.forEach(function (x) { out.push({ t: x.name, s: "Page Text", go: "text", sec: x.id }); });
-    $$("#partners .lcard .info b").forEach(function (b) { out.push({ t: b.textContent, s: "Premier Partner", go: "partners" }); });
+    $$("#partners .lcard .info b").forEach(function (b) { out.push({ t: b.textContent, s: "Manufacturer", go: "partners" }); });
     $$("#photos .pcard .cap b").forEach(function (b) { out.push({ t: b.textContent, s: "Community Photo", go: "photos" }); });
     $$("#quotes .stitle b").forEach(function (b) { out.push({ t: b.textContent, s: "Testimonial", go: "testimonials" }); });
     return out;

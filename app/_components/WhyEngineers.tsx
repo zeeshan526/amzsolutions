@@ -39,8 +39,9 @@ export default function WhyEngineers() {
         <div className="amz-why__solo" aria-hidden="true">
           <div className="amz-why__hub">
             <div className="amz-why__orbit" />
+            <div className="amz-why__orbit amz-why__orbit--in" />
             <div className="amz-why__img">
-              <Image src="/images/why/four-checks-skyline.jpg" alt="" fill sizes="420px" style={{ objectFit: "cover" }} />
+              <Image src="/images/why/specifier-skyline.jpg" alt="" fill sizes="420px" style={{ objectFit: "cover" }} />
             </div>
           </div>
         </div>

@@ -10,35 +10,27 @@ import { pageMetadata } from "../_lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "How We Work | AMZ Energy Systems",
   description:
-    "The four-step process AMZ Energy Systems runs on every mechanical project, from walking the building to handing over the commissioning readings.",
+    "How AMZ Energy Systems works, from spec sheet to start-up: send drawings, receive the selection, and get install and start-up support.",
   path: "/how-we-work",
 });
 
-/* The four process steps, each with its icon. */
+/* The three process steps, each with its icon. */
 const STEPS = [
   {
-    title: "Walk the Building",
-    text: "Plant room, risers and the zones that complain. Before any selection is made, we look at what\u2019s actually there, not what the as-builts say should be there.",
+    title: "Send Drawings",
+    sub: "Share the Load",
+    text: "Send drawings, specs or a rough scope. Our engineering sales associates review it same-week.",
     icon: (
       <>
-        <path d="M3 21h18M5 21V8l7-4 7 4v13" />
-        <path d="M9 21v-5h6v5M9 10h.01M15 10h.01" />
+        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+        <path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3" />
       </>
     ),
   },
   {
-    title: "Measure and Model",
-    text: "Metered load where it exists, modelled where it doesn\u2019t, and we always say which. A selection built on an assumption gets the assumption labelled, not hidden.",
-    icon: (
-      <>
-        <path d="M4 19V5M4 19h16" />
-        <path d="M8 15l3-4 3 2 5-6" />
-      </>
-    ),
-  },
-  {
-    title: "Specify Together",
-    text: "Options priced side by side, with the trade-off stated in plain terms: first cost against part-load efficiency, sound power against footprint, service life against lead time.",
+    title: "Receive Selection",
+    sub: "Get the Selection",
+    text: "We match the right manufacturer and equipment to the application, budget and schedule.",
     icon: (
       <>
         <path d="M12 4v16M5 20h14" />
@@ -48,8 +40,9 @@ const STEPS = [
     ),
   },
   {
-    title: "Commission and Hand Over",
-    text: "Start-up attended by the person who sized it, readings documented, and one name to call afterwards, not a service desk ticket number.",
+    title: "Install & Startup Support",
+    sub: "Build with Support",
+    text: "Submittals, start-up coordination and post-install support from a rep who stays on the job.",
     icon: (
       <>
         <rect x="5" y="4" width="14" height="17" rx="2" />
@@ -59,7 +52,7 @@ const STEPS = [
   },
 ];
 
-/* How We Work: hero, the four process steps, the four checks engineers can verify (shared
+/* How We Work: hero, the three process steps, the four checks engineers can verify (shared
    with the homepage) and a closing prompt. */
 export default function HowWeWorkPage() {
   return (
@@ -73,7 +66,7 @@ export default function HowWeWorkPage() {
           title={<>We Solve the Mechanical Problem <em>With You, Not for You</em></>}
           lede="Most mechanical problems arrive already half-diagnosed. The useful work happens where the engineer, the contractor and the owner look at the same numbers, so we start on the drawings, not the catalogue."
           facts={[
-            { label: "Process Steps", value: "4" },
+            { label: "Process Steps", value: "3" },
             { label: "Named Contact", value: "Start to finish" },
           ]}
         />
@@ -82,9 +75,9 @@ export default function HowWeWorkPage() {
           <div className="amz-cp__inner">
             <div className="amz-cp__head">
               <p className="amz-rg__eyebrow">Our Process</p>
-              <h2 className="amz-cp__h" id="hww-steps">Four Steps, One Named Contact</h2>
+              <h2 className="amz-cp__h" id="hww-steps">From Spec Sheet to <span style={{ whiteSpace: "nowrap" }}>Start-Up</span></h2>
             </div>
-            <ol className="amz-cp__list">
+            <ol className="amz-cp__list amz-cp__list--3">
               {STEPS.map((st, i) => (
                 <li key={st.title} className="amz-cp__step">
                   <span className="amz-cp__dot" aria-hidden="true">
@@ -92,6 +85,7 @@ export default function HowWeWorkPage() {
                   </span>
                   <p className="amz-cp__num">Step {i + 1}</p>
                   <h3 className="amz-cp__t">{st.title}</h3>
+                  <p className="amz-cp__sub">{st.sub}</p>
                   <p className="amz-cp__d">{st.text}</p>
                 </li>
               ))}

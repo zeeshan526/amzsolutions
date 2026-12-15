@@ -318,6 +318,15 @@ body[data-screen="login"] .app{display:none}
 .tabs button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--deep);color:#fff}
 
+
+/* ---------- manufacturers ---------- */
+.mfr-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.mfr-tools .input{max-width:340px}
+.mfr-grid .lcard{cursor:default}
+.mfr-grid .lcard[hidden]{display:none}
+/* Specifier button in the Page Text preview */
+#site-prev .pbtn{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 9px 9px 16px;border-radius:999px;background:#0F77B7;color:#fff;font-weight:600;font-size:13px}
+#site-prev .pbtn i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#0F77B7;font-style:normal;font-size:12px}
 /* ---------- section order ---------- */
 .wire{position:sticky;top:90px;padding:18px}
 .wire__frame{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--field);display:flex;flex-direction:column;gap:6px}
@@ -474,7 +483,7 @@ body[data-screen="login"] .app{display:none}
     <div class="login__copy">
       <span class="pill">Website Admin</span>
       <h1>Keep the Website as Current as the Line Card.</h1>
-      <p>Update page text, testimonials, partners, community photos and the line card. Changes go live on amzenergysystems.com within about a minute.</p>
+      <p>Update page text, testimonials, manufacturers, community photos and the line card. Changes go live on amzenergysystems.com within about a minute.</p>
     </div>
     <ul class="login__ticks">
       <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nothing changes until you press Save</li>
@@ -515,7 +524,7 @@ body[data-screen="login"] .app{display:none}
       <p class="nav__label">Content</p>
       <a href="#text" data-nav="text"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg>Page Text</a>
       <a href="#testimonials" data-nav="testimonials"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.3A8 8 0 1 1 21 12z"/></svg>Testimonials<span class="alert" title="Section hidden"></span></a>
-      <a href="#partners" data-nav="partners"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Premier Partners<span class="count">6</span></a>
+      <a href="#partners" data-nav="partners"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Manufacturers<span class="count">35</span></a>
       <a href="#photos" data-nav="photos"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Community Photos<span class="count">8</span></a>
       <p class="nav__label">Site</p>
       <a href="#sections" data-nav="sections"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg>Section Order</a>
@@ -535,7 +544,7 @@ body[data-screen="login"] .app{display:none}
       <label class="search">
         <span class="sr-only">Search the admin</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="Search sections, partners, photos…">
+        <input id="search" type="search" placeholder="Search sections, manufacturers, photos…">
         <kbd>⌘K</kbd>
       </label>
       <div class="right">
@@ -560,7 +569,7 @@ body[data-screen="login"] .app{display:none}
         <div class="stats">
           <div class="stat hero"><div class="bp"></div><div style="position:relative"><small>Website</small><b>Live</b><span><i class="pulse" style="position:relative;width:8px;height:8px;border-radius:50%;background:#7FD18B"></i>amzenergysystems.com</span></div></div>
           <div class="stat"><small>Line Card</small><b>Sept. 2026</b><span>Current PDF version</span></div>
-          <div class="stat"><small>Premier Partners</small><b>6</b><span>On the homepage</span></div>
+          <div class="stat"><small>Manufacturers</small><b>35</b><span>A to Z in the line card ticker</span></div>
           <div class="stat"><small>Testimonials</small><b>6</b><span><span class="chip amber" style="margin:0"><span class="d"></span>Section Hidden</span></span></div>
         </div>
 
@@ -570,7 +579,7 @@ body[data-screen="login"] .app{display:none}
             <div class="areas">
               <a class="area" href="#text"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg></span><h3>Page Text</h3><p>Headings and descriptions on homepage sections, with a live preview.</p><span class="foot">9 sections<span class="go">→</span></span></a>
               <a class="area" href="#testimonials"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.2-4.3A8 8 0 1 1 21 12z"/></svg></span><h3>Testimonials</h3><p>Add, reorder or hide quotes and photos in &ldquo;In Their Words&rdquo;.</p><span class="foot">6 quotes<span class="go">→</span></span></a>
-              <a class="area" href="#partners"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Premier Partners</h3><p>Reorder, add or remove the manufacturers under &ldquo;Our Line Card&rdquo;.</p><span class="foot">6 manufacturers<span class="go">→</span></span></a>
+              <a class="area" href="#partners"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><h3>Manufacturers</h3><p>Add, edit or remove the manufacturers in the &ldquo;Our Line Card&rdquo; ticker.</p><span class="foot">35 manufacturers<span class="go">→</span></span></a>
               <a class="area" href="#photos"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><h3>Community Photos</h3><p>Upload volunteer photos and write their captions.</p><span class="foot">8 photos<span class="go">→</span></span></a>
               <a class="area" href="#sections"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg></span><h3>Section Order</h3><p>Drag homepage sections into a new order, or hide one.</p><span class="foot">7 movable<span class="go">→</span></span></a>
               <a class="area" href="#footer"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3>Footer Details</h3><p>Office address, phone and email shown in the site footer.</p><span class="foot">Address · Phone<span class="go">→</span></span></a>
@@ -637,21 +646,15 @@ body[data-screen="login"] .app{display:none}
         </ul>
       </section>
 
-      <!-- ============ PARTNERS ============ -->
+      <!-- ============ MANUFACTURERS ============ -->
       <section class="screen" id="screen-partners" aria-labelledby="pt-h">
         <div class="phead"><div class="bp"></div>
-          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Premier Partners</span></nav><h1 id="pt-h">Premier Partners</h1><p>The manufacturer cards under &ldquo;Our Line Card&rdquo; on the homepage. Drag a card to change its position.</p></div>
+          <div><nav class="crumb" aria-label="Breadcrumb"><a href="#overview">Overview</a><span>/</span><span>Manufacturers</span></nav><h1 id="pt-h">Manufacturers</h1><p>Every manufacturer we represent. They appear A to Z in the &ldquo;Our Line Card&rdquo; ticker on the homepage and on Products by Manufacturer, so a new one slots into place automatically.</p></div>
           <div class="acts"><button class="btn btn-primary" data-open="modal-partner">Add Manufacturer<span class="dot">+</span></button></div>
         </div>
-        <ul class="lgrid" data-sortable id="partners">
-          <li class="lcard" draggable="true"><div class="logo"><span class="badge">1</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/aermec.png" alt="Aermec logo"></div><div class="info"><b>Aermec</b><div class="chips"><span class="chip">Chillers</span><span class="chip">Heat Pumps</span></div><div class="acts"><a href="https://aermec-na.com/" target="_blank" rel="noopener">aermec-na.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Aermec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
-          <li class="lcard" draggable="true"><div class="logo"><span class="badge">2</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/dunham-bush.png" alt="Dunham-Bush logo"></div><div class="info"><b>Dunham-Bush</b><div class="chips"><span class="chip">Chillers</span><span class="chip">Air Handling</span></div><div class="acts"><a href="https://dbamericas.com/" target="_blank" rel="noopener">dbamericas.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Dunham-Bush"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
-          <li class="lcard" draggable="true"><div class="logo"><span class="badge">3</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/american-cooling-tower.png" alt="American Cooling Tower logo"></div><div class="info"><b>American Cooling Tower</b><div class="chips"><span class="chip">Heat Rejection</span></div><div class="acts"><a href="https://www.americancoolingtower.com/" target="_blank" rel="noopener">americancoolingtower.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit American Cooling Tower"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
-          <li class="lcard" draggable="true"><div class="logo"><span class="badge">4</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/galletti.png" alt="Galletti logo"></div><div class="info"><b>Galletti</b><div class="chips"><span class="chip">Terminal Units</span></div><div class="acts"><a href="https://www.galletti-na.com/" target="_blank" rel="noopener">galletti-na.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Galletti"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
-          <li class="lcard" draggable="true"><div class="logo"><span class="badge">5</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/hisense.png" alt="Hisense logo"></div><div class="info"><b>Hisense</b><div class="chips"><span class="chip">VRF</span><span class="chip">Light Commercial</span></div><div class="acts"><a href="https://hisensecomfort.com/" target="_blank" rel="noopener">hisensecomfort.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Hisense"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
-          <li class="lcard" draggable="true"><div class="logo"><span class="badge">6</span><span class="grip" aria-hidden="true">⋮⋮</span><img src="../../public/images/partners/superior-rex.png" alt="Superior Rex logo"></div><div class="info"><b>Superior Rex</b><div class="chips"><span class="chip">Coils</span><span class="chip">Heat Transfer</span></div><div class="acts"><a href="https://www.superiorrex.com/" target="_blank" rel="noopener">superiorrex.com ↗</a><span><button class="icon-btn" data-open="modal-partner" aria-label="Edit Superior Rex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button></span></div></div></li>
-          <li style="list-style:none"><button class="add-card" style="width:100%" data-open="modal-partner"><span class="plus">+</span><b>Add a Manufacturer</b><small>Logo, website and categories</small></button></li>
-        </ul>
+        <div class="mfr-tools"><input class="input" id="mfr-filter" type="search" placeholder="Filter by name or category…" aria-label="Filter manufacturers"><span class="hint" id="mfr-count">35 manufacturers</span></div>
+        <ul class="lgrid mfr-grid" id="partners"></ul>
+        <p class="hint" id="mfr-empty" hidden>No manufacturer matches that filter.</p>
       </section>
 
       <!-- ============ PHOTOS ============ -->
@@ -686,8 +689,8 @@ body[data-screen="login"] .app{display:none}
               <li class="sitem" draggable="true" data-key="Technologies & Services"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">1</span><span class="stitle"><b>Technologies &amp; Services</b><span>Four service cards</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
               <li class="sitem" draggable="true" data-key="How We Work"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">2</span><span class="stitle"><b>How We Work</b><span>Four process steps</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
               <li class="sitem" draggable="true" data-key="Industries" data-tone="light"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">3</span><span class="stitle"><b>Industries We Serve</b><span>Five industry tiles</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
-              <li class="sitem" draggable="true" data-key="Why Engineers" data-tone="dark"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">4</span><span class="stitle"><b>Why Engineers Choose AMZ</b><span>The four checks</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
-              <li class="sitem" draggable="true" data-key="Our Line Card"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">5</span><span class="stitle"><b>Our Line Card</b><span>Premier partner cards</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
+              <li class="sitem" draggable="true" data-key="AMZ Specifier" data-tone="dark"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">4</span><span class="stitle"><b>AMZ Specifier</b><span>Heading and specifier button</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
+              <li class="sitem" draggable="true" data-key="Our Line Card"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">5</span><span class="stitle"><b>Our Line Card</b><span>Manufacturer ticker, A to Z</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
               <li class="sitem is-off" draggable="true" data-key="In Their Words"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">6</span><span class="stitle"><b>In Their Words</b><span>Testimonials</span></span><span class="sacts"><span class="chip amber">Hidden</span><button class="switch" role="switch" aria-checked="false" aria-label="Show section"></button></span></li>
               <li class="sitem" draggable="true" data-key="Social Impact"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">7</span><span class="stitle"><b>Social Impact</b><span>Volunteer photo grid</span></span><span class="sacts"><button class="switch" role="switch" aria-checked="true" aria-label="Show section"></button></span></li>
             </ul>
@@ -825,9 +828,9 @@ body[data-screen="login"] .app{display:none}
   <div class="drawer__body">
     <label class="dropzone" id="m-drop"><span class="ic" id="m-logo-prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span><b>Upload logo</b> or drag it here<small>PNG or SVG with a transparent background works best</small></span><input type="file" accept="image/*" id="m-logo" aria-label="Upload logo"></label>
     <div class="row-2"><div class="field"><label class="label" for="m-name">Manufacturer Name</label><input class="input" id="m-name" placeholder="e.g. Wilo"></div><div class="field"><label class="label" for="m-site">Website</label><input class="input" id="m-site" type="url" placeholder="https://"></div></div>
-    <div class="field"><span class="label">Product Categories</span><div style="display:flex;flex-wrap:wrap;gap:8px" id="m-cats"><button class="choice" aria-pressed="false">Chillers</button><button class="choice" aria-pressed="false">Air Handling</button><button class="choice" aria-pressed="false">Heat Pumps</button><button class="choice" aria-pressed="false">Pumps</button><button class="choice" aria-pressed="false">Heat Rejection</button><button class="choice" aria-pressed="false">VRF</button><button class="choice" aria-pressed="false">Light Commercial</button><button class="choice" aria-pressed="false">Terminal Units</button><button class="choice" aria-pressed="false">Coils</button><button class="choice" aria-pressed="false">Heat Transfer</button></div></div>
+    <div class="field"><label class="label" for="m-cat">Category</label><select class="input" id="m-cat"><option>Air Handlers &amp; Fan Coils</option><option>Air and Water Treatment</option><option>Chillers &amp; Boilers</option><option>Coils, Dampers &amp; Fans</option><option>DX &amp; Heat Recovery</option><option>Heat Pumps</option><option>Heat Rejection &amp; Heat Exchangers</option><option>Humidity Control</option><option>Pumps</option><option>Terminal Heating &amp; Cooling</option><option>VRF, Splits &amp; VTACs</option></select><span class="hint">Shown as the tag on the manufacturer&rsquo;s card. The &ldquo;Product Range&rdquo; link goes to this category on Products by System Type.</span></div>
   </div>
-  <div class="drawer__foot"><button class="btn btn-danger btn-sm" id="m-delete">Remove</button><span class="hint" id="m-hint">Added to the end of the list. Drag it to reposition.</span><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-close>Cancel</button><button class="btn btn-primary plain btn-sm" id="m-save">Add Manufacturer</button></span></div>
+  <div class="drawer__foot"><button class="btn btn-danger btn-sm" id="m-delete">Remove</button><span class="hint" id="m-hint">Placed in A to Z order automatically.</span><span style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" data-close>Cancel</button><button class="btn btn-primary plain btn-sm" id="m-save">Add Manufacturer</button></span></div>
 </div>
 
 <!-- Search results -->

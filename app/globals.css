@@ -1640,6 +1640,8 @@ background:linear-gradient(to top,rgba(11,17,24,.9) 0,rgba(11,17,24,.55) 45%,rgb
 .amz-st *{box-sizing:border-box}
 .amz-st__card{position:relative;overflow:hidden;isolation:isolate;max-width:1240px;margin:0 auto;border-radius:28px;background:#0F4E85;color:#FFFFFF;padding:clamp(32px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,56px);align-items:center}
 .amz-st__bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+/* How We Work cards (homepage) share the CTA banner's faint grid. */
+.amz-step-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 85% 20%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 85% 20%,#000 10%,transparent 75%)}
 .amz-st__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 60% 80% at 80% 50%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 80% at 80% 50%,#000 10%,transparent 75%)}
 .amz-st__flow{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 60%,#000 72%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 60%,#000 72%,#000 100%)}
 .amz-st__flow path{fill:none;stroke-linecap:round}
@@ -1870,6 +1872,9 @@ background:linear-gradient(to top,rgba(11,17,24,.9) 0,rgba(11,17,24,.55) 45%,rgb
 .amz-cp__list{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}
 .amz-cp__list::before{content:"";position:absolute;left:28px;right:calc(25% - 8px);top:27px;height:2px;background:linear-gradient(90deg,#AFD3F3,#AFD3F3 75%,#F99615)}
 .amz-cp__step{position:relative}
+.amz-cp__list--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.amz-cp__list--3::before{right:calc(33.333% - 8px);background:linear-gradient(90deg,#AFD3F3,#AFD3F3 66%,#F99615)}
+.amz-cp__sub{margin:8px 0 0;font-weight:700;font-size:16px;line-height:1.4;color:#191C1F}
 .amz-cp__dot{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#1462A7;color:#FFFFFF;box-shadow:0 0 0 8px #FFFFFF}
 .amz-cp__step:last-child .amz-cp__dot{background:#F99615;color:#191C1F}
 .amz-cp__num{margin:22px 0 6px;font-weight:700;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:#1462A7}
@@ -2137,6 +2142,15 @@ background:linear-gradient(to top,rgba(11,17,24,.9) 0,rgba(11,17,24,.55) 45%,rgb
 .amz-why__solo { display: flex; justify-content: center; margin: clamp(32px, 4vw, 48px) 0; }
 .amz-why__solo .amz-why__hub { width: clamp(280px, min(34vw, 46vh), 420px); margin: 0; }
 .amz-why__ctarow { display: flex; justify-content: center; }
+/* Lines travelling round the pill's two rings. The gradient's start angle is animated (not
+   the element's rotation), so the pill shape stays put and only the light moves along it. */
+@property --amz-orbit-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.amz-why__solo .amz-why__orbit { transform: none; padding: 2px; animation: amzOrbitA 7s linear infinite; filter: drop-shadow(0 0 4px rgba(125, 180, 230, .9));
+  background: conic-gradient(from var(--amz-orbit-a), transparent 0 68%, rgba(125, 180, 230, .2) 78%, #9CCBF2 90%, transparent 91%); }
+.amz-why__solo .amz-why__orbit--in { inset: -14px; animation-duration: 10s; animation-direction: reverse; filter: drop-shadow(0 0 4px rgba(232, 145, 58, .85));
+  background: conic-gradient(from var(--amz-orbit-a), transparent 0 72%, rgba(249, 150, 21, .18) 82%, #F99615 92%, transparent 93%); }
+@keyframes amzOrbitA { to { --amz-orbit-a: 360deg; } }
+@media (max-width: 820px) { .amz-why__solo .amz-why__orbit--in, .amz-why__solo .amz-why__hub::before { inset: -7px; } .amz-why__solo .amz-why__orbit:not(.amz-why__orbit--in) { inset: -14px; } .amz-why__solo .amz-why__hub::after { display: block; inset: -14px; } }
 .amz-why__cta { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 6px 6px 26px; border-radius: 999px; background: #0F77B7; color: #FFFFFF; font-family: var(--font-body); font-weight: 600; font-size: 16px; line-height: 1; text-decoration: none; transition: background .2s; }
 .amz-why__cta > span[aria-hidden] { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; color: #0F77B7; transition: transform .25s; }
 .amz-why__cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }

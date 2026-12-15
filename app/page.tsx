@@ -32,10 +32,9 @@ const PARTNER_LOGOS = [
 ];
 
 const STEPS = [
-  { n: "01", title: "Walk the Building", text: "Plant room, risers, the zones that complain. Before any selection is made." },
-  { n: "02", title: "Measure and Model", text: "Metered load where it exists, modelled where it doesn’t, and we always say which." },
-  { n: "03", title: "Specify Together", text: "Options priced side by side, with the trade-off stated in plain terms." },
-  { n: "04", title: "Commission and Hand Over", text: "Start-up attended, readings documented, one name to call afterwards." },
+  { n: "01", title: "Send Drawings", sub: "Share the Load", text: "Send drawings, specs or a rough scope. Our engineering sales associates review it same-week." },
+  { n: "02", title: "Receive Selection", sub: "Get the Selection", text: "We match the right manufacturer and equipment to the application, budget and schedule." },
+  { n: "03", title: "Install & Startup Support", sub: "Build with Support", text: "Submittals, start-up coordination and post-install support from a rep who stays on the job." },
 ];
 
 /* Homepage market cards. Each flips over to the "What we design around" bullets, which are
@@ -805,20 +804,19 @@ export default function Home() {
             <div className="amz-head" style={{ maxWidth: 760, margin: "0 auto clamp(32px,3vw,40px)", textAlign: "center" }}>
               <Eyebrow>How We Work</Eyebrow>
               <h2 style={{ fontWeight: 600, fontSize: "clamp(28px,2.6vw,36px)", lineHeight: 1.2, letterSpacing: "-.01em", color: "#1C1E21", margin: 0 }}>
-                We Solve the Mechanical Problem
-                <br />
-                With You, Not for You
+                From Spec Sheet to <span style={{ whiteSpace: "nowrap" }}>Start-Up</span>
               </h2>
             </div>
-            <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,232px),1fr))", gap: 20 }}>
-              {STEPS.map((s, i) => (
-                <li key={s.n} className="amz-step-card amz-reveal amz-leaf" style={{ background: i % 2 === 0 ? "#F3F0EB" : "#FFFFFF", border: "1px solid #E6E3DE", borderRadius: 14, padding: "28px 24px 30px", minHeight: 260, position: "relative", overflow: "hidden" }}>
-                  <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, width: 130, height: 50, opacity: 0.2 }}>
-                    <path d="M-10,52 A240,240 0 0 1 210,16" fill="none" stroke="#5B8DB8" strokeWidth="7" />
+            <ol style={{ listStyle: "none", margin: "0 auto", padding: 0, maxWidth: 1240, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,280px),1fr))", gap: 20 }}>
+              {STEPS.map((s) => (
+                <li key={s.n} className="amz-step-card amz-reveal amz-leaf" style={{ background: "#0F4E85", border: "1px solid #0F4E85", borderRadius: 14, isolation: "isolate", padding: "30px 28px 32px", position: "relative", overflow: "hidden" }}>
+                  <span className="amz-step-grid" aria-hidden="true" />
+                  <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", top: 0, right: 0, width: 130, height: 50, opacity: 0.18 }}>
+                    <path d="M-10,52 A240,240 0 0 1 210,16" fill="none" stroke="#FFFFFF" strokeWidth="7" />
                   </svg>
-                  <p style={{ position: "relative", fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 30, lineHeight: 1, fontVariantNumeric: "tabular-nums", color: "#AFD3F3", margin: "0 0 30px" }}>{s.n}</p>
-                  <h3 style={{ fontWeight: 500, fontSize: "clamp(19px,1.4vw,24px)", lineHeight: 1.3, color: "#1C1E21", margin: "0 0 18px" }}>{s.title}</h3>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.7, color: "#5A6068", maxWidth: "78%", margin: 0 }}>{s.text}</p>
+                  <h3 style={{ position: "relative", fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(21px,1.6vw,26px)", lineHeight: 1.2, color: "#FFFFFF", margin: "0 0 14px" }}>{s.title}</h3>
+                  <p style={{ fontWeight: 700, fontSize: 16, lineHeight: 1.4, color: "#AFD3F3", margin: "0 0 12px" }}>{s.sub}</p>
+                  <p style={{ fontSize: 14.5, lineHeight: 1.7, color: "rgba(255,255,255,.82)", margin: 0 }}>{s.text}</p>
                 </li>
               ))}
             </ol>
