@@ -107,11 +107,10 @@
       { title: "Utility Incentive Management", text: "Identify eligible utility incentives and coordinate assessments, applications and documentation alongside your equipment upgrade." } ] } },
     { id: "work", name: "How We Work", anchor: "#positioning", tone: "light", fields: [
       { k: "eyebrow", label: "Small Label Above the Heading", v: "How We Work" },
-      { k: "title", label: "Heading", v: "We Solve the Mechanical Problem\nWith You, Not for You", max: 70, area: true } ], items: { label: "The Four Steps", numbered: true, list: [
-      { title: "Walk the Building", text: "Plant room, risers, the zones that complain. Before any selection is made." },
-      { title: "Measure and Model", text: "Metered load where it exists, modelled where it doesn’t, and we always say which." },
-      { title: "Specify Together", text: "Options priced side by side, with the trade-off stated in plain terms." },
-      { title: "Commission and Hand Over", text: "Start-up attended, readings documented, one name to call afterwards." } ] } },
+      { k: "title", label: "Heading", v: "From Spec Sheet to Start-Up", max: 70 } ], items: { label: "The Three Steps", kind: "steps", list: [
+      { title: "Send Drawings", sub: "Share the Load", text: "Send drawings, specs or a rough scope. Our engineering sales associates review it same-week." },
+      { title: "Receive Selection", sub: "Get the Selection", text: "We match the right manufacturer and equipment to the application, budget and schedule." },
+      { title: "Install & Startup Support", sub: "Build with Support", text: "Submittals, start-up coordination and post-install support from a rep who stays on the job." } ] } },
     { id: "industries", name: "Industries", anchor: "#verticals", tone: "light", fields: [
       { k: "eyebrow", label: "Small Label Above the Heading", v: "Markets We Serve" },
       { k: "title", label: "Heading", v: "Many Industries, Many Solutions", max: 60 },
@@ -183,6 +182,7 @@
         html += '<details class="step-edit"' + (i === 0 ? " open" : "") + '><summary><span><span class="n">' + (i + 1) + '</span><span data-sum="' + i + '">' + esc(it.title) + '</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body">' +
           (s.items.kind === "scene" ? field("i" + i + "-eyebrow", "Small Label", it.eyebrow) : "") +
           field("i" + i + "-title", s.items.kind === "scene" ? "Heading" : "Title", it.title) +
+          (it.sub !== undefined ? field("i" + i + "-sub", "Subtitle", it.sub) : "") +
           field("i" + i + "-text", "Description", it.text, { area: true, rows: 3, max: s.items.kind === "scene" ? 170 : 140 }) + "</div></details>";
       });
       html += "</div></div>";
@@ -219,8 +219,8 @@
       if (get("lede")) html += '<p class="lede">' + esc(get("lede")) + "</p>";
       if (get("btn")) html += '<span class="pbtn">' + esc(get("btn")) + "<i>↗</i></span>";
       if (s.items) {
-        html += '<div class="cards">' + s.items.list.map(function (it, i) {
-          return '<div class="scard">' + (s.items.numbered ? "<b>" + String(i + 1).padStart(2, "0") + "</b>" : "") + "<strong>" + esc(it.title) + "</strong><span>" + esc(it.text) + "</span></div>";
+        html += '<div class="cards' + (s.items.kind === "steps" ? " cards--steps" : "") + '">' + s.items.list.map(function (it, i) {
+          return '<div class="scard">' + (s.items.numbered ? "<b>" + String(i + 1).padStart(2, "0") + "</b>" : "") + "<strong>" + esc(it.title) + "</strong>" + (it.sub ? "<em>" + esc(it.sub) + "</em>" : "") + "<span>" + esc(it.text) + "</span></div>";
         }).join("") + "</div>";
       }
     }
